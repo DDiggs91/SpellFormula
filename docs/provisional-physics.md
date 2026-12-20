@@ -41,6 +41,10 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - **Push (blue arrows)** is how far a glyph or line moves its piece's pitch, in cents per unit change in the log of its size (glyph) or length (line). Read it as "cents the pitch would move if this got twice as big", as a straight-line estimate. It is a first-order result from the chosen mode's shape, with everything else held in place, and it follows that mode even if a bigger change would flip the piece to another one.
 - **Wave.** Each line's height in the chosen mode of its piece, drawn across the line.
 
+## Grading (not physics)
+
+`format/Evaluator` grades a formula against the `intent` in its JSON. Its two settings, `eval.halfPointsCents` and `eval.loudnessTarget`, live in `config/physics.properties` beside the physics but don't change the simulation. See [effectiveness-guide.md](effectiveness-guide.md).
+
 ## Not modelled yet
 
 - Mana flow, wear and lifetimes. The earlier chain-only rules were removed with branching, since there is no agreed rule for how mana splits at a junction.

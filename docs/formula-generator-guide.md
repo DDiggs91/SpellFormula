@@ -37,7 +37,7 @@ The 12 runes, one per note (α–χ), need **original designs**. Nothing may com
 ## Step 2: let the tablet show the simulation
 
 - Grooves glow faintly along the wave the report already draws (`LineResult.wave`), brighter where it moves more.
-- Each piece gets its own colour of glow, so a chord reads as several colours. Brightness follows loudness on a log scale, because separate paths are 1/200 to 1/2000 as loud as the battery line.
+- Each piece gets its own colour of glow, so a chord reads as several colours. Brightness follows loudness. With leak balance most separate paths sit at 0.1–0.9 (median 0.14), but the most weakly coupled are below 0.01, so a log scale may still be needed.
 - A rune is dull when its piece is off its note, and bright when in tune. This uses `GlyphResult.detuneCents`.
 
 ## Step 3: generate formulas from an intent

@@ -55,7 +55,13 @@ public final class Physics {
                     "Wear on a glyph wrapped in an octave tuner, against 1 for a plain glyph. Reported only: wear is"
                     + " not modelled yet"),
             new Setting("report.candidates", 5.0,
-                    "How many candidate vibrations to list for each piece"));
+                    "How many candidate vibrations to list for each piece"),
+            new Setting("eval.halfPointsCents", 10.0,
+                    "Grading, not physics: an intended note this many cents off earns half points for accuracy."
+                    + " Points are 1 / (1 + (cents off / this)^2), so the closer the more points"),
+            new Setting("eval.loudnessTarget", 0.1,
+                    "Grading, not physics: the loudness an intended note needs for full points, when the formula's"
+                    + " intent sets no minLoudness"));
 
     private final Map<String, Double> values = new LinkedHashMap<>();
 

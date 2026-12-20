@@ -29,9 +29,62 @@
       "description": "Straight lines between two nodes, by id. A node with one line is an open end.",
       "type": "array",
       "items": { "$ref": "#/$defs/line" }
-    }
+    },
+    "intent": { "$ref": "#/$defs/intent" }
   },
   "$defs": {
+    "noteName": {
+      "description": "A note: a letter A-G, an optional sharp (# or ♯) or flat (b or ♭), and an optional octave in scientific pitch notation (A4 = 440 Hz). Without an octave, any octave of the note counts.",
+      "type": "string",
+      "pattern": "^[A-G](#|♯|b|♭)?[0-8]?$"
+    },
+    "intent": {
+      "title": "Intent",
+      "description": "What the formula is meant to do, so it can be graded. On a board with several batteries it applies to each circuit separately. Only notes is required; each other target is optional, and targets the simulator cannot measure yet are kept and reported as not modelled.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notes"],
+      "properties": {
+        "notes": {
+          "description": "The notes the formula should sound, one per piece: the battery's piece and each separate path.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/noteName" },
+          "minItems": 1,
+          "maxItems": 12
+        },
+        "minLoudness": {
+          "description": "How loud each intended note should be, as the simulator's loudness (0 to 1).",
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "maxWidth": {
+          "description": "Widest the circuit may be, in board units.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxHeight": {
+          "description": "Tallest the circuit may be, in board units.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minEfficiency": {
+          "description": "Effect gained per unit of mana. Not modelled yet.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "minLifetimeHours": {
+          "description": "Hours of use before wear breaks the formula. Not modelled yet.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxBatteryOutput": {
+          "description": "Most processed mana per second the formula may draw from its battery. Not modelled yet.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
     "nodeId": {
       "description": "A node's id: letters, digits, _ . and -.",
       "type": "string",

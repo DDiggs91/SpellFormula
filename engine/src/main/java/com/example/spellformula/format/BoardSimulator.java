@@ -104,7 +104,7 @@ public final class BoardSimulator {
         }
         return IntStream.range(0, batteries.size()).mapToObj(c -> new FormulaDocument(doc.schemaVersion(), doc.name(),
                 IntStream.range(0, nodes.size()).filter(i -> circuit[i] == c).mapToObj(nodes::get).toList(),
-                doc.lines().stream().filter(l -> circuit[index.get(l.from())] == c).toList())).toList();
+                doc.lines().stream().filter(l -> circuit[index.get(l.from())] == c).toList(), doc.intent())).toList();
     }
 
     private static int nearestCircuit(int loose, int[] group, Map<Integer, Integer> circuitOf, List<Node> nodes,

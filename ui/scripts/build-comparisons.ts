@@ -14,12 +14,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Formula, FormulaNode, GlyphType, Position } from "../src/ts/generated/formula.ts";
+import type { Formula, FormulaNode, GlyphType, Intent, Position } from "../src/ts/generated/formula.ts";
 
 interface Comparison {
   file: string;
   label: string;
   group: string;
+  /** Optional: what each circuit on the board is meant to do, copied to the board for grading. */
+  intent?: Intent;
   circuits: Circuit[];
 }
 
@@ -103,8 +105,9 @@ function load(circuit: Circuit): Formula {
   return f;
 }
 
-for (const { file, label, circuits } of comparisons) {
+for (const { file, label, intent, circuits } of comparisons) {
   const board: Formula = { schemaVersion: 1, name: label, nodes: [], lines: [] };
+  if (intent) board.intent = intent;
   let top = 0;
   circuits.forEach((circuit, i) => {
     const f = load(circuit);

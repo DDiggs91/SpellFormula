@@ -4,14 +4,12 @@ Where the work stands, and what to do next. Read [CLAUDE.md](../CLAUDE.md) first
 
 ## State
 
-- Branch `several-batteries-and-chords` holds two commits on top of `main`. It is not pushed and not merged.
-  - `0114096`: boards with several batteries, the piano-wide search, the no-pitch-from-floating rule, a rounding fix, and re-recorded reference cases.
-  - `271ceef`: 53 comparison boards and their generator.
+- Branch `octave-tuner-and-leak-balance` holds three commits on top of `main` (chord design tool, octave tuners with leak-balance loudness, six tuner boards), plus the chord-evaluation work described in [effectiveness-guide.md](effectiveness-guide.md). The earlier `several-batteries-and-chords` work is already in `main`. Not pushed.
 - `mvn verify` passes.
-- These are the user's own files, left uncommitted on purpose: `.devcontainer/devcontainer.json`, `.vscode/` and `server/config/`. `server/config/physics.properties` still holds the old `search.rangeCents` key. It is ignored now, and `search.lowCents`/`search.highCents` take their defaults.
-- The UI has not been checked in a browser this session. That covers the comparison boards, the battery labels on multi-battery boards, chords grouped by circuit, and the grouped example menu.
+- These are the user's own files, left uncommitted on purpose: `.devcontainer/devcontainer.json`, `.vscode/` and `server/config/`. `server/config/physics.properties` may still hold the old `search.rangeCents` key; it is ignored, and `search.lowCents`/`search.highCents` take their defaults.
+- The UI has not been checked in a browser since the several-batteries work: comparison boards, battery labels, chords grouped by circuit, the grouped example menu, the tuner ring and dropdown, and the wear column.
 
-## What changed this session
+## What changed in the several-batteries session
 
 - **Several batteries.** `format/BoardSimulator` splits a board into circuits: a battery plus everything joined to it by lines or within the hum's reach. It solves each circuit alone and merges the reports. Batteries in one circuit are refused, because there is no rule for them yet.
 - **Comparison boards.** `ui/src/static/examples/compare-*.json` are generated from `engine/src/test/resources/comparisons.json` by `cd ui && npm run gen:comparisons`, and each board shows one comparison. The boards fall into five groups: glyphs on one line, shape of the line, branches, separate paths, and chords. The user found one big board too cluttered, so keep each board to one comparison.
@@ -40,13 +38,14 @@ The tool is saved as [tools/ChordDesigner.java](../tools/ChordDesigner.java); it
 
 ## Next steps, in suggested order
 
-1. **Octaves: trial of the octave tuner (later session, not yet committed).** At the user's request, a glyph can be wrapped in an optional octave tuner that holds it to one octave, at a reported wear cost (`tuner.wear`). Untuned glyphs still hold every octave equally. Done: the three chord boards use tuners, and six `compare-tuner-*` boards (group "Octave tuners") show it: tuner or not, which octave, a layout it can't fix, one glyph tuned or both, the C–E–G–C chord with and without (tuned has far smaller margins but a faint E4), and a path tuned out of reach (it barely sounds rather than going silent). Open, for later: what the cost should really be (wear isn't modelled; added leak is an option) and the value of `hum.leak`.
+1. **Octaves: trial of the octave tuner (committed).** At the user's request, a glyph can be wrapped in an optional octave tuner that holds it to one octave, at a reported wear cost (`tuner.wear`). Untuned glyphs still hold every octave equally. Done: the three chord boards use tuners, and six `compare-tuner-*` boards (group "Octave tuners") show it: tuner or not, which octave, a layout it can't fix, one glyph tuned or both, the C–E–G–C chord with and without (tuned has far smaller margins but a faint E4), and a path tuned out of reach (it barely sounds rather than going silent). Open, for later: what the cost should really be (wear isn't modelled; added leak is an option) and the value of `hum.leak`.
 2. **Faint separate paths: trial of leak balance (same session).** Loudness is now share × d/(d + `hum.leak`), so most separate paths on the chord boards now land at 0.1–0.9 (median 0.14); the 12 most weakly coupled of 56 stay below 0.01. The user is to judge whether to keep it and what `hum.leak` should be.
 3. **A semitone barely matters.** A glyph's hold drops only about 7% one semitone off its note, so a path can pick a neighbour's vibration near the wrong note.
 4. **Batteries that affect each other.** These are still refused, since there's no rule yet.
-5. **Tooling.** Turn the design method into a repo script, or a "tune this piece" button in the workbench.
-6. **Housekeeping.** Push the branch or merge it into `main` (ask first), and check the UI in a browser.
-7. **Bigger items from the known gaps:** mana flow, wear, and which chord makes which effect. Also a Bible test file for Law 2.
+5. **Chord evaluation (built 2026-12-20, see [effectiveness-guide.md](effectiveness-guide.md)).** Formulas carry an optional `intent`, and `Evaluator` grades each circuit against it. Next: show it in the workbench, then let the designer optimise it.
+6. **Tooling.** Turn the design method into a repo script, or a "tune this piece" button in the workbench.
+7. **Housekeeping.** Push the branch or merge it into `main` (ask first), and check the UI in a browser.
+8. **Bigger items from the known gaps:** mana flow, wear, and which chord makes which effect. Also a Bible test file for Law 2.
 
 After any deliberate rule change, re-record `sheet-cases.json` from the Java output. Regenerate the boards, re-check the three tuned boards (their notes will move), and update CLAUDE.md and `docs/provisional-physics.md`.
 

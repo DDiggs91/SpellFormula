@@ -12,7 +12,7 @@ import java.util.List;
  * <p>Nodes are points on a 3D board, named by id; lines join two nodes by id.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines) {
+public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines, Intent intent) {
 
     /** The format version this code reads and writes. */
     public static final int SCHEMA_VERSION = 1;
@@ -20,6 +20,11 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
     public FormulaDocument {
         nodes = nodes == null ? List.of() : List.copyOf(nodes);
         lines = lines == null ? List.of() : List.copyOf(lines);
+    }
+
+    /** A formula with no intent. */
+    public FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines) {
+        this(schemaVersion, name, nodes, lines, null);
     }
 
     public enum Kind {
@@ -47,7 +52,27 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
     /** A straight line between two nodes, by id. */
     public record Line(String from, String to) {}
 
+    /**
+     * What the formula is meant to do, so {@link Evaluator} can grade it. On a board with several
+     * batteries it applies to each circuit. Only notes is required; targets that are not modelled yet
+     * (efficiency, lifetime, battery output) are kept and reported as such.
+     *
+     * @param notes the notes it should sound, one per piece, such as "A4" or "C#" (any octave)
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Intent(List<String> notes, Double minLoudness, Double maxWidth, Double maxHeight,
+            Double minEfficiency, Double minLifetimeHours, Double maxBatteryOutput) {
+
+        public Intent {
+            notes = notes == null ? List.of() : List.copyOf(notes);
+        }
+
+        public Intent(List<String> notes) {
+            this(notes, null, null, null, null, null, null);
+        }
+    }
+
     public FormulaDocument withName(String newName) {
-        return new FormulaDocument(schemaVersion, newName, nodes, lines);
+        return new FormulaDocument(schemaVersion, newName, nodes, lines, intent);
     }
 }
