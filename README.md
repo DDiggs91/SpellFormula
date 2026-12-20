@@ -1,0 +1,2 @@
+# SpellFormula
+SimpleSpellFormula
