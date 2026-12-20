@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "Line folded back on itself",
+  "nodes": [
+    {
+      "id": "narrow",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "joint",
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "joint",
+      "position": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "output",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "wide",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 2,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "joint",
+      "position": {
+        "x": 5,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "joint",
+      "position": {
+        "x": 5,
+        "y": 10,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 2,
+        "y": 10,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n5",
+      "kind": "output",
+      "position": {
+        "x": 0,
+        "y": 10,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "narrow",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n3",
+      "to": "1.n4"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "wide",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n3",
+      "to": "2.n4"
+    },
+    {
+      "from": "2.n4",
+      "to": "2.n5"
+    }
+  ]
+}

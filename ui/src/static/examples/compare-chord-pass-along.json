@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "name": "Passing a chord along",
+  "nodes": [
+    {
+      "id": "through-Csharp",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n6",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n7",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "without-Csharp",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 18,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n5",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 18,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "through-Csharp",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "1.n6",
+      "to": "1.n7"
+    },
+    {
+      "from": "without-Csharp",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n4",
+      "to": "2.n5"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "name": "Adding notes to a chord",
+  "nodes": [
+    {
+      "id": "two-notes",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "three-notes",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 8,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 8,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 8,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 8,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 9,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n5",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 9,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n6",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n7",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "four-notes",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 16,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 16,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 16,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 16,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n4",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 17,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n5",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 17,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n6",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n7",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n8",
+      "kind": "glyph",
+      "glyph": "PI",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 18,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n9",
+      "kind": "glyph",
+      "glyph": "PI",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 18,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "two-notes",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "three-notes",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n4",
+      "to": "2.n5"
+    },
+    {
+      "from": "2.n6",
+      "to": "2.n7"
+    },
+    {
+      "from": "four-notes",
+      "to": "3.n1"
+    },
+    {
+      "from": "3.n1",
+      "to": "3.n2"
+    },
+    {
+      "from": "3.n2",
+      "to": "3.n3"
+    },
+    {
+      "from": "3.n4",
+      "to": "3.n5"
+    },
+    {
+      "from": "3.n6",
+      "to": "3.n7"
+    },
+    {
+      "from": "3.n8",
+      "to": "3.n9"
+    }
+  ]
+}

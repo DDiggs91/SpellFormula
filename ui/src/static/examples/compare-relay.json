@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "name": "Relay to a path out of reach",
+  "nodes": [
+    {
+      "id": "no-relay",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 5.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 5.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "relay",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 17.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 17.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n6",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 14.75,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n7",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 14.75,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "no-relay",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "relay",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n4",
+      "to": "2.n5"
+    },
+    {
+      "from": "2.n6",
+      "to": "2.n7"
+    }
+  ]
+}

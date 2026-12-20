@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "name": "Well tuned: A and A an octave up",
+  "nodes": [
+    {
+      "id": "A4-A5",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 5,
+      "position": {
+        "x": 1.41,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "output",
+      "position": {
+        "x": 2.12,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "joint",
+      "position": {
+        "x": 1.26,
+        "y": 0.78,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1.73,
+      "position": {
+        "x": 1.35,
+        "y": 0.78,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 0.73,
+      "position": {
+        "x": 1.56,
+        "y": 0.78,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n6",
+      "kind": "joint",
+      "position": {
+        "x": 2.74,
+        "y": 0.78,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "A4-A5",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n3",
+      "to": "1.n4"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "1.n5",
+      "to": "1.n6"
+    }
+  ]
+}

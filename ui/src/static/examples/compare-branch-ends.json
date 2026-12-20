@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "name": "Branches with and without outputs",
+  "nodes": [
+    {
+      "id": "one-output",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "joint",
+      "position": {
+        "x": 3,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.414213562373095,
+        "y": 0.5857864376269051,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 5,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.414213562373095,
+        "y": 3.414213562373095,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n6",
+      "kind": "output",
+      "position": {
+        "x": 5.121320343559643,
+        "y": 4.121320343559642,
+        "z": 0
+      }
+    },
+    {
+      "id": "three-outputs",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 14,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 14,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "joint",
+      "position": {
+        "x": 3,
+        "y": 14,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.414213562373095,
+        "y": 12.585786437626904,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "output",
+      "position": {
+        "x": 5.121320343559643,
+        "y": 11.878679656440358,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 5,
+        "y": 14,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n6",
+      "kind": "output",
+      "position": {
+        "x": 6,
+        "y": 14,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n7",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.414213562373095,
+        "y": 15.414213562373096,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n8",
+      "kind": "output",
+      "position": {
+        "x": 5.121320343559643,
+        "y": 16.121320343559642,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "one-output",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n4"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n5"
+    },
+    {
+      "from": "1.n5",
+      "to": "1.n6"
+    },
+    {
+      "from": "three-outputs",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n3",
+      "to": "2.n4"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n5"
+    },
+    {
+      "from": "2.n5",
+      "to": "2.n6"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n7"
+    },
+    {
+      "from": "2.n7",
+      "to": "2.n8"
+    }
+  ]
+}

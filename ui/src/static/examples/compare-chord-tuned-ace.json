@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "name": "Well tuned: A, C, E",
+  "nodes": [
+    {
+      "id": "A4-C5-E5",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 4.03,
+      "position": {
+        "x": 1.4,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "output",
+      "position": {
+        "x": 2.16,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "joint",
+      "position": {
+        "x": 1.45,
+        "y": 1.81,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "ALPHA",
+      "size": 4.96,
+      "position": {
+        "x": 1.68,
+        "y": 1.81,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "ALPHA",
+      "size": 0.35,
+      "position": {
+        "x": 2.32,
+        "y": 1.81,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n6",
+      "kind": "joint",
+      "position": {
+        "x": 4.22,
+        "y": 1.81,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n7",
+      "kind": "joint",
+      "position": {
+        "x": 2.3,
+        "y": 0.36,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n8",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 4.15,
+      "position": {
+        "x": 2.59,
+        "y": 0.36,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n9",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 0.91,
+      "position": {
+        "x": 3.59,
+        "y": 0.36,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n10",
+      "kind": "joint",
+      "position": {
+        "x": 4.33,
+        "y": 0.36,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "A4-C5-E5",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n3",
+      "to": "1.n4"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "1.n5",
+      "to": "1.n6"
+    },
+    {
+      "from": "1.n7",
+      "to": "1.n8"
+    },
+    {
+      "from": "1.n8",
+      "to": "1.n9"
+    },
+    {
+      "from": "1.n9",
+      "to": "1.n10"
+    }
+  ]
+}

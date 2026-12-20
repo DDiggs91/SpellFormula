@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "Which note has the battery",
+  "nodes": [
+    {
+      "id": "A-feeds-Csharp",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 1,
+        "z": 0
+      }
+    },
+    {
+      "id": "Csharp-feeds-A",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "glyph",
+      "glyph": "BETA",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 7,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 8,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 6,
+        "y": 8,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "A-feeds-Csharp",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "Csharp-feeds-A",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n4",
+      "to": "2.n5"
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "name": "Well tuned: C, E, G, C",
+  "nodes": [
+    {
+      "id": "C4-E4-G4-C5",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "ALPHA",
+      "size": 1.935,
+      "position": {
+        "x": 2.48,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "output",
+      "position": {
+        "x": 3.562,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "joint",
+      "position": {
+        "x": -1.345,
+        "y": 0.30799999999999983,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 0.6,
+      "position": {
+        "x": -0.596,
+        "y": 0.30799999999999983,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1.4,
+      "position": {
+        "x": 1.978,
+        "y": 0.30799999999999983,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n6",
+      "kind": "joint",
+      "position": {
+        "x": 2.609,
+        "y": 0.30799999999999983,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n7",
+      "kind": "joint",
+      "position": {
+        "x": -0.913,
+        "y": 5.88,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n8",
+      "kind": "glyph",
+      "glyph": "PI",
+      "size": 1.332,
+      "position": {
+        "x": -0.115,
+        "y": 5.88,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n9",
+      "kind": "glyph",
+      "glyph": "PI",
+      "size": 1.706,
+      "position": {
+        "x": 2.42,
+        "y": 5.88,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n10",
+      "kind": "joint",
+      "position": {
+        "x": 2.965,
+        "y": 5.88,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n11",
+      "kind": "joint",
+      "position": {
+        "x": -0.874,
+        "y": 4.893,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n12",
+      "kind": "glyph",
+      "glyph": "ALPHA",
+      "size": 0.515,
+      "position": {
+        "x": -0.416,
+        "y": 4.893,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n13",
+      "kind": "glyph",
+      "glyph": "ALPHA",
+      "size": 1.65,
+      "position": {
+        "x": 1.719,
+        "y": 4.893,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n14",
+      "kind": "joint",
+      "position": {
+        "x": 2.157,
+        "y": 4.893,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "C4-E4-G4-C5",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n3",
+      "to": "1.n4"
+    },
+    {
+      "from": "1.n4",
+      "to": "1.n5"
+    },
+    {
+      "from": "1.n5",
+      "to": "1.n6"
+    },
+    {
+      "from": "1.n7",
+      "to": "1.n8"
+    },
+    {
+      "from": "1.n8",
+      "to": "1.n9"
+    },
+    {
+      "from": "1.n9",
+      "to": "1.n10"
+    },
+    {
+      "from": "1.n11",
+      "to": "1.n12"
+    },
+    {
+      "from": "1.n12",
+      "to": "1.n13"
+    },
+    {
+      "from": "1.n13",
+      "to": "1.n14"
+    }
+  ]
+}

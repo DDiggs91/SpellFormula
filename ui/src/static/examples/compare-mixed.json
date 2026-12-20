@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "name": "Notes on the branches",
+  "nodes": [
+    {
+      "id": "A-and-A",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "joint",
+      "position": {
+        "x": 2,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.59808,
+        "y": 0.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.59808,
+        "y": 3.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "A-and-B",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "joint",
+      "position": {
+        "x": 2,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.59808,
+        "y": 10.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "glyph",
+      "glyph": "CHI",
+      "size": 1,
+      "position": {
+        "x": 4.59808,
+        "y": 13.5,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "A-and-A",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n4"
+    },
+    {
+      "from": "A-and-B",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n4"
+    }
+  ]
+}

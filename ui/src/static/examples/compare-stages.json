@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "name": "Split in one stage or two",
+  "nodes": [
+    {
+      "id": "one-stage",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "joint",
+      "position": {
+        "x": 2,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 5,
+        "y": 3,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.12132,
+        "y": 0.8786800000000001,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.12132,
+        "y": 5.12132,
+        "z": 0
+      }
+    },
+    {
+      "id": "two-stages",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "joint",
+      "position": {
+        "x": 2,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.12132,
+        "y": 12.87868,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "joint",
+      "position": {
+        "x": 2.70711,
+        "y": 15.70711,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n5",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.70711,
+        "y": 15.70711,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n6",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 2.70711,
+        "y": 17.70711,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "one-stage",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n4"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n5"
+    },
+    {
+      "from": "two-stages",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n4"
+    },
+    {
+      "from": "2.n4",
+      "to": "2.n5"
+    },
+    {
+      "from": "2.n4",
+      "to": "2.n6"
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+[
+  {"file": "compare-note.json", "label": "Glyph note", "group": "Glyphs on one line", "circuits": [
+    {"label": "both-A", "case": "a---a-"},
+    {"label": "both-B", "case": "b---b-"}
+  ]},
+  {"file": "compare-order.json", "label": "Glyph order", "group": "Glyphs on one line", "circuits": [
+    {"label": "A-then-B", "case": "a---b-"},
+    {"label": "B-then-A", "case": "b---a-"}
+  ]},
+  {"file": "compare-spacing-same.json", "label": "Spacing, two A glyphs", "group": "Glyphs on one line", "circuits": [
+    {"label": "3-apart", "case": "a---a-"},
+    {"label": "5-apart", "case": "a-----a-"}
+  ]},
+  {"file": "compare-spacing-a-b.json", "label": "Spacing, A then B", "group": "Glyphs on one line", "circuits": [
+    {"label": "3-apart", "case": "a---b-"},
+    {"label": "5-apart", "case": "a-----b-"}
+  ]},
+  {"file": "compare-spacing-b-a.json", "label": "Spacing, B then A", "group": "Glyphs on one line", "circuits": [
+    {"label": "3-apart", "case": "b---a-"},
+    {"label": "5-apart", "case": "b-----a-"}
+  ]},
+  {"file": "compare-size-same.json", "label": "Glyph size, two A glyphs", "group": "Glyphs on one line", "circuits": [
+    {"label": "both-small", "case": "a---a-"},
+    {"label": "first-big", "case": "A---a-"},
+    {"label": "both-big", "case": "A---A-"}
+  ]},
+  {"file": "compare-size-a-b.json", "label": "Glyph size, A then B", "group": "Glyphs on one line", "circuits": [
+    {"label": "both-small", "case": "a---b-"},
+    {"label": "first-big", "case": "A---b-"},
+    {"label": "both-big", "case": "A---B-"}
+  ]},
+  {"file": "compare-interval.json", "label": "Interval from A", "group": "Glyphs on one line", "circuits": [
+    {"label": "A-Asharp", "paths": ["bat@0,0 A@1,0 A#@4,0 out@5,0"]},
+    {"label": "A-Csharp", "paths": ["bat@0,0 A@1,0 C#@4,0 out@5,0"]},
+    {"label": "A-Dsharp", "paths": ["bat@0,0 A@1,0 D#@4,0 out@5,0"]}
+  ]},
+  {"file": "compare-transposed.json", "label": "Same interval, different notes", "group": "Glyphs on one line", "circuits": [
+    {"label": "A-B", "paths": ["bat@0,0 A@1,0 B@4,0 out@5,0"]},
+    {"label": "C-D", "paths": ["bat@0,0 C@1,0 D@4,0 out@5,0"]},
+    {"label": "F-G", "paths": ["bat@0,0 F@1,0 G@4,0 out@5,0"]}
+  ]},
+  {"file": "compare-count.json", "label": "Number of A glyphs", "group": "Glyphs on one line", "circuits": [
+    {"label": "one", "paths": ["bat@0,0 A@4,0 out@8,0"]},
+    {"label": "two", "paths": ["bat@0,0 A@2,0 A@6,0 out@8,0"]},
+    {"label": "three", "paths": ["bat@0,0 A@2,0 A@4,0 A@6,0 out@8,0"]}
+  ]},
+  {"file": "compare-big-or-two.json", "label": "One big glyph or two small", "group": "Glyphs on one line", "circuits": [
+    {"label": "one-big", "paths": ["bat@0,0 A*2@3,0 out@6,0"]},
+    {"label": "two-small", "paths": ["bat@0,0 A@2.75,0 A@3.25,0 out@6,0"]}
+  ]},
+  {"file": "compare-outvoting.json", "label": "B outvoted by A glyphs", "group": "Glyphs on one line", "circuits": [
+    {"label": "B-alone", "paths": ["bat@0,0 B@2,0 out@7,0"]},
+    {"label": "one-A", "paths": ["bat@0,0 B@2,0 A@4,0 out@7,0"]},
+    {"label": "two-A", "paths": ["bat@0,0 B@2,0 A@4,0 A@6,0 out@7,0"]}
+  ]},
+  {"file": "compare-odd-one.json", "label": "Place of the odd note out", "group": "Glyphs on one line", "circuits": [
+    {"label": "B-first", "paths": ["bat@0,0 B@1,0 A@3,0 A@5,0 out@6,0"]},
+    {"label": "B-middle", "paths": ["bat@0,0 A@1,0 B@3,0 A@5,0 out@6,0"]},
+    {"label": "B-last", "paths": ["bat@0,0 A@1,0 A@3,0 B@5,0 out@6,0"]}
+  ]},
+  {"file": "compare-position.json", "label": "Place of a single glyph", "group": "Glyphs on one line", "circuits": [
+    {"label": "near-battery", "paths": ["bat@0,0 A@1,0 out@6,0"]},
+    {"label": "halfway", "paths": ["bat@0,0 A@3,0 out@6,0"]},
+    {"label": "near-output", "paths": ["bat@0,0 A@5,0 out@6,0"]}
+  ]},
+  {"file": "compare-tiny.json", "label": "Very small glyph", "group": "Glyphs on one line", "circuits": [
+    {"label": "no-glyph", "paths": ["bat@0,0 out@5,0"]},
+    {"label": "size-0.1", "paths": ["bat@0,0 A*0.1@3,0 out@5,0"]},
+    {"label": "size-1", "paths": ["bat@0,0 A@3,0 out@5,0"]}
+  ]},
+  {"file": "compare-huge.json", "label": "Very large glyph", "group": "Glyphs on one line", "circuits": [
+    {"label": "size-2", "paths": ["bat@0,0 A*2@3,0 out@5,0"]},
+    {"label": "size-5", "paths": ["bat@0,0 A*5@3,0 out@5,0"]},
+    {"label": "size-10", "paths": ["bat@0,0 A*10@3,0 out@5,0"]}
+  ]},
+  {"file": "compare-ends.json", "label": "Line length at each end", "group": "Shape of the line", "circuits": [
+    {"label": "short-ends", "case": "a---a-"},
+    {"label": "long-output", "case": "a---a---"},
+    {"label": "long-start", "case": "---a---a-"}
+  ]},
+  {"file": "compare-bare-length.json", "label": "Bare line length", "group": "Shape of the line", "circuits": [
+    {"label": "length-3", "paths": ["bat@0,0 out@3,0"]},
+    {"label": "length-5", "paths": ["bat@0,0 out@5,0"]},
+    {"label": "length-7", "paths": ["bat@0,0 out@7,0"]}
+  ]},
+  {"file": "compare-bend.json", "label": "Bend in the line", "group": "Shape of the line", "circuits": [
+    {"label": "straight", "paths": ["bat@0,0 A@1,0 .@3,0 A@5,0 out@6,0"]},
+    {"label": "right-angle", "paths": ["bat@0,0 A@1,0 .@3,0 A@3,2 out@3,3"]},
+    {"label": "sharp-turn", "paths": ["bat@0,0 A@1,0 .@3,0 A@1.58579,1.41421 out@0.87868,2.12132"]}
+  ]},
+  {"file": "compare-hairpin.json", "label": "Line folded back on itself", "group": "Shape of the line", "circuits": [
+    {"label": "narrow", "paths": ["bat@0,0 A@2,0 .@6,0 .@6,1 A@2,1 out@0,1"]},
+    {"label": "wide", "paths": ["bat@0,0 A@2,0 .@5,0 .@5,3 A@2,3 out@0,3"]}
+  ]},
+  {"file": "compare-dead-end.json", "label": "Dead end or output", "group": "Shape of the line", "circuits": [
+    {"label": "dead-end", "paths": ["bat@0,0 A@1,0 A@4,0"]},
+    {"label": "output", "paths": ["bat@0,0 A@1,0 A@4,0 out@5,0"]}
+  ]},
+  {"file": "compare-loop.json", "label": "Closed loop", "group": "Shape of the line", "circuits": [
+    {"label": "closed", "paths": ["bat@0,0 A@1,0 A@3.59808,-1.5 A@3.59808,1.5 @1,0"]},
+    {"label": "open", "paths": ["bat@0,0 A@1,0 A@3.59808,-1.5", "@1,0 A@3.59808,1.5"]}
+  ]},
+  {"file": "compare-branches.json", "label": "Number of branches", "group": "Branches", "circuits": [
+    {"label": "two-branches", "case": "a--Y(--a, --a-)"},
+    {"label": "three-branches", "case": "a--X(--a, --a, --a-)"}
+  ]},
+  {"file": "compare-branch-ends.json", "label": "Branches with and without outputs", "group": "Branches", "circuits": [
+    {"label": "one-output", "case": "a--X(--a, --a, --a-)"},
+    {"label": "three-outputs", "case": "a--X(--a-, --a-, --a-)"}
+  ]},
+  {"file": "compare-split-place.json", "label": "Where the line splits", "group": "Branches", "circuits": [
+    {"label": "near-battery", "paths": ["bat@0,0 .@1,0 A@4.4641,-2.0", "@1,0 A@4.4641,2.0"]},
+    {"label": "near-end", "paths": ["bat@0,0 .@4,0 A@4.86603,-0.5", "@4,0 A@4.86603,0.5"]}
+  ]},
+  {"file": "compare-uneven.json", "label": "Uneven branches", "group": "Branches", "circuits": [
+    {"label": "equal", "paths": ["bat@0,0 A@1,0 .@2,0 A@4.59808,-1.5", "@2,0 A@4.59808,1.5"]},
+    {"label": "uneven", "paths": ["bat@0,0 A@1,0 .@2,0 A@2.86603,-0.5", "@2,0 A@6.33013,2.5"]}
+  ]},
+  {"file": "compare-mixed.json", "label": "Notes on the branches", "group": "Branches", "circuits": [
+    {"label": "A-and-A", "paths": ["bat@0,0 A@1,0 .@2,0 A@4.59808,-1.5", "@2,0 A@4.59808,1.5"]},
+    {"label": "A-and-B", "paths": ["bat@0,0 A@1,0 .@2,0 A@4.59808,-1.5", "@2,0 B@4.59808,1.5"]}
+  ]},
+  {"file": "compare-junction.json", "label": "Glyph at the junction", "group": "Branches", "circuits": [
+    {"label": "plain", "paths": ["bat@0,0 .@3,0 A@4.73205,-1.0", "@3,0 A@4.73205,1.0"]},
+    {"label": "A-junction", "paths": ["bat@0,0 A@3,0 A@4.73205,-1.0", "@3,0 A@4.73205,1.0"]},
+    {"label": "B-junction", "paths": ["bat@0,0 B@3,0 A@4.73205,-1.0", "@3,0 A@4.73205,1.0"]}
+  ]},
+  {"file": "compare-angle.json", "label": "Angle between branches", "group": "Branches", "circuits": [
+    {"label": "narrow", "paths": ["bat@0,0 A@1,0 .@2,0 A@4.89778,-0.77646", "@2,0 A@4.89778,0.77646"]},
+    {"label": "medium", "paths": ["bat@0,0 A@1,0 .@2,0 A@4.12132,-2.12132", "@2,0 A@4.12132,2.12132"]},
+    {"label": "wide", "paths": ["bat@0,0 A@1,0 .@2,0 A@2.77646,-2.89778", "@2,0 A@2.77646,2.89778"]}
+  ]},
+  {"file": "compare-stages.json", "label": "Split in one stage or two", "group": "Branches", "circuits": [
+    {"label": "one-stage", "paths": ["bat@0,0 A@1,0 .@2,0 A@5,0", "@2,0 A@4.12132,-2.12132", "@2,0 A@4.12132,2.12132"]},
+    {"label": "two-stages", "paths": ["bat@0,0 A@1,0 .@2,0 A@4.12132,-2.12132", "@2,0 .@2.70711,0.70711 A@4.70711,0.70711", "@2.70711,0.70711 A@2.70711,2.70711"]}
+  ]},
+  {"file": "compare-neighbour-note.json", "label": "Note of a neighbouring path", "group": "Separate paths", "circuits": [
+    {"label": "alone", "case": "---a---a-"},
+    {"label": "A-beside", "case": "---a---a-; a---a @ 3, 1"},
+    {"label": "B-beside", "case": "---a---a-; b---b @ 3, 1"}
+  ]},
+  {"file": "compare-gap-near.json", "label": "Gap to a neighbour, 1 to 3", "group": "Separate paths", "circuits": [
+    {"label": "gap-1", "case": "---a---a-; a---a @ 3, 1"},
+    {"label": "gap-2", "case": "---a---a-; a---a @ 3, 2"},
+    {"label": "gap-3", "case": "---a---a-; a---a @ 3, 3"}
+  ]},
+  {"file": "compare-gap-far.json", "label": "Gap to a neighbour, 4 to 6", "group": "Separate paths", "circuits": [
+    {"label": "gap-4", "case": "---a---a-; a---a @ 3, 4"},
+    {"label": "gap-5", "case": "---a---a-; a---a @ 3, 5"},
+    {"label": "gap-6", "fixture": "beyond-reach"}
+  ]},
+  {"file": "compare-neighbour-angle.json", "label": "Angle of a neighbouring path", "group": "Separate paths", "circuits": [
+    {"label": "parallel", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@3,1 A@6,1"]},
+    {"label": "slanted", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@3,1 A@5.12132,3.12132"]},
+    {"label": "right-angle", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@3,1 A@3,4"]}
+  ]},
+  {"file": "compare-neighbour-place.json", "label": "Place of a neighbouring path", "group": "Separate paths", "circuits": [
+    {"label": "battery-end", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@0,1 A@2,1"]},
+    {"label": "middle", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@2.5,1 A@4.5,1"]},
+    {"label": "output-end", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@5,1 A@7,1"]}
+  ]},
+  {"file": "compare-two-neighbours.json", "label": "Two neighbours, same side or both", "group": "Separate paths", "circuits": [
+    {"label": "same-side", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@0.5,1 A@3,1", "A@4,1 A@6.5,1"]},
+    {"label": "both-sides", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@0.5,1 A@3,1", "A@4,-1 A@6.5,-1"]}
+  ]},
+  {"file": "compare-relay.json", "label": "Relay to a path out of reach", "group": "Separate paths", "circuits": [
+    {"label": "no-relay", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@3,5.5 A@6,5.5"]},
+    {"label": "relay", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@3,5.5 A@6,5.5", "A@3,2.75 A@6,2.75"]}
+  ]},
+  {"file": "compare-chord.json", "label": "Three-note chord", "group": "Chords", "circuits": [
+    {"label": "A", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0"]},
+    {"label": "A-Csharp", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1"]},
+    {"label": "A-Csharp-E", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-1 E@6,-1"]}
+  ]},
+  {"file": "compare-chord-interval.json", "label": "Chord interval", "group": "Chords", "circuits": [
+    {"label": "A-C", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C@3,1 C@6,1"]},
+    {"label": "A-E", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "E@3,1 E@6,1"]},
+    {"label": "A-Fsharp", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "F#@3,1 F#@6,1"]}
+  ]},
+  {"file": "compare-chord-clash.json", "label": "Clashing or matching notes", "group": "Chords", "circuits": [
+    {"label": "A-Asharp", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A#@3,1 A#@6,1"]},
+    {"label": "A-Dsharp", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "D#@3,1 D#@6,1"]},
+    {"label": "A-A", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "A@3,1 A@6,1"]}
+  ]},
+  {"file": "compare-chord-battery-note.json", "label": "Which note has the battery", "group": "Chords", "circuits": [
+    {"label": "A-feeds-Csharp", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1"]},
+    {"label": "Csharp-feeds-A", "paths": ["bat@0,0 C#@3,0 C#@6,0 out@7,0", "A@3,1 A@6,1"]}
+  ]},
+  {"file": "compare-chord-gap.json", "label": "Gap between two chord notes", "group": "Chords", "circuits": [
+    {"label": "gap-1", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1"]},
+    {"label": "gap-2", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,2 C#@6,2"]},
+    {"label": "gap-4", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,4 C#@6,4"]}
+  ]},
+  {"file": "compare-chord-firmness.json", "label": "Firmness of the second note", "group": "Chords", "circuits": [
+    {"label": "small", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#*0.5@3,1 C#*0.5@6,1"]},
+    {"label": "big", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#*3@3,1 C#*3@6,1"]},
+    {"label": "three-small", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#*0.5@3,1 C#*0.5@4.5,1 C#*0.5@6,1"]}
+  ]},
+  {"file": "compare-chord-major-minor.json", "label": "Major or minor", "group": "Chords", "circuits": [
+    {"label": "major", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-1 E@6,-1"]},
+    {"label": "minor", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C@3,1 C@6,1", "E@3,-1 E@6,-1"]}
+  ]},
+  {"file": "compare-chord-fix-e.json", "label": "Bringing the E into tune", "group": "Chords", "circuits": [
+    {"label": "as-is", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-1 E@6,-1"]},
+    {"label": "big-E", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E*3@3,-1 E*3@6,-1"]},
+    {"label": "E-further", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-2 E@6,-2"]}
+  ]},
+  {"file": "compare-chord-arrangement.json", "label": "Arrangement of three notes", "group": "Chords", "circuits": [
+    {"label": "battery-middle", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-1 E@6,-1"]},
+    {"label": "stacked", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,2 E@6,2"]}
+  ]},
+  {"file": "compare-chord-root.json", "label": "Same chord, different root", "group": "Chords", "circuits": [
+    {"label": "A-Csharp-E", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-1 E@6,-1"]},
+    {"label": "C-E-G", "paths": ["bat@0,0 C@3,0 C@6,0 out@7,0", "E@3,1 E@6,1", "G@3,-1 G@6,-1"]},
+    {"label": "D-Fsharp-A", "paths": ["bat@0,0 D@3,0 D@6,0 out@7,0", "F#@3,1 F#@6,1", "A@3,-1 A@6,-1"]}
+  ]},
+  {"file": "compare-chord-even.json", "label": "Evenly spaced notes", "group": "Chords", "circuits": [
+    {"label": "four-apart", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "F@3,-1 F@6,-1"]},
+    {"label": "three-apart", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C@3,1 C@6,1", "D#@3,-1 D#@6,-1"]}
+  ]},
+  {"file": "compare-chord-build-up.json", "label": "Adding notes to a chord", "group": "Chords", "circuits": [
+    {"label": "two-notes", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1"]},
+    {"label": "three-notes", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-1 E@6,-1"]},
+    {"label": "four-notes", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,1 C#@6,1", "E@3,-1 E@6,-1", "G@3,2 G@6,2"]}
+  ]},
+  {"file": "compare-chord-pass-along.json", "label": "Passing a chord along", "group": "Chords", "circuits": [
+    {"label": "through-Csharp", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "C#@3,3 C#@6,3", "E@3,6 E@6,6"]},
+    {"label": "without-Csharp", "paths": ["bat@0,0 A@3,0 A@6,0 out@7,0", "E@3,6 E@6,6"]}
+  ]},
+  {"file": "compare-chord-tuned-octave.json", "label": "Well tuned: A and A an octave up", "group": "Chords", "circuits": [
+    {"label": "A4-A5", "paths": ["bat@0,0 A*5@1.41,0 out@2.12,0", ".@1.26,0.78 A*1.73@1.35,0.78 A*0.73@1.56,0.78 .@2.74,0.78"]}
+  ]},
+  {"file": "compare-chord-tuned-ace.json", "label": "Well tuned: A, C, E", "group": "Chords", "circuits": [
+    {"label": "A4-C5-E5", "paths": ["bat@0,0 A*4.03@1.4,0 out@2.16,0", ".@1.45,0.81 C*4.96@1.68,0.81 C*0.35@2.32,0.81 .@4.22,0.81", ".@2.3,-0.64 E*4.15@2.59,-0.64 E*0.91@3.59,-0.64 .@4.33,-0.64"]}
+  ]},
+  {"file": "compare-chord-tuned-cegc.json", "label": "Well tuned: C, E, G, C", "group": "Chords", "circuits": [
+    {"label": "C4-E4-G4-C5", "paths": ["bat@0,0 C*1.935@2.48,0 out@3.562,0", ".@-1.345,-2.692 E*0.6@-0.596,-2.692 E*1.4@1.978,-2.692 .@2.609,-2.692", ".@-0.913,2.88 G*1.332@-0.115,2.88 G*1.706@2.42,2.88 .@2.965,2.88", ".@-0.874,1.893 C*0.515@-0.416,1.893 C*1.65@1.719,1.893 .@2.157,1.893"]}
+  ]}
+]

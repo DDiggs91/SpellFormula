@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "name": "Bend in the line",
+  "nodes": [
+    {
+      "id": "straight",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "joint",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n4",
+      "kind": "output",
+      "position": {
+        "x": 6,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "right-angle",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "joint",
+      "position": {
+        "x": 3,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3,
+        "y": 8,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n4",
+      "kind": "output",
+      "position": {
+        "x": 3,
+        "y": 9,
+        "z": 0
+      }
+    },
+    {
+      "id": "sharp-turn",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n2",
+      "kind": "joint",
+      "position": {
+        "x": 3,
+        "y": 15,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.58579,
+        "y": 16.41421,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n4",
+      "kind": "output",
+      "position": {
+        "x": 0.87868,
+        "y": 17.12132,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "straight",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "1.n3",
+      "to": "1.n4"
+    },
+    {
+      "from": "right-angle",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "2.n3",
+      "to": "2.n4"
+    },
+    {
+      "from": "sharp-turn",
+      "to": "3.n1"
+    },
+    {
+      "from": "3.n1",
+      "to": "3.n2"
+    },
+    {
+      "from": "3.n2",
+      "to": "3.n3"
+    },
+    {
+      "from": "3.n3",
+      "to": "3.n4"
+    }
+  ]
+}

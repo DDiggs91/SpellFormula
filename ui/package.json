@@ -11,6 +11,7 @@
     "typecheck": "npm run gen:types && tsc --noEmit && tsc --noEmit -p scripts",
     "build": "npm run typecheck && tsc && node scripts/copy-static.ts",
     "watch": "npm run build && (node scripts/copy-static.ts --watch & tsc --watch --preserveWatchOutput)",
+    "gen:comparisons": "node scripts/build-comparisons.ts",
     "clean": "node scripts/clean.ts"
   },
   "devDependencies": {

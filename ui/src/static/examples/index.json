@@ -18,5 +18,270 @@
   {
     "file": "gap-4.json",
     "label": "Two A paths a gap of 4 apart"
+  },
+  {
+    "file": "compare-note.json",
+    "label": "Glyph note",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-order.json",
+    "label": "Glyph order",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-spacing-same.json",
+    "label": "Spacing, two A glyphs",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-spacing-a-b.json",
+    "label": "Spacing, A then B",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-spacing-b-a.json",
+    "label": "Spacing, B then A",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-size-same.json",
+    "label": "Glyph size, two A glyphs",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-size-a-b.json",
+    "label": "Glyph size, A then B",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-interval.json",
+    "label": "Interval from A",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-transposed.json",
+    "label": "Same interval, different notes",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-count.json",
+    "label": "Number of A glyphs",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-big-or-two.json",
+    "label": "One big glyph or two small",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-outvoting.json",
+    "label": "B outvoted by A glyphs",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-odd-one.json",
+    "label": "Place of the odd note out",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-position.json",
+    "label": "Place of a single glyph",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-tiny.json",
+    "label": "Very small glyph",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-huge.json",
+    "label": "Very large glyph",
+    "group": "Glyphs on one line"
+  },
+  {
+    "file": "compare-ends.json",
+    "label": "Line length at each end",
+    "group": "Shape of the line"
+  },
+  {
+    "file": "compare-bare-length.json",
+    "label": "Bare line length",
+    "group": "Shape of the line"
+  },
+  {
+    "file": "compare-bend.json",
+    "label": "Bend in the line",
+    "group": "Shape of the line"
+  },
+  {
+    "file": "compare-hairpin.json",
+    "label": "Line folded back on itself",
+    "group": "Shape of the line"
+  },
+  {
+    "file": "compare-dead-end.json",
+    "label": "Dead end or output",
+    "group": "Shape of the line"
+  },
+  {
+    "file": "compare-loop.json",
+    "label": "Closed loop",
+    "group": "Shape of the line"
+  },
+  {
+    "file": "compare-branches.json",
+    "label": "Number of branches",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-branch-ends.json",
+    "label": "Branches with and without outputs",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-split-place.json",
+    "label": "Where the line splits",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-uneven.json",
+    "label": "Uneven branches",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-mixed.json",
+    "label": "Notes on the branches",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-junction.json",
+    "label": "Glyph at the junction",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-angle.json",
+    "label": "Angle between branches",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-stages.json",
+    "label": "Split in one stage or two",
+    "group": "Branches"
+  },
+  {
+    "file": "compare-neighbour-note.json",
+    "label": "Note of a neighbouring path",
+    "group": "Separate paths"
+  },
+  {
+    "file": "compare-gap-near.json",
+    "label": "Gap to a neighbour, 1 to 3",
+    "group": "Separate paths"
+  },
+  {
+    "file": "compare-gap-far.json",
+    "label": "Gap to a neighbour, 4 to 6",
+    "group": "Separate paths"
+  },
+  {
+    "file": "compare-neighbour-angle.json",
+    "label": "Angle of a neighbouring path",
+    "group": "Separate paths"
+  },
+  {
+    "file": "compare-neighbour-place.json",
+    "label": "Place of a neighbouring path",
+    "group": "Separate paths"
+  },
+  {
+    "file": "compare-two-neighbours.json",
+    "label": "Two neighbours, same side or both",
+    "group": "Separate paths"
+  },
+  {
+    "file": "compare-relay.json",
+    "label": "Relay to a path out of reach",
+    "group": "Separate paths"
+  },
+  {
+    "file": "compare-chord.json",
+    "label": "Three-note chord",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-interval.json",
+    "label": "Chord interval",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-clash.json",
+    "label": "Clashing or matching notes",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-battery-note.json",
+    "label": "Which note has the battery",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-gap.json",
+    "label": "Gap between two chord notes",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-firmness.json",
+    "label": "Firmness of the second note",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-major-minor.json",
+    "label": "Major or minor",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-fix-e.json",
+    "label": "Bringing the E into tune",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-arrangement.json",
+    "label": "Arrangement of three notes",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-root.json",
+    "label": "Same chord, different root",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-even.json",
+    "label": "Evenly spaced notes",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-build-up.json",
+    "label": "Adding notes to a chord",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-pass-along.json",
+    "label": "Passing a chord along",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-tuned-octave.json",
+    "label": "Well tuned: A and A an octave up",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-tuned-ace.json",
+    "label": "Well tuned: A, C, E",
+    "group": "Chords"
+  },
+  {
+    "file": "compare-chord-tuned-cegc.json",
+    "label": "Well tuned: C, E, G, C",
+    "group": "Chords"
   }
 ]

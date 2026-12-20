@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "name": "Where the line splits",
+  "nodes": [
+    {
+      "id": "near-battery",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "joint",
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.4641,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.4641,
+        "y": 4,
+        "z": 0
+      }
+    },
+    {
+      "id": "near-end",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 11,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "joint",
+      "position": {
+        "x": 4,
+        "y": 11,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.86603,
+        "y": 10.5,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 4.86603,
+        "y": 11.5,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "near-battery",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n3"
+    },
+    {
+      "from": "near-end",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n3"
+    }
+  ]
+}

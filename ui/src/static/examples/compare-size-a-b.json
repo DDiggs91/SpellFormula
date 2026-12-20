@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "name": "Glyph size, A then B",
+  "nodes": [
+    {
+      "id": "both-small",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "glyph",
+      "glyph": "CHI",
+      "size": 1,
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "output",
+      "position": {
+        "x": 5,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "first-big",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 2,
+      "position": {
+        "x": 1,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "glyph",
+      "glyph": "CHI",
+      "size": 1,
+      "position": {
+        "x": 4,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "output",
+      "position": {
+        "x": 5,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "both-big",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 2,
+      "position": {
+        "x": 1,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n2",
+      "kind": "glyph",
+      "glyph": "CHI",
+      "size": 2,
+      "position": {
+        "x": 4,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n3",
+      "kind": "output",
+      "position": {
+        "x": 5,
+        "y": 12,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "both-small",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "first-big",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "both-big",
+      "to": "3.n1"
+    },
+    {
+      "from": "3.n1",
+      "to": "3.n2"
+    },
+    {
+      "from": "3.n2",
+      "to": "3.n3"
+    }
+  ]
+}

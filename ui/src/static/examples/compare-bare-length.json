@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "name": "Bare line length",
+  "nodes": [
+    {
+      "id": "length-3",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "output",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "length-5",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "output",
+      "position": {
+        "x": 5,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "length-7",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n1",
+      "kind": "output",
+      "position": {
+        "x": 7,
+        "y": 12,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "length-3",
+      "to": "1.n1"
+    },
+    {
+      "from": "length-5",
+      "to": "2.n1"
+    },
+    {
+      "from": "length-7",
+      "to": "3.n1"
+    }
+  ]
+}
