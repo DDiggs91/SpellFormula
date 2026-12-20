@@ -14,6 +14,7 @@ wave is a sine curve. The rules that tie it together:
     from its note. That was tried first and rejected.)
 A frequency is one of the formula's vibrations (modes) only if all of these can hold at once.
 
+A mode that leaves any line unpowered (still along its whole length) is ignored.
 Which mode the formula settles into: the one its glyphs hold best, summing for each glyph
 size x influence x hold, where influence = height^2 at the glyph (highest point of the network
 = 1) and hold = (1 + cos(detune)) / 2, 1 on the glyph's note and 0 a tritone away.
@@ -196,27 +197,39 @@ def modes(root):
     return found
 
 
+UNPOWERED = 1e-3  # a line whose highest point is below this share of the network's is unpowered
+
+
 def heights(root, k):
-    """The wave height at each glyph, with the highest point of the whole network = 1."""
-    found = {"peak": 0.0, "glyphs": {}}
+    """The wave height at each glyph, with the highest point of the whole network = 1.
+
+    Returns None if any line is unpowered (stays still) in this mode.
+    """
+    found = {"peak": 0.0, "glyphs": {}, "lines": []}
 
     def visit_line(line, scale):
+        top = [0.0]
+
         def visit(kind, *args):
             if kind == "bare":
                 state, length = args
                 steps = max(1, int(length / 0.01))
                 for i in range(steps + 1):
-                    found["peak"] = max(found["peak"], abs(back(state, k, length * i / steps)[0] * scale))
+                    top[0] = max(top[0], abs(back(state, k, length * i / steps)[0] * scale))
             else:
                 note, size, off, u = args
                 found["glyphs"][(id(line), off)] = u * scale
         walk(line, k, visit)
+        found["lines"].append(top[0])
+        found["peak"] = max(found["peak"], top[0])
         if isinstance(line.end, list):
             starts = [start_state(b, k) for b in line.end]
             for i, branch in enumerate(line.end):
                 visit_line(branch, scale * math.prod(s[0] for j, s in enumerate(starts) if j != i))
 
     visit_line(root, 1.0)
+    if min(found["lines"]) < UNPOWERED * found["peak"]:
+        return None
     return {key: (u / found["peak"]) ** 2 for key, u in found["glyphs"].items()}
 
 
@@ -226,6 +239,8 @@ def settle(pattern):
     best = None
     for k in modes(root):
         h = heights(root, k)
+        if h is None:
+            continue  # a mode that leaves a line unpowered is ignored
         influence = [h[(id(line), off)] for _, _, line, off in glyphs]
         hold = [(1 + math.cos(2 * math.pi * detune(note, k))) / 2 for note, _, _, _ in glyphs]
         score = sum(size * i * c for (_, size, _, _), i, c in zip(glyphs, influence, hold))
@@ -250,7 +265,7 @@ if __name__ == "__main__":
     for pattern in CASES:
         r = settle(pattern)
         if r is None:
-            print(f"{pattern:<24}  no mode in range")
+            print(f"{pattern:<24}  no powered mode in range")
             continue
         hz = 440 * 2 ** (r["resonance"] / 1200)
         values.append(round(r["resonance"], 1))
