@@ -3,12 +3,13 @@ package com.example.spellformula.engine;
 import java.util.List;
 
 /**
- * Everything the simulator works out about a formula. Durations are in seconds and rates in mana
- * per second. A null duration means "never" (nothing is being used up).
+ * Everything the simulator works out about a formula. Pitches are in Hz and in cents from A4.
  *
- * @param silent true when no mana flows, so the formula has no hum
- * @param tension how strained the settled hum is: the root-mean-square pull, in cents, left over
- *     after the system settles
+ * <p>A formula splits into pieces: connected sets of lines. Piece 0 is the battery's; the others
+ * are separate paths. Each piece sounds one vibration, so separate paths can make a chord.
+ *
+ * @param silent true when the battery's piece has no vibration the battery can drive
+ * @param resonanceHz the battery piece's pitch (null when silent); the other pieces are in pieces
  */
 public record Report(
         boolean silent,
@@ -16,55 +17,74 @@ public record Report(
         Double resonanceCents,
         String resonanceNote,
         Double resonanceCentsOff,
-        Double tension,
-        double demand,
-        double supply,
-        double glyphWork,
-        double lineLoss,
-        double leftover,
-        double leak,
-        Double batteryLifeSeconds,
-        Double patternLifeSeconds,
-        Double runSeconds,
-        Double manaOverRun,
-        boolean conservationOk,
-        double conservationError,
+        List<PieceResult> pieces,
         List<GlyphResult> glyphs,
         List<LineResult> lines,
         List<String> notes) {
 
     /**
-     * @param manaIn mana per second reaching the glyph
-     * @param draw mana per second the glyph uses for its work
-     * @param pull how strongly the glyph pulls its local hum (loudness × mana reaching it × glyph.pull)
-     * @param detuneCents settled hum minus the nearest octave of the glyph's own note
-     * @param pushCents how far this glyph moves the resonance: cents per unit of relative strength
-     *     (positive raises it). Null when silent.
+     * One connected piece of the formula.
+     *
+     * @param battery true for the battery's piece
+     * @param silent true when no vibration the battery drives reaches this piece
+     * @param loudness how much the battery pumps into this piece: drive × share of the chosen vibration
+     * @param strength share × hold of the chosen vibration; the highest strength is the one it sounds
+     * @param candidates the strongest vibrations, best first (the first is the one it sounds)
+     */
+    public record PieceResult(
+            int index,
+            boolean battery,
+            boolean silent,
+            Double hz,
+            Double cents,
+            String note,
+            Double centsOff,
+            Double loudness,
+            Double share,
+            Double strength,
+            int glyphCount,
+            int outputCount,
+            List<Candidate> candidates) {}
+
+    /**
+     * A vibration a piece could sound.
+     *
+     * @param share fraction of the vibration's energy in this piece
+     * @param hold how well the piece's glyphs hold it (sum of size × influence × closeness to their note)
+     * @param strength share × hold
+     * @param drive how hard the battery pumps the vibration as a whole
+     * @param loudness drive × share
+     */
+    public record Candidate(
+            double hz, double cents, String note, double centsOff, double strength, double share, double hold,
+            double drive, double loudness) {}
+
+    /**
+     * @param node index of the glyph's node in the formula
+     * @param piece the piece it belongs to
+     * @param influence its height in the piece's vibration, squared, with the piece's highest point = 1
+     *     (null when the piece is silent)
+     * @param detuneCents the piece's pitch minus the nearest octave of the glyph's own note
+     * @param pushCents how far a bigger glyph moves its piece's pitch: cents per unit of relative size
+     *     (d cents / d ln size). Positive raises it.
      */
     public record GlyphResult(
-            int index,
+            int node,
             String symbol,
             String note,
             double size,
-            double loudness,
-            double manaIn,
-            double draw,
-            double pull,
-            Double humHz,
-            String humNote,
-            Double humCentsOff,
+            int piece,
+            Double influence,
             Double detuneCents,
-            Double dissonance,
-            double wearRate,
-            Double lifeSeconds,
             Double pushCents) {}
 
     /**
-     * @param from index of the glyph the line starts at, or -1 for the battery
-     * @param coupling how strongly the line pulls the hums at its ends together (0 for the battery line)
-     * @param pushCents how far this line moves the resonance, as for glyphs. Null when silent.
+     * @param from index of the node it starts at, or -1 for the battery
+     * @param pushCents how far a longer line moves its piece's pitch: cents per unit of relative length
+     *     (d cents / d ln length), with everything else held in place
+     * @param wave the line's height at evenly spaced points from its start to its end, in the piece's
+     *     vibration, with the piece's highest point = 1 (empty when the piece is silent)
      */
     public record LineResult(
-            int from, int to, double length, double flowIn, double flowOut, double loss, double coupling,
-            Double pushCents) {}
+            int from, int to, double length, int piece, Double pushCents, List<Double> wave) {}
 }

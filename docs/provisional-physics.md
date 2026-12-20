@@ -2,51 +2,46 @@
 
 These are **placeholder rules** for the formula workbench, so it can compute something while the real rules are worked out. They are not part of the Bible. Every number they use is a setting in `config/physics.properties`, which can also be edited in the workbench's Settings tab.
 
-The code is in `src/main/java/com/example/spellformula/engine/Simulator.java`.
+The code is in `src/main/java/com/example/spellformula/engine/Simulator.java`. It is a port of the prototype `experiments/sheet.py` and reproduces its results; the test `SimulatorTest` checks this against `src/test/resources/sheet-cases.txt`, which is `sheet.py`'s output.
 
 ## Shape
 
-A formula is one battery feeding a single chain of glyphs: battery → glyph 1 → glyph 2 → …. Lines join neighbours in the chain, and a line's length is the straight-line distance between its ends. Branching is not supported yet.
+- A formula is a battery, points and straight lines between them. A point is a glyph, a joint (a junction, a bend, or the free start of a separate path) or an output.
+- The battery feeds one line. A point may have at most 4 lines: a split has at most 3 branches.
+- A point with one line is an open end: a dead end if it is a glyph, an output if it is an output.
+- Lines may meet only at a shared point. Lines that cross, or come closer than `link.touch` anywhere else, are refused.
+- **Pieces.** A connected set of lines is a piece. Piece 0 is the battery's; the others are separate paths, with no battery of their own.
+- Formulas can also be typed in the pattern notation (`PatternNotation.java`), such as `a--Y(--a, --a-)` or `---a---a-; a---a @ 3, 1`.
 
-## Flow
+## The vibration
 
-- Each glyph draws `glyph.drawPerSize × size` mana per second to do its work.
-- Each line loses a fraction `1 − exp(−length / line.lossLength)` of the mana entering it, which returns to raw.
-- The chain's demand is what the battery must supply so that every glyph gets its full draw. The battery supplies the smaller of that demand and its output rate.
-- Mana is sent down the chain. Earlier glyphs are served first, so a weak battery starves the glyphs at the end.
-- Glyph work, line loss and anything left at the end of the chain all return to raw. The conservation check confirms that they add up to what the battery supplied (Law 1).
+- **Lines carry a wave** that runs at `wave.speed`. On its own, a line of length L with one end still and the other open sounds `wave.speed / (4 L)`.
+- **Ends.** The battery's end is held still. Outputs, dead ends and the free ends of separate paths are open. At a point where lines meet, the wave has the same height on every line, and what flows in flows out.
+- **Glyphs** are points on the wave that draw it toward their note. A glyph adds `glyph.strength × size × k² × sin(2π × detune)` to the balance at its point, where detune is how far the pitch is from the nearest octave of the glyph's note, as a fraction of an octave (−½ to ½). Above its note it acts like a weight and below like a spring, so vibrations are drawn toward the note. The tritone is where it pushes away.
+- **The hum's link across gaps.** Any two sample points within `link.reach` of each other are joined like a spring, with strength `link.strength × (1/d^link.fade − 1/link.reach^link.fade)`. The only exception is two points on the same piece that are already closer than `link.reach` along the lines. The link also stiffens the lines it joins, so a nearby line changes a formula even when it barely moves. This is kept on purpose: layout matters.
+- **One solve.** The whole sheet is one set of equations, and lines are sampled every `sample.spacing` to place the links. A frequency is a vibration (mode) of the formula when the equations have a solution there. One scan over the `search.rangeCents` either side of A4, in `search.steps` steps, plus bisection, finds every mode. There is no back-and-forth.
 
-## Hum and resonance
+## What each piece sounds
 
-The hum is a property of the whole system. No glyph or battery seeds it.
+- Each piece sounds one vibration, so separate paths can sound different notes. That is how one battery makes a chord.
+- **Drive.** How hard the battery pumps a mode: (its slope at the battery ÷ k)² ÷ its total energy. A mode with less than `drive.undriven` of the best drive can power nothing.
+- **Strength** of a mode for a piece is share × hold:
+  - share is the fraction of the mode's energy in this piece;
+  - hold is the sum, over the piece's glyphs, of `size × influence × (1 + cos(2π × detune)) / 2`, where influence is the glyph's height², with the piece's highest point = 1. A piece with no glyphs has hold 1.
+- Among the modes the battery drives, the piece sounds the one with the highest strength. A piece that no driven mode reaches is silent.
+- **Loudness** is drive × share for the chosen mode: how much the battery pumps into the piece.
+- **Candidates.** The workbench lists each piece's `report.candidates` strongest modes. When the runner-up comes within 10% of the best, it notes a close call: a small change could flip the piece to the other pitch.
 
-- **Local hum.** Each glyph has one, and the system settles into the state of least tension.
-- **Tension** has three sources:
-  - a glyph pulling its local hum toward the nearest octave of its note, weighted by its *pull*: `glyph.pull × loudness × mana reaching it`;
-  - a line pulling the hums at its two ends together, with strength `line.stiffness × exp(−length / line.reach)`;
-  - unconnected glyphs within `neighbour.reach` pulling each other's hums together, with strength `neighbour.stiffness`, falling linearly to 0 at the reach.
-- **Tension measure.** Each pull costs its strength × (difference in cents)².
-- **Loudness.** `size × (1 + reinforce.strength × Σ nearby glyphs of the same note)`. Each nearby glyph counts 1 at zero distance, falling to 0 at `neighbour.reach`.
-- **Finding the settled state.** The simulator tries every candidate pitch across an octave in steps of `search.stepCents`. For each candidate, every glyph aims for the octave of its note nearest the candidate. The hums are then solved for least tension, and the octaves re-checked until they stop changing. The lowest-tension result wins, so no starting value is involved.
-- **Resonance.** The pull-weighted mean of the settled hums. The physics is the same in every octave, so the resonance is reported in the octave from C4 up to C5.
-- **Tension (reported).** The square root of the leftover tension ÷ total pull, in cents.
-- **Push (workbench arrows).** How much a glyph or line moves the resonance: the change in resonance, in cents, per unit change in the log of its strength (its pull, or a line's stiffness), with each glyph's octave held fixed. It is worked out by nudging the strength 1% each way and re-solving. Read it as "cents the resonance would move if this got twice as strong", as a straight-line estimate. A glyph pushes from the resonance toward its own note. Under the current rules the glyph pushes always add up to zero, and every line's push is zero (see the known issue below).
+## Workbench readouts
 
-## Wear and lifetimes
-
-- **Dissonance** of a glyph is the interval between its note and its own settled hum, scored with the `dissonance.0` to `dissonance.11` table and interpolated between semitones. Even a small detune scores some dissonance.
-- **Wear rate** is `mana reaching the glyph × wear.perMana × (1 + wear.forcing × dissonance)`.
-- **Glyph life** is `glyph.integrityPerSize × size ÷ wear rate`. The pattern lasts as long as its first glyph to wear out.
-- **Battery life** is `capacity ÷ (supply + leak)`, where leak is `leakRate × capacity`. This ignores the charge falling over time.
+- **Detune (orange arrow)** of a glyph is its piece's pitch minus the nearest octave of the glyph's note.
+- **Push (blue arrows)** is how far a glyph or line moves its piece's pitch, in cents per unit change in the log of its size (glyph) or length (line). Read it as "cents the pitch would move if this got twice as big", as a straight-line estimate. It is a first-order result from the chosen mode's shape, with everything else held in place, and it follows that mode even if a bigger change would flip the piece to another one.
+- **Wave.** Each line's height in the chosen mode of its piece, drawn across the line.
 
 ## Not modelled yet
 
-- Induction across gaps
+- Mana flow, wear and lifetimes. The earlier chain-only rules were removed with branching, since there is no agreed rule for how mana splits at a junction.
 - Which chord makes which effect
 - Correction patterns
-- Branching
 - Change over time (everything is a steady state)
-
-## Known issue
-
-Under these rules, the resonance always equals the pull-weighted average of the glyphs' target notes: the line and neighbour pulls cancel out of the average. They change how strained each glyph is, but not the resonance itself. Order and spacing still change the resonance, but only by changing how much mana reaches each glyph.
+- 3D positions

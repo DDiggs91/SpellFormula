@@ -19,33 +19,32 @@ public final class Physics {
     /** One tunable constant. */
     public record Setting(String key, double defaultValue, String description) {}
 
-    private static final String[] INTERVALS = {
-        "unison/octave", "minor 2nd", "major 2nd", "minor 3rd", "major 3rd", "perfect 4th",
-        "tritone", "perfect 5th", "minor 6th", "major 6th", "minor 7th", "major 7th"};
-    private static final double[] DISSONANCE = {0.0, 1.0, 0.8, 0.35, 0.3, 0.15, 0.9, 0.1, 0.4, 0.35, 0.7, 0.95};
-
-    public static final List<Setting> SETTINGS = buildSettings();
-
-    private static List<Setting> buildSettings() {
-        var list = new java.util.ArrayList<>(List.of(
-                new Setting("glyph.drawPerSize", 1.0, "Mana per second a glyph of size 1 draws to do its work"),
-                new Setting("glyph.integrityPerSize", 36000.0, "Wear a glyph of size 1 can take before it is fully worn"),
-                new Setting("glyph.pull", 1.0, "How strongly a glyph pulls its local hum toward its note (scales loudness × mana reaching it)"),
-                new Setting("reinforce.strength", 0.5, "Extra loudness from each nearby glyph of the same note, at zero distance"),
-                new Setting("line.lossLength", 20.0, "Line length over which about 63% of the mana entering a line leaks to raw"),
-                new Setting("line.stiffness", 0.2, "How strongly a line pulls the hums at its two ends together"),
-                new Setting("line.reach", 5.0, "Line length over which a line's pull falls to about 37%"),
-                new Setting("neighbour.reach", 3.0, "Distance within which unconnected glyphs pull each other's hums"),
-                new Setting("neighbour.stiffness", 0.05, "How strongly unconnected neighbours pull each other's hums, at zero distance"),
-                new Setting("wear.perMana", 1.0, "Wear a glyph takes for each unit of mana passing through it"),
-                new Setting("wear.forcing", 4.0, "Extra wear from dissonance: wear × (1 + this × dissonance)"),
-                new Setting("search.stepCents", 1.0, "Step size, in cents, when searching for the least-tension state")));
-        for (int i = 0; i < 12; i++) {
-            list.add(new Setting("dissonance." + i, DISSONANCE[i],
-                    "Dissonance of " + i + " semitones (" + INTERVALS[i] + "), from 0 (consonant) to 1"));
-        }
-        return List.copyOf(list);
-    }
+    public static final List<Setting> SETTINGS = List.of(
+            new Setting("wave.speed", 620.0,
+                    "How fast the wave runs along a line: a line of length L between a still end and an open end"
+                    + " sounds speed / (4 L) Hz on its own"),
+            new Setting("glyph.strength", 1.5,
+                    "How strongly a glyph of size 1 draws the vibration toward its note"),
+            new Setting("link.strength", 0.3,
+                    "How strongly the hum links nearby lines across a gap"),
+            new Setting("link.reach", 5.0,
+                    "Distance beyond which the link is zero. Points closer than this along the same line are not"
+                    + " linked either, since the line already joins them"),
+            new Setting("link.fade", 2.0,
+                    "The link fades as 1 / distance^fade (minus its value at the reach, so it reaches zero smoothly)"),
+            new Setting("link.touch", 0.25,
+                    "Lines closer than this, except where they meet at a node, count as touching, which is not allowed"),
+            new Setting("sample.spacing", 0.125,
+                    "Lines are sampled at this spacing to find the links across gaps"),
+            new Setting("search.rangeCents", 700.0,
+                    "Vibrations are searched for this many cents either side of A4"),
+            new Setting("search.steps", 2000.0,
+                    "Steps in the first scan for vibrations. Fewer is faster but can miss vibrations close together"),
+            new Setting("drive.undriven", 1e-12,
+                    "A vibration the battery drives less than this share of its best-driven vibration counts as"
+                    + " undriven: it cannot power anything"),
+            new Setting("report.candidates", 5.0,
+                    "How many candidate vibrations to list for each piece"));
 
     private final Map<String, Double> values = new LinkedHashMap<>();
 
@@ -69,16 +68,6 @@ public final class Physics {
 
     public Map<String, Double> values() {
         return Map.copyOf(values);
-    }
-
-    /** Dissonance of an interval in semitones, interpolating between whole semitones. */
-    public double dissonance(double semitones) {
-        double s = ((semitones % 12) + 12) % 12;
-        int low = (int) Math.floor(s);
-        double fraction = s - low;
-        double a = get("dissonance." + (low % 12));
-        double b = get("dissonance." + ((low + 1) % 12));
-        return a + (b - a) * fraction;
     }
 
     /** Loads values from a properties file, ignoring unknown keys; writes the defaults if it is missing. */

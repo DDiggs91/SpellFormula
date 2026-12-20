@@ -28,7 +28,7 @@ input { border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
 header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
 .toggle { display: flex; align-items: center; gap: 4px; }
 
-main { display: grid; grid-template-columns: 170px 1fr 360px; min-height: 0; }
+main { display: grid; grid-template-columns: 210px 1fr 380px; min-height: 0; }
 aside { background: var(--panel); padding: 12px; overflow: auto; }
 #palette { border-right: 1px solid var(--line); }
 #side { border-left: 1px solid var(--line); }
@@ -45,10 +45,17 @@ aside { background: var(--panel); padding: 12px; overflow: auto; }
 .grid-major { stroke: #e4e1d8; }
 .grid-minor { stroke: #f0eee8; }
 .axis { stroke: #cfcbbf; }
-.chain { stroke: #8a8577; fill: none; stroke-linecap: round; }
+.chain { fill: none; stroke-linecap: round; stroke-width: 2.5; opacity: .55; }
+.line.selected .chain { stroke-width: 6; opacity: .8; }
+.wave { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.hit { stroke: transparent; stroke-width: 14; cursor: pointer; }
 .flow-label { font-size: 11px; fill: var(--muted); }
-.glyph circle { stroke: #23221f; stroke-width: 1.5; cursor: grab; }
-.glyph.selected circle, .battery.selected rect { stroke: var(--accent); stroke-width: 3; }
+.node circle, .node rect { stroke: #23221f; stroke-width: 1.5; cursor: grab; }
+.node.joint circle { fill: #23221f; }
+.node.output rect { fill: #fff; }
+.node.output text { font-size: 9px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.node.selected circle, .node.selected rect, .battery.selected rect { stroke: var(--accent); stroke-width: 3; }
+.node.joint.selected circle { fill: var(--accent); }
 .glyph .sym { font-size: 18px; text-anchor: middle; dominant-baseline: central; fill: #fff; pointer-events: none; font-weight: 600; }
 .glyph .hum, .glyph .order { font-size: 11px; text-anchor: middle; fill: var(--ink); pointer-events: none; }
 .glyph .order { fill: var(--muted); }
@@ -60,6 +67,17 @@ aside { background: var(--panel); padding: 12px; overflow: auto; }
 .key.push { color: var(--accent); }
 .key.detune { color: #e8590c; }
 table.lines { margin-top: 10px; }
+textarea#pattern { width: 100%; font: 12px ui-monospace, monospace; border: 1px solid var(--line); border-radius: 6px; padding: 4px; margin-bottom: 6px; }
+#palette h2 + * { margin-top: 0; }
+#palette h2 { margin-top: 12px; }
+.tools { margin-bottom: 8px; }
+.tools button { flex: 1; }
+.piece { margin: 10px 0; }
+.piece h3 { font-size: 13px; margin: 0 0 4px; }
+.piece h3 .hint { font-weight: normal; margin-left: 6px; }
+table.cands td:first-child { width: 14px; color: var(--accent); }
+tr.chosen td { font-weight: 600; }
+.bar { display: inline-block; height: 8px; background: #c5cff5; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
 .battery rect { fill: #ffe066; stroke: #23221f; stroke-width: 1.5; cursor: grab; }
 .battery text { font-size: 11px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 

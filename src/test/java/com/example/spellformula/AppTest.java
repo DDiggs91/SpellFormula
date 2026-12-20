@@ -21,9 +21,11 @@ class AppTest {
         try {
             String base = "http://localhost:" + server.getAddress().getPort();
             HttpClient http = HttpClient.newHttpClient();
-            String formula = """
-                    {"battery":{"x":0,"y":0,"capacity":1000,"outputRate":10,"leakRate":0},
-                     "glyphs":[{"type":"UPSILON","x":1,"y":0,"size":1}]}""";
+            HttpResponse<String> pattern = http.send(HttpRequest.newBuilder(URI.create(base + "/api/pattern"))
+                    .POST(HttpRequest.BodyPublishers.ofString("{\"pattern\":\"a-----a-\"}")).build(),
+                    HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, pattern.statusCode(), pattern.body());
+            String formula = pattern.body();
 
             HttpResponse<String> sim = http.send(HttpRequest.newBuilder(URI.create(base + "/api/simulate"))
                     .POST(HttpRequest.BodyPublishers.ofString(formula)).build(), HttpResponse.BodyHandlers.ofString());

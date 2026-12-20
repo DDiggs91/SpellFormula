@@ -10,7 +10,8 @@
 <header>
   <h1>Formula workbench</h1>
   <label class="toggle"><input type="checkbox" id="snap" checked> Snap to 0.25</label>
-  <label class="toggle" title="Blue: how each glyph and line pushes the overall resonance. Orange: how far each glyph's hum is from its own note."><input type="checkbox" id="arrows" checked> Arrows</label>
+  <label class="toggle" title="Each line's height in the vibration its piece sounds"><input type="checkbox" id="waves" checked> Wave</label>
+  <label class="toggle" title="Blue: how each glyph and line pushes its piece's pitch. Orange: how far the pitch is from each glyph's own note."><input type="checkbox" id="arrows" checked> Arrows</label>
   <button id="fit" title="Centre the view on the formula">Fit view</button>
   <span class="spacer"></span>
   <input id="name" placeholder="Formula name" aria-label="Formula name">
@@ -19,20 +20,35 @@
 </header>
 
 <main>
-  <aside id="palette" aria-label="Glyphs">
-    <h2>Glyphs</h2>
-    <p class="hint">Pick a glyph, then click the sheet to add it to the end of the chain. Esc stops placing.</p>
+  <aside id="palette" aria-label="Build">
+    <h2>Pattern</h2>
+    <textarea id="pattern" rows="3" spellcheck="false" aria-label="Pattern">---a---a-; a---a @ 3, 1</textarea>
+    <div class="row"><button id="build">Build</button></div>
+    <p class="hint">a–g glyph (c# sharp; capital = large) · - one unit of line · Y(p, q) and X(p, q, r) split ·
+      ends in - = output, on a glyph = dead end · <code>; pattern @ x, y[, angle]</code> adds a separate path.</p>
+    <p class="hint examples">Try:
+      <a href="#" data-pattern="a--Y(--a, --a-)">Y</a> ·
+      <a href="#" data-pattern="a--X(--a, --a, --a-)">X</a> ·
+      <a href="#" data-pattern="---a---a-; b---b @ 3, 1">b beside a</a> ·
+      <a href="#" data-pattern="---a---a-; a---a @ 3, 4">gap 4</a></p>
+
+    <h2>Draw</h2>
+    <p class="hint">Pick a piece, then click the sheet. It joins on to the selected point. Esc deselects (to start a separate path), Esc again stops placing. Shift-click two points to join or unjoin them.</p>
+    <div class="row tools">
+      <button data-kind="joint" title="A junction, bend, or the start of a separate path">Joint</button>
+      <button data-kind="output" title="Where a path ends on a line">Output</button>
+    </div>
     <div id="glyph-buttons"></div>
   </aside>
 
   <section id="sheet-wrap">
     <svg id="sheet" role="img" aria-label="Formula sheet"></svg>
-    <div id="sheet-help">Drag to move · drag the background to pan · scroll to zoom · Delete removes the selected glyph<br>
-      <span class="key push">▲▼</span> pushes the resonance up/down · <span class="key detune">▲▼</span> hum sharp/flat of the glyph's own note · hover an arrow for numbers</div>
+    <div id="sheet-help">Drag to move · drag the background to pan · scroll to zoom · Delete removes the selected point or line<br>
+      <span class="key push">▲▼</span> pushes its piece's pitch up/down · <span class="key detune">▲▼</span> pitch sharp/flat of the glyph's own note · hover for numbers</div>
   </section>
 
   <aside id="side">
-    <section id="selected"><h2>Selected</h2><p class="hint">Click a glyph or the battery.</p></section>
+    <section id="selected"><h2>Selected</h2><p class="hint">Click a point, a line or the battery.</p></section>
     <section id="results"><h2>Results</h2></section>
   </aside>
 </main>

@@ -2,18 +2,18 @@
 
 // ---------- State ----------
 
-const NEW_FORMULA = () => ({
-  battery: { x: 0, y: 0, capacity: 100000, outputRate: 10, leakRate: 0 },
-  glyphs: [],
-});
+const BATTERY = -1;
+const NEW_FORMULA = () => ({ battery: { x: 0, y: 0 }, nodes: [], lines: [] });
+const PIECE_COLOURS = ["#3b5bdb", "#c2255c", "#2b8a3e", "#e67700", "#7048e8", "#0b7285"];
+const WAVE_PX = 14;
 
 const state = {
   formula: NEW_FORMULA(),
   glyphTypes: [],
   report: null,
-  selected: null,        // null, "battery", or a glyph index
-  placing: null,         // glyph type id while placing
-  view: { scale: 60, ox: 120, oy: 220 },
+  selected: null,        // null, { t: "battery" }, { t: "node", i } or { t: "line", i }
+  placing: null,         // null, { kind: "glyph", type }, { kind: "joint" } or { kind: "output" }
+  view: { scale: 60, ox: 120, oy: 260 },
   saved: [],
   baseline: null,
   settings: [],
@@ -41,12 +41,8 @@ function cents(x) {
   return (x >= 0 ? "+" : "") + x.toFixed(1) + "¢";
 }
 
-function duration(seconds) {
-  if (seconds === null || seconds === undefined) return "never";
-  if (seconds < 60) return seconds.toFixed(1) + " s";
-  if (seconds < 3600) return (seconds / 60).toFixed(1) + " min";
-  if (seconds < 86400 * 2) return (seconds / 3600).toFixed(2) + " h";
-  return (seconds / 86400).toFixed(1) + " days";
+function pitch(hz, note, off) {
+  return hz === null || hz === undefined ? "silent" : `${num(hz, 5)} Hz · ${esc(note)} ${cents(off)}`;
 }
 
 function snap(v) {
@@ -71,6 +67,12 @@ async function api(path, options = {}) {
   return body;
 }
 
+const pointOf = (i) => (i === BATTERY ? state.formula.battery : state.formula.nodes[i]);
+const labelOf = (i) => (i === BATTERY ? "BAT" : `#${i + 1}`);
+const pieceColour = (p) => PIECE_COLOURS[p % PIECE_COLOURS.length];
+const pieceName = (p) => (p === 0 ? "Battery piece" : `Path ${p}`);
+const isSel = (t, i) => state.selected && state.selected.t === t && (i === undefined || state.selected.i === i);
+
 // ---------- Coordinates ----------
 
 const toScreen = (x, y) => [x * state.view.scale + state.view.ox, y * state.view.scale + state.view.oy];
@@ -81,14 +83,14 @@ function toWorld(evt) {
 }
 
 function radius(size) {
-  return Math.max(10, 16 * Math.sqrt(size));
+  return Math.max(10, 14 * Math.sqrt(size));
 }
 
 // ---------- Drawing the sheet ----------
 
-function dissonanceColour(d) {
+function detuneColour(d) {
   if (d === null || d === undefined) return "#9a968b";
-  const hue = 130 * (1 - Math.min(1, d));
+  const hue = 130 * (1 - Math.min(1, Math.abs(d) / 100));
   return `hsl(${hue}, 55%, 42%)`;
 }
 
@@ -111,15 +113,17 @@ function arrow(x, y, value, fraction, cls, tip) {
   return g;
 }
 
-function pushTip(what, p) {
-  if (Math.abs(p) < 0.05) return `${what} has no effect on the resonance`;
-  return `${what} pushes the resonance ${p > 0 ? "up" : "down"}: ${cents(p)} per +100% strength (linear estimate)`;
+function pushTip(what, p, by) {
+  if (Math.abs(p) < 0.05) return `${what} has almost no effect on its piece's pitch`;
+  return `${what} pushes its piece's pitch ${p > 0 ? "up" : "down"}: ${cents(p)} per +100% ${by} (first-order estimate)`;
 }
 
 function draw() {
   svg.replaceChildren();
   const { width, height } = svg.getBoundingClientRect();
   const { scale, ox, oy } = state.view;
+  const f = state.formula;
+  const r = state.report;
 
   // Grid
   const step = scale > 90 ? 0.25 : 1;
@@ -134,60 +138,80 @@ function draw() {
     svg.append(el("line", { x1: 0, y1: sy, x2: width, y2: sy, class: y === 0 ? "axis" : Number.isInteger(y) ? "grid-major" : "grid-minor" }));
   }
 
-  // Chain lines, thickness by flow
-  const f = state.formula;
-  const points = [f.battery, ...f.glyphs];
-  const lines = state.report ? state.report.lines : [];
-  const maxFlow = Math.max(1e-9, ...lines.map((l) => l.flowIn));
-  const pushes = state.report ? [...state.report.glyphs, ...lines].map((x) => Math.abs(x.pushCents ?? 0)) : [];
+  const lineResults = r && r.lines.length === f.lines.length ? r.lines : [];
+  const glyphResults = r ? new Map(r.glyphs.map((g) => [g.node, g])) : new Map();
+  const pushes = [...lineResults, ...glyphResults.values()].map((x) => Math.abs(x.pushCents ?? 0));
   const maxPush = Math.max(1e-9, ...pushes);
-  for (let i = 1; i < points.length; i++) {
-    const [ax, ay] = toScreen(points[i - 1].x, points[i - 1].y);
-    const [bx, by] = toScreen(points[i].x, points[i].y);
-    const line = lines[i - 1];
-    const w = line ? 1.5 + 6 * (line.flowIn / maxFlow) : 2;
-    svg.append(el("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "chain", "stroke-width": w }));
-    if (line) {
-      svg.append(el("text", { x: (ax + bx) / 2 + 6, y: (ay + by) / 2 - 6, class: "flow-label" }, num(line.flowIn) + "/s"));
-      if (showArrows() && i > 1 && line.pushCents !== null && line.pushCents !== undefined) {
-        svg.append(arrow((ax + bx) / 2, (ay + by) / 2 + 20, line.pushCents, Math.abs(line.pushCents) / maxPush,
-          "push", pushTip(`Line #${i - 1}→#${i}`, line.pushCents)));
-      }
+
+  // Lines, with the wave drawn across them
+  f.lines.forEach((line, li) => {
+    const a = pointOf(line.from), b = pointOf(line.to);
+    if (!a || !b) return;
+    const [ax, ay] = toScreen(a.x, a.y);
+    const [bx, by] = toScreen(b.x, b.y);
+    const res = lineResults[li];
+    const colour = res ? pieceColour(res.piece) : "#8a8577";
+    const g = el("g", { class: "line" + (isSel("line", li) ? " selected" : "") });
+    g.append(el("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "chain", stroke: colour }));
+    if (res && res.wave.length && $("#waves").checked) {
+      const len = Math.hypot(bx - ax, by - ay) || 1;
+      const nx = -(by - ay) / len, ny = (bx - ax) / len;
+      const pts = res.wave.map((h, q) => {
+        const t = q / (res.wave.length - 1);
+        return `${ax + (bx - ax) * t - nx * h * WAVE_PX},${ay + (by - ay) * t - ny * h * WAVE_PX}`;
+      });
+      g.append(el("polyline", { points: pts.join(" "), class: "wave", stroke: colour }));
     }
-  }
+    const hit = el("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "hit" });
+    hit.append(el("title", {}, `Line ${labelOf(line.from)}→${labelOf(line.to)}`));
+    hit.addEventListener("pointerdown", (e) => startDrag(e, { t: "line", i: li }));
+    g.append(hit);
+    svg.append(g);
+    if (res && showArrows() && res.pushCents !== null) {
+      svg.append(arrow((ax + bx) / 2, (ay + by) / 2 + 22, res.pushCents, Math.abs(res.pushCents) / maxPush, "push",
+        pushTip(`Line ${labelOf(line.from)}→${labelOf(line.to)}`, res.pushCents, "length")));
+    }
+  });
 
   // Battery
   const [bx, by] = toScreen(f.battery.x, f.battery.y);
-  const bat = el("g", { class: "battery" + (state.selected === "battery" ? " selected" : "") });
+  const bat = el("g", { class: "battery" + (isSel("battery") ? " selected" : "") });
   bat.append(el("rect", { x: bx - 18, y: by - 12, width: 36, height: 24, rx: 4 }), el("text", { x: bx, y: by }, "BAT"));
-  bat.addEventListener("pointerdown", (e) => startDrag(e, "battery"));
+  bat.addEventListener("pointerdown", (e) => startDrag(e, { t: "battery" }));
   svg.append(bat);
 
-  // Glyphs
-  f.glyphs.forEach((g, i) => {
-    const t = typeOf(g.type);
-    const result = state.report && state.report.glyphs[i];
-    const [sx, sy] = toScreen(g.x, g.y);
-    const r = radius(g.size);
-    const node = el("g", { class: "glyph" + (state.selected === i ? " selected" : "") });
-    node.append(
-      el("circle", { cx: sx, cy: sy, r, fill: dissonanceColour(result && result.dissonance) }),
-      el("text", { x: sx, y: sy, class: "sym" }, t ? t.symbol : "?"),
-      el("text", { x: sx, y: sy - r - 6, class: "order" }, `#${i + 1} · ${t ? t.note : ""}`),
-    );
-    if (result && result.humNote) {
-      node.append(el("text", { x: sx, y: sy + r + 13, class: "hum" }, `${result.humNote} ${cents(result.humCentsOff)}`));
+  // Points
+  f.nodes.forEach((n, i) => {
+    const [sx, sy] = toScreen(n.x, n.y);
+    const node = el("g", { class: `node ${n.kind}` + (isSel("node", i) ? " selected" : "") });
+    if (n.kind === "glyph") {
+      const t = typeOf(n.type);
+      const res = glyphResults.get(i);
+      const rad = radius(n.size);
+      node.append(
+        el("circle", { cx: sx, cy: sy, r: rad, fill: detuneColour(res && res.detuneCents) }),
+        el("text", { x: sx, y: sy, class: "sym" }, t ? t.symbol : "?"),
+        el("text", { x: sx, y: sy - rad - 6, class: "order" }, `#${i + 1} · ${t ? t.note : ""}`),
+      );
+      if (res && res.detuneCents !== null) {
+        node.append(el("text", { x: sx, y: sy + rad + 13, class: "hum" }, `${cents(res.detuneCents)} · infl ${res.influence.toFixed(2)}`));
+      }
+      if (res && showArrows() && res.pushCents !== null) {
+        svg.append(arrow(sx + rad + 9, sy, res.pushCents, Math.abs(res.pushCents) / maxPush, "push",
+          pushTip(`Glyph #${i + 1}`, res.pushCents, "size")));
+        const d = res.detuneCents;
+        svg.append(arrow(sx + rad + 21, sy, d, Math.abs(d) / 100, "detune",
+          Math.abs(d) < 0.05 ? `The pitch is on glyph #${i + 1}'s own note`
+            : `The pitch is ${cents(d)} ${d > 0 ? "sharp of" : "flat of"} glyph #${i + 1}'s own note`));
+      }
+    } else if (n.kind === "output") {
+      node.append(el("rect", { x: sx - 13, y: sy - 8, width: 26, height: 16, rx: 8 }), el("text", { x: sx, y: sy }, "OUT"));
+    } else {
+      node.append(el("circle", { cx: sx, cy: sy, r: 6 }));
+      node.append(el("title", {}, `Joint #${i + 1}`));
     }
-    node.addEventListener("pointerdown", (e) => startDrag(e, i));
+    node.addEventListener("pointerdown", (e) => startDrag(e, { t: "node", i }));
     svg.append(node);
-    if (showArrows() && result && result.pushCents !== null && result.pushCents !== undefined) {
-      svg.append(arrow(sx + r + 9, sy, result.pushCents, Math.abs(result.pushCents) / maxPush, "push",
-        pushTip(`Glyph #${i + 1}`, result.pushCents)));
-      const d = result.detuneCents;
-      svg.append(arrow(sx + r + 21, sy, d, Math.abs(d) / 100, "detune",
-        Math.abs(d) < 0.05 ? `Glyph #${i + 1}'s hum is on its own note`
-          : `Glyph #${i + 1}'s hum is ${cents(d)} ${d > 0 ? "sharp of" : "flat of"} its own note`));
-    }
   });
 }
 
@@ -196,17 +220,46 @@ function draw() {
 let drag = null;
 
 function startDrag(evt, target) {
-  if (state.placing) return;
+  if (state.placing && !evt.shiftKey && target.t !== "line") {
+    // Clicking a point while placing: select it, so the next piece joins on to it.
+    evt.stopPropagation();
+    state.selected = target;
+    renderSelected();
+    draw();
+    return;
+  }
   evt.stopPropagation();
   svg.setPointerCapture(evt.pointerId);
-  drag = { kind: "item", target, startX: evt.clientX, startY: evt.clientY, moved: false };
+  drag = { kind: "item", target, startX: evt.clientX, startY: evt.clientY, moved: false, shift: evt.shiftKey };
+}
+
+function endpointOf(sel) {
+  if (!sel) return null;
+  if (sel.t === "battery") return BATTERY;
+  if (sel.t === "node") return sel.i;
+  return null;
+}
+
+function toggleLine(a, b) {
+  if (a === null || b === null || a === b) return;
+  const lines = state.formula.lines;
+  const k = lines.findIndex((l) => (l.from === a && l.to === b) || (l.from === b && l.to === a));
+  if (k >= 0) lines.splice(k, 1);
+  else lines.push({ from: a, to: b });
 }
 
 svg.addEventListener("pointerdown", (evt) => {
   if (state.placing) {
     const [x, y] = toWorld(evt);
-    state.formula.glyphs.push({ type: state.placing, x: snap(x), y: snap(y), size: 1 });
-    state.selected = state.formula.glyphs.length - 1;
+    const p = state.placing;
+    const node = p.kind === "glyph"
+      ? { kind: "glyph", type: p.type, size: 1, x: snap(x), y: snap(y) }
+      : { kind: p.kind, type: null, size: 0, x: snap(x), y: snap(y) };
+    state.formula.nodes.push(node);
+    const i = state.formula.nodes.length - 1;
+    const from = endpointOf(state.selected);
+    if (from !== null) state.formula.lines.push({ from, to: i });
+    state.selected = { t: "node", i };
     changed();
     return;
   }
@@ -223,9 +276,9 @@ svg.addEventListener("pointermove", (evt) => {
     state.view.ox = drag.ox + dx;
     state.view.oy = drag.oy + dy;
     draw();
-  } else {
+  } else if (drag.target.t !== "line") {
     const [x, y] = toWorld(evt);
-    const item = drag.target === "battery" ? state.formula.battery : state.formula.glyphs[drag.target];
+    const item = drag.target.t === "battery" ? state.formula.battery : state.formula.nodes[drag.target.i];
     item.x = snap(x);
     item.y = snap(y);
     state.selected = drag.target;
@@ -235,9 +288,15 @@ svg.addEventListener("pointermove", (evt) => {
 
 svg.addEventListener("pointerup", () => {
   if (drag && !drag.moved) {
-    state.selected = drag.kind === "item" ? drag.target : null;
-    renderSelected();
-    draw();
+    if (drag.kind === "item" && drag.shift && drag.target.t !== "line") {
+      toggleLine(endpointOf(state.selected), endpointOf(drag.target));
+      state.selected = drag.target;
+      changed();
+    } else {
+      state.selected = drag.kind === "item" ? drag.target : null;
+      renderSelected();
+      draw();
+    }
   }
   drag = null;
 });
@@ -254,30 +313,59 @@ svg.addEventListener("wheel", (evt) => {
   draw();
 }, { passive: false });
 
-document.addEventListener("keydown", (evt) => {
-  if (evt.target.tagName === "INPUT" || evt.target.tagName === "SELECT") return;
-  if (evt.key === "Escape") setPlacing(null);
-  if ((evt.key === "Delete" || evt.key === "Backspace") && Number.isInteger(state.selected)) {
-    state.formula.glyphs.splice(state.selected, 1);
-    state.selected = null;
-    changed();
+function deleteSelected() {
+  const s = state.selected;
+  const f = state.formula;
+  if (!s) return;
+  if (s.t === "line") {
+    f.lines.splice(s.i, 1);
+  } else if (s.t === "node") {
+    f.nodes.splice(s.i, 1);
+    f.lines = f.lines
+      .filter((l) => l.from !== s.i && l.to !== s.i)
+      .map((l) => ({ from: l.from > s.i ? l.from - 1 : l.from, to: l.to > s.i ? l.to - 1 : l.to }));
+  } else {
+    return;
   }
+  state.selected = null;
+  changed();
+}
+
+document.addEventListener("keydown", (evt) => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(evt.target.tagName)) return;
+  if (evt.key === "Escape") {
+    if (state.selected) {
+      state.selected = null;
+      renderSelected();
+      draw();
+    } else {
+      setPlacing(null);
+    }
+  }
+  if (evt.key === "Delete" || evt.key === "Backspace") deleteSelected();
 });
 
 function showArrows() {
   return $("#arrows").checked;
 }
 
-function setPlacing(id) {
-  state.placing = state.placing === id ? null : id;
+function samePlacing(a, b) {
+  return a && b && a.kind === b.kind && a.type === b.type;
+}
+
+function setPlacing(p) {
+  state.placing = samePlacing(state.placing, p) ? null : p;
   svg.classList.toggle("placing", !!state.placing);
-  document.querySelectorAll("#glyph-buttons button").forEach((b) => b.classList.toggle("active", b.dataset.id === state.placing));
+  document.querySelectorAll("#glyph-buttons button").forEach((b) =>
+    b.classList.toggle("active", !!samePlacing(state.placing, { kind: "glyph", type: b.dataset.id })));
+  document.querySelectorAll(".tools button").forEach((b) =>
+    b.classList.toggle("active", !!samePlacing(state.placing, { kind: b.dataset.kind, type: undefined })));
 }
 
 function fitView() {
-  const pts = [state.formula.battery, ...state.formula.glyphs];
+  const pts = [state.formula.battery, ...state.formula.nodes];
   const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
-  const minX = Math.min(...xs) - 1, maxX = Math.max(...xs) + 1, minY = Math.min(...ys) - 1, maxY = Math.max(...ys) + 1;
+  const minX = Math.min(...xs) - 1, maxX = Math.max(...xs) + 1, minY = Math.min(...ys) - 1.5, maxY = Math.max(...ys) + 1.5;
   const { width, height } = svg.getBoundingClientRect();
   const scale = Math.min(200, Math.max(10, Math.min(width / (maxX - minX), height / (maxY - minY))));
   state.view = { scale, ox: width / 2 - ((minX + maxX) / 2) * scale, oy: height / 2 - ((minY + maxY) / 2) * scale };
@@ -293,38 +381,37 @@ function field(label, value, onInput, step = 0.25) {
 function renderSelected() {
   const box = $("#selected");
   const f = state.formula;
-  let fields = [];
+  const s = state.selected;
+  const fields = [];
   let header = "";
   let extra = "";
 
-  if (state.selected === "battery") {
-    header = "<strong>Battery</strong>";
-    const b = f.battery;
-    fields = [
-      field("x", b.x, (v) => (b.x = v)),
-      field("y", b.y, (v) => (b.y = v)),
-      field("Capacity", b.capacity, (v) => (b.capacity = v), 1),
-      field("Output rate /s", b.outputRate, (v) => (b.outputRate = v), 0.1),
-      field("Leak rate /s", b.leakRate, (v) => (b.leakRate = v), 0.00001),
-    ];
-  } else if (Number.isInteger(state.selected) && f.glyphs[state.selected]) {
-    const i = state.selected;
-    const g = f.glyphs[i];
-    const options = state.glyphTypes
-      .map((t) => `<option value="${t.id}" ${t.id === g.type ? "selected" : ""}>${t.symbol} ${t.name} (${t.note})</option>`)
-      .join("");
-    header = `<strong>Glyph #${i + 1}</strong> <select id="sel-type">${options}</select>`;
-    fields = [
-      field("x", g.x, (v) => (g.x = v)),
-      field("y", g.y, (v) => (g.y = v)),
-      field("Size", g.size, (v) => (g.size = Math.max(0.05, v)), 0.1),
-    ];
-    extra = `<div class="row">
-      <button id="sel-up" ${i === 0 ? "disabled" : ""}>Earlier in chain</button>
-      <button id="sel-down" ${i === f.glyphs.length - 1 ? "disabled" : ""}>Later in chain</button>
-      <button id="sel-delete">Delete</button></div>`;
+  if (s && s.t === "battery") {
+    header = "<strong>Battery</strong> <span class=\"hint\">its end of the line is held still</span>";
+    fields.push(field("x", f.battery.x, (v) => (f.battery.x = v)), field("y", f.battery.y, (v) => (f.battery.y = v)));
+  } else if (s && s.t === "node" && f.nodes[s.i]) {
+    const n = f.nodes[s.i];
+    const kinds = ["glyph", "joint", "output"]
+      .map((k) => `<option value="${k}" ${k === n.kind ? "selected" : ""}>${k}</option>`).join("");
+    header = `<strong>#${s.i + 1}</strong> <select id="sel-kind">${kinds}</select>`;
+    if (n.kind === "glyph") {
+      const options = state.glyphTypes
+        .map((t) => `<option value="${t.id}" ${t.id === n.type ? "selected" : ""}>${t.symbol} ${t.name} (${t.note})</option>`)
+        .join("");
+      header += ` <select id="sel-type">${options}</select>`;
+      fields.push(field("Size", n.size, (v) => (n.size = Math.max(0.05, v)), 0.1));
+    }
+    fields.push(field("x", n.x, (v) => (n.x = v)), field("y", n.y, (v) => (n.y = v)));
+    const degree = f.lines.filter((l) => l.from === s.i || l.to === s.i).length;
+    extra = `<p class="hint">${degree} line${degree === 1 ? "" : "s"}${degree === 1 ? (n.kind === "glyph" ? " · dead end" : " · open end") : ""}</p>
+      <div class="row"><button id="sel-delete">Delete</button></div>`;
+  } else if (s && s.t === "line" && f.lines[s.i]) {
+    const l = f.lines[s.i];
+    const a = pointOf(l.from), b = pointOf(l.to);
+    header = `<strong>Line ${labelOf(l.from)}→${labelOf(l.to)}</strong>`;
+    extra = `<p>Length ${num(Math.hypot(b.x - a.x, b.y - a.y))}</p><div class="row"><button id="sel-delete">Delete</button></div>`;
   } else {
-    box.innerHTML = `<h2>Selected</h2><p class="hint">Click a glyph or the battery.</p>`;
+    box.innerHTML = `<h2>Selected</h2><p class="hint">Click a point, a line or the battery.</p>`;
     return;
   }
 
@@ -341,21 +428,20 @@ function renderSelected() {
       }
     });
   });
-  const type = box.querySelector("#sel-type");
-  if (type) type.addEventListener("change", () => { f.glyphs[state.selected].type = type.value; changed(); });
-  const move = (delta) => {
-    const i = state.selected, j = i + delta;
-    [f.glyphs[i], f.glyphs[j]] = [f.glyphs[j], f.glyphs[i]];
-    state.selected = j;
-    changed();
-  };
-  box.querySelector("#sel-up")?.addEventListener("click", () => move(-1));
-  box.querySelector("#sel-down")?.addEventListener("click", () => move(1));
-  box.querySelector("#sel-delete")?.addEventListener("click", () => {
-    f.glyphs.splice(state.selected, 1);
-    state.selected = null;
+  box.querySelector("#sel-kind")?.addEventListener("change", (e) => {
+    const n = f.nodes[s.i];
+    n.kind = e.target.value;
+    if (n.kind === "glyph") {
+      n.type = n.type || state.glyphTypes.find((t) => t.note === "A").id;
+      n.size = n.size > 0 ? n.size : 1;
+    } else {
+      n.type = null;
+      n.size = 0;
+    }
     changed();
   });
+  box.querySelector("#sel-type")?.addEventListener("change", (e) => { f.nodes[s.i].type = e.target.value; changed(); });
+  box.querySelector("#sel-delete")?.addEventListener("click", deleteSelected);
 }
 
 // ---------- Results panel ----------
@@ -367,38 +453,37 @@ function renderResults() {
     box.innerHTML = "<h2>Results</h2>";
     return;
   }
-  const head = r.silent
-    ? `<p class="big">Silent</p>`
-    : `<p class="big">${num(r.resonanceHz, 5)} Hz · ${esc(r.resonanceNote)} ${cents(r.resonanceCentsOff)}</p>`;
-  const rows = [
-    ["Tension", r.tension === null ? "–" : r.tension.toFixed(1) + "¢"],
-    ["Mana drawn", num(r.supply) + " /s"],
-    ["Chain needs", num(r.demand) + " /s"],
-    ["Glyph work", num(r.glyphWork) + " /s"],
-    ["Line loss", num(r.lineLoss) + " /s"],
-    ["Left at chain end", num(r.leftover) + " /s"],
-    ["Battery leak", num(r.leak) + " /s"],
-    ["Battery lasts", duration(r.batteryLifeSeconds)],
-    ["Pattern lasts", duration(r.patternLifeSeconds)],
-    ["Runs for", duration(r.runSeconds)],
-    ["Mana over run", num(r.manaOverRun)],
-    ["Conservation", r.conservationOk ? `<span class="ok">balanced</span>` : `<span class="bad">off by ${num(r.conservationError)}</span>`],
-  ];
+  const head = `<p class="big">${r.silent ? "Silent" : pitch(r.resonanceHz, r.resonanceNote, r.resonanceCentsOff)}</p>`;
+  const sounding = r.pieces.filter((p) => !p.silent);
+  const chord = sounding.length > 1
+    ? `<p>Chord: ${sounding.map((p) => `<span style="color:${pieceColour(p.index)}">${esc(p.note)} ${cents(p.centsOff)}</span>`).join(" · ")}</p>`
+    : "";
+  const pieces = r.pieces.map((p) => {
+    const top = Math.max(1e-12, ...p.candidates.map((c) => c.strength));
+    const rows = p.candidates.map((c, k) => `<tr class="${k === 0 ? "chosen" : ""}"><td>${k === 0 ? "★" : ""}</td>
+      <td>${num(c.hz, 5)}</td><td>${esc(c.note)} ${cents(c.centsOff)}</td>
+      <td><span class="bar" style="width:${(40 * c.strength) / top}px"></span>${c.strength.toFixed(3)}</td><td>${num(c.loudness, 2)}</td></tr>`).join("");
+    return `<div class="piece"><h3 style="color:${pieceColour(p.index)}">${pieceName(p.index)}
+        <span class="hint">${p.glyphCount} glyph${p.glyphCount === 1 ? "" : "s"} · ${p.outputCount} output${p.outputCount === 1 ? "" : "s"}${p.silent ? "" : " · loudness " + num(p.loudness, 2)}</span></h3>
+      ${p.silent ? `<p class="hint">Silent</p>` : `<table class="cands"><thead><tr><th></th><th>Hz</th><th>Note</th>
+        <th title="share × hold: the strongest is the one it sounds">Strength</th><th title="drive × share">Loud</th></tr></thead><tbody>${rows}</tbody></table>`}</div>`;
+  }).join("");
   const glyphRows = r.glyphs
-    .map((g) => `<tr><td>#${g.index + 1} ${esc(g.symbol)} ${esc(g.note)}</td><td>${g.humNote ? esc(g.humNote) + " " + cents(g.humCentsOff) : "–"}</td>
-      <td>${cents(g.detuneCents)}</td><td style="color:${dissonanceColour(g.dissonance)}">${g.dissonance === null ? "–" : g.dissonance.toFixed(2)}</td>
-      <td>${cents(g.pushCents)}</td><td>${num(g.manaIn)}</td><td>${num(g.wearRate)}</td><td>${duration(g.lifeSeconds)}</td></tr>`)
+    .map((g) => `<tr><td>#${g.node + 1} ${esc(g.symbol)} ${esc(g.note)}${g.size !== 1 ? " ×" + num(g.size) : ""}</td>
+      <td style="color:${pieceColour(g.piece)}">${g.piece === 0 ? "BAT" : "P" + g.piece}</td>
+      <td style="color:${detuneColour(g.detuneCents)}">${cents(g.detuneCents)}</td><td>${g.influence === null ? "–" : g.influence.toFixed(2)}</td>
+      <td>${cents(g.pushCents)}</td></tr>`)
     .join("");
   const lineRows = r.lines
-    .map((l) => `<tr><td>${l.from < 0 ? "BAT" : "#" + (l.from + 1)}→#${l.to + 1}</td><td>${num(l.length)}</td>
-      <td>${num(l.flowIn)}</td><td>${num(l.coupling)}</td><td>${l.from < 0 ? "–" : cents(l.pushCents)}</td></tr>`)
+    .map((l) => `<tr><td>${labelOf(l.from)}→${labelOf(l.to)}</td><td>${num(l.length)}</td>
+      <td style="color:${pieceColour(l.piece)}">${l.piece === 0 ? "BAT" : "P" + l.piece}</td><td>${cents(l.pushCents)}</td></tr>`)
     .join("");
-  box.innerHTML = `<h2>Results</h2>${head}
-    <dl class="fields">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
-    <table><thead><tr><th>Glyph</th><th>Hum</th><th>Detune</th><th>Diss.</th><th title="Cents the resonance moves per +100% strength">Push</th><th>Mana in</th><th>Wear/s</th><th>Lasts</th></tr></thead>
-    <tbody>${glyphRows}</tbody></table>
-    <table class="lines"><thead><tr><th>Line</th><th>Length</th><th>Flow in</th><th>Coupling</th><th title="Cents the resonance moves per +100% strength">Push</th></tr></thead>
-    <tbody>${lineRows}</tbody></table>
+  box.innerHTML = `<h2>Results</h2>${head}${chord}${pieces}
+    ${glyphRows ? `<table><thead><tr><th>Glyph</th><th>Piece</th><th title="Piece pitch minus the glyph's own note">Detune</th>
+      <th title="Height² in the vibration (highest point of the piece = 1)">Infl.</th>
+      <th title="Cents the piece's pitch moves per +100% size">Push</th></tr></thead><tbody>${glyphRows}</tbody></table>` : ""}
+    ${lineRows ? `<table class="lines"><thead><tr><th>Line</th><th>Length</th><th>Piece</th>
+      <th title="Cents the piece's pitch moves per +100% length">Push</th></tr></thead><tbody>${lineRows}</tbody></table>` : ""}
     <ul class="notes">${r.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
 }
 
@@ -411,7 +496,7 @@ function changed(redrawPanel = true) {
   draw();
   if (redrawPanel) renderSelected();
   clearTimeout(simTimer);
-  simTimer = setTimeout(simulate, 60);
+  simTimer = setTimeout(simulate, 80);
 }
 
 async function simulate() {
@@ -421,32 +506,47 @@ async function simulate() {
     if (seq !== simSeq) return;
     state.report = report;
   } catch (e) {
+    if (seq !== simSeq) return;
     state.report = null;
-    $("#results").innerHTML = `<h2>Results</h2><p class="bad">${esc(e.message)}</p>`;
     draw();
+    $("#results").innerHTML = `<h2>Results</h2><p class="bad">${esc(e.message)}</p>`;
     return;
   }
   draw();
   renderResults();
 }
 
+async function buildPattern(text) {
+  try {
+    const formula = await api("/api/pattern", { method: "POST", body: JSON.stringify({ pattern: text }) });
+    state.formula = { battery: formula.battery, nodes: formula.nodes, lines: formula.lines };
+  } catch (e) {
+    $("#results").innerHTML = `<h2>Results</h2><p class="bad">${esc(e.message)}</p>`;
+    return;
+  }
+  state.selected = null;
+  $("#name").value = text;
+  changed();
+  fitView();
+}
+
 // ---------- Compare ----------
+
+const runnerUp = (r) => {
+  const c = r.pieces[0].candidates;
+  return c.length > 1 ? c[1].strength / c[0].strength : null;
+};
 
 const METRICS = [
   ["Resonance (Hz)", (r) => r.resonanceHz, true],
   ["Note", (r) => r.resonanceNote, false],
   ["Cents off note", (r) => r.resonanceCentsOff, true],
-  ["Tension (¢)", (r) => r.tension, true],
+  ["Loudness", (r) => r.pieces[0].loudness, true],
+  ["Runner-up strength ÷ best", runnerUp, true],
+  ["Chord", (r) => r.pieces.filter((p) => !p.silent).map((p) => `${p.note} ${cents(p.centsOff)}`).join(" · ") || "silent", false],
+  ["Pieces sounding", (r) => r.pieces.filter((p) => !p.silent).length, true],
   ["Glyphs", (r) => r.glyphs.length, true],
-  ["Mana drawn /s", (r) => r.supply, true],
-  ["Glyph work /s", (r) => r.glyphWork, true],
-  ["Line loss /s", (r) => r.lineLoss, true],
-  ["Worst dissonance", (r) => Math.max(0, ...r.glyphs.map((g) => g.dissonance ?? 0)), true],
-  ["Battery lasts (h)", (r) => (r.batteryLifeSeconds === null ? null : r.batteryLifeSeconds / 3600), true],
-  ["Pattern lasts (h)", (r) => (r.patternLifeSeconds === null ? null : r.patternLifeSeconds / 3600), true],
-  ["Runs for (h)", (r) => (r.runSeconds === null ? null : r.runSeconds / 3600), true],
-  ["Mana over run", (r) => r.manaOverRun, true],
-  ["Conservation", (r) => (r.conservationOk ? "balanced" : "OFF"), false],
+  ["Total line length", (r) => r.lines.reduce((s, l) => s + l.length, 0), true],
 ];
 
 async function refreshCompare() {
@@ -466,13 +566,14 @@ function renderCompare() {
     box.innerHTML = `<p class="hint">No saved formulas yet. Name the current formula and press Save.</p>`;
     return;
   }
-  const base = state.saved.find((s) => s.name === state.baseline);
+  const base = state.saved.find((s) => s.name === state.baseline && s.report);
   const head = state.saved
     .map((s) => `<th><label title="Use as baseline"><input type="radio" name="baseline" value="${esc(s.name)}" ${s.name === state.baseline ? "checked" : ""}> ${esc(s.name)}</label><br>
       <button data-load="${esc(s.name)}">Load</button> <button data-delete="${esc(s.name)}">Delete</button></th>`)
     .join("");
   const body = METRICS.map(([label, get, numeric]) => {
     const cells = state.saved.map((s) => {
+      if (!s.report) return `<td class="bad" title="${esc(s.error || "")}">error</td>`;
       const v = get(s.report);
       if (!numeric || v === null || v === undefined) return `<td>${v === null || v === undefined ? "–" : esc(v)}</td>`;
       let diff = "";
@@ -490,7 +591,7 @@ function renderCompare() {
   box.querySelectorAll("input[name=baseline]").forEach((r) => r.addEventListener("change", () => { state.baseline = r.value; renderCompare(); }));
   box.querySelectorAll("[data-load]").forEach((b) => b.addEventListener("click", () => {
     const s = state.saved.find((x) => x.name === b.dataset.load);
-    state.formula = structuredClone({ battery: s.formula.battery, glyphs: s.formula.glyphs });
+    state.formula = structuredClone({ battery: s.formula.battery, nodes: s.formula.nodes, lines: s.formula.lines });
     $("#name").value = s.name;
     state.selected = null;
     changed();
@@ -557,15 +658,27 @@ $("#save").addEventListener("click", async () => {
 
 $("#new").addEventListener("click", () => {
   state.formula = NEW_FORMULA();
-  state.selected = null;
+  state.selected = { t: "battery" };
   $("#name").value = "";
   changed();
   fitView();
 });
 
+$("#build").addEventListener("click", () => buildPattern($("#pattern").value));
+$("#pattern").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); buildPattern($("#pattern").value); }
+});
+document.querySelectorAll(".examples a").forEach((a) => a.addEventListener("click", (e) => {
+  e.preventDefault();
+  $("#pattern").value = a.dataset.pattern;
+  buildPattern(a.dataset.pattern);
+}));
+document.querySelectorAll(".tools button").forEach((b) => b.addEventListener("click", () => setPlacing({ kind: b.dataset.kind, type: undefined })));
+
 $("#fit").addEventListener("click", fitView);
 $("#snap").addEventListener("change", () => draw());
 $("#arrows").addEventListener("change", () => draw());
+$("#waves").addEventListener("change", () => draw());
 
 document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === tab));
@@ -581,9 +694,8 @@ window.addEventListener("resize", draw);
   $("#glyph-buttons").innerHTML = state.glyphTypes
     .map((t) => `<button data-id="${t.id}" title="${esc(t.name)}"><span class="sym">${esc(t.symbol)}</span><span class="note">${esc(t.name)} · ${esc(t.note)}</span></button>`)
     .join("");
-  document.querySelectorAll("#glyph-buttons button").forEach((b) => b.addEventListener("click", () => setPlacing(b.dataset.id)));
-  draw();
-  simulate();
+  document.querySelectorAll("#glyph-buttons button").forEach((b) => b.addEventListener("click", () => setPlacing({ kind: "glyph", type: b.dataset.id })));
   refreshCompare();
   loadSettings();
+  await buildPattern($("#pattern").value);
 })();

@@ -2,6 +2,7 @@ package com.example.spellformula.web;
 
 import com.example.spellformula.engine.Formula;
 import com.example.spellformula.engine.GlyphType;
+import com.example.spellformula.engine.PatternNotation;
 import com.example.spellformula.engine.Physics;
 import com.example.spellformula.engine.Simulator;
 import com.google.gson.Gson;
@@ -33,6 +34,7 @@ import java.util.stream.Stream;
  * <ul>
  *   <li>GET /api/glyphs: the 12 glyphs
  *   <li>POST /api/simulate: formula in, report out
+ *   <li>POST /api/pattern: {"pattern": "a---a-"} in, formula out (see PatternNotation)
  *   <li>GET, PUT /api/settings: the physics constants
  *   <li>GET /api/formulas: every saved formula with its report; PUT, DELETE /api/formulas/NAME
  * </ul>
@@ -58,6 +60,7 @@ public final class WorkbenchServer {
         HttpServer server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
         server.createContext("/api/glyphs", ex -> handle(ex, this::glyphs));
         server.createContext("/api/simulate", ex -> handle(ex, this::simulate));
+        server.createContext("/api/pattern", ex -> handle(ex, this::pattern));
         server.createContext("/api/settings", ex -> handle(ex, this::settings));
         server.createContext("/api/formulas", ex -> handle(ex, this::formulas));
         server.createContext("/", this::serveStatic);
@@ -92,6 +95,10 @@ public final class WorkbenchServer {
             } catch (JsonParseException | IllegalArgumentException | NullPointerException e) {
                 status = 400;
                 result = Map.of("error", "Bad request: " + e.getMessage());
+            } catch (RuntimeException | Error e) {
+                e.printStackTrace();
+                status = 500;
+                result = Map.of("error", "Server error: " + e);
             }
             send(ex, status, "application/json", gson.toJson(result).getBytes(StandardCharsets.UTF_8));
         }
@@ -106,6 +113,15 @@ public final class WorkbenchServer {
     private Object simulate(HttpExchange ex, String body) {
         requireMethod(ex, "POST");
         return Simulator.simulate(parseFormula(body), physics);
+    }
+
+    private Object pattern(HttpExchange ex, String body) {
+        requireMethod(ex, "POST");
+        JsonObject request = gson.fromJson(body, JsonObject.class);
+        if (request == null || !request.has("pattern")) {
+            throw new BadRequest(400, "Send {\"pattern\": \"...\"}");
+        }
+        return PatternNotation.parse(request.get("pattern").getAsString());
     }
 
     private Object settings(HttpExchange ex, String body) throws IOException {
@@ -147,7 +163,12 @@ public final class WorkbenchServer {
                         Map<String, Object> row = new LinkedHashMap<>();
                         row.put("name", savedName);
                         row.put("formula", formula);
-                        row.put("report", Simulator.simulate(formula, physics));
+                        try {
+                            row.put("report", Simulator.simulate(formula, physics));
+                        } catch (IllegalArgumentException e) {
+                            row.put("report", null);
+                            row.put("error", e.getMessage());
+                        }
                         out.add(row);
                     }
                 }
@@ -156,7 +177,7 @@ public final class WorkbenchServer {
             case "PUT" -> {
                 Formula formula = parseFormula(body);
                 Files.writeString(fileFor(name), new GsonBuilder().setPrettyPrinting().create().toJson(
-                        new Formula(name, formula.battery(), formula.glyphs())));
+                        formula.withName(name)));
                 return Map.of("saved", name);
             }
             case "DELETE" -> {
@@ -176,11 +197,17 @@ public final class WorkbenchServer {
 
     private Formula parseFormula(String json) {
         Formula formula = gson.fromJson(json, Formula.class);
-        if (formula == null || formula.battery() == null) {
-            throw new BadRequest(400, "A formula needs a battery");
+        if (formula == null) {
+            throw new BadRequest(400, "Send a formula");
         }
-        if (formula.glyphs().stream().anyMatch(g -> g.type() == null)) {
+        if (formula.nodes().stream().anyMatch(n -> n == null || n.kind() == null)) {
+            throw new BadRequest(400, "Every node needs a kind: glyph, joint or output");
+        }
+        if (formula.nodes().stream().anyMatch(n -> n.isGlyph() && n.type() == null)) {
             throw new BadRequest(400, "Unknown glyph type");
+        }
+        if (formula.lines().stream().anyMatch(l -> l == null)) {
+            throw new BadRequest(400, "Empty line");
         }
         return formula;
     }

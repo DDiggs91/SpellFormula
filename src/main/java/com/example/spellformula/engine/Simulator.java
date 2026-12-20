@@ -1,337 +1,820 @@
 package com.example.spellformula.engine;
 
-import com.example.spellformula.engine.Formula.Glyph;
+import com.example.spellformula.engine.Formula.Line;
+import com.example.spellformula.engine.Formula.Node;
+import com.example.spellformula.engine.Report.Candidate;
 import com.example.spellformula.engine.Report.GlyphResult;
 import com.example.spellformula.engine.Report.LineResult;
+import com.example.spellformula.engine.Report.PieceResult;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.PriorityQueue;
 
 /**
- * Works out a formula's steady state under the provisional rules in docs/provisional-physics.md.
+ * Works out how a formula vibrates, under the provisional rules in docs/provisional-physics.md. A
+ * port of experiments/sheet.py, which it reproduces.
  *
- * <p>Order of work: mana flow along the chain, then the hum (the least-tension state of the whole
- * system), then dissonance and wear, then lifetimes.
+ * <p>The whole sheet is one set of equations. Every line is sampled at {@code sample.spacing}; the
+ * wave between two sample points is solved exactly, so the spacing only matters for where the hum's
+ * link across gaps is felt. Runs of samples that no link touches are merged back into longer exact
+ * pieces, which gives the same answer with a smaller system.
+ *
+ * <p>A frequency is a vibration (mode) of the formula when the system has a solution there. The
+ * number of negative pivots of the system changes by one at each mode, so one scan over frequency
+ * plus bisection finds every mode in range, with no back-and-forth.
  */
 public final class Simulator {
 
-    private static final double EPSILON = 1e-9;
+    /** Longest piece a run of unlinked samples is merged into, kept short so k × length stays below pi. */
+    private static final double MERGE = 1.0;
+    private static final double BISECT = 1e-11;
+    /** A share of energy below this is rounding noise (a piece no link reaches), not a vibration. */
+    private static final double NOISE = 1e-12;
 
     private Simulator() {}
 
     public static Report simulate(Formula formula, Physics p) {
-        List<Glyph> glyphs = formula.glyphs();
-        int n = glyphs.size();
-        Formula.Battery battery = formula.battery();
-        List<String> notes = new ArrayList<>();
+        return new Model(formula, p).solve();
+    }
 
-        // --- Lines: battery -> glyph 0, then glyph i-1 -> glyph i.
-        double[] length = new double[n];
-        for (int i = 0; i < n; i++) {
-            double fromX = i == 0 ? battery.x() : glyphs.get(i - 1).x();
-            double fromY = i == 0 ? battery.y() : glyphs.get(i - 1).y();
-            length[i] = Math.hypot(glyphs.get(i).x() - fromX, glyphs.get(i).y() - fromY);
+    // ------------------------------------------------------------------ the model
+
+    private static final class Model {
+        final Formula f;
+        final double speed, strength, linkStrength, reach, fade, touch, spacing, undriven;
+        final int steps, candidates;
+        final double kLo, kHi;
+
+        // Fine sample points. Point 0 is the battery.
+        final List<double[]> pos = new ArrayList<>();
+        final List<Integer> pointPiece = new ArrayList<>();
+        final int[] nodePoint;             // node index -> point, or -1 when the node is on no line
+        final int[] nodePiece;             // node index -> piece
+        final int[][] linePoints;          // line index -> its sample points, start to end
+        final double[] lineStep;           // line index -> spacing of its samples
+        int pieces;
+        double[][] link;                   // between fine points (dense, mostly zero)
+        double[] linkRowSum;
+
+        // The reduced system: kept points (minus the battery) and merged elements.
+        int[] keptIndex;                   // fine point -> row in the system, or -1 (battery / merged away)
+        int size;
+        final List<Element> elements = new ArrayList<>();
+        final List<int[]> linkPairs = new ArrayList<>();   // {row i, row j} with i < j, nonzero link
+        double[] linkDiag;                 // per row: the link's pull back to its own place
+        final List<double[]> glyphRows = new ArrayList<>(); // {row, note cents, size, node}
+
+        int firstPoint = -1;               // the sample next to the battery on its line
+        double firstStep;
+
+        /** A merged piece of line between two kept points: rows a, b (-1 = battery), its length. */
+        record Element(int a, int b, double h, int line, int fineFrom, int fineTo) {}
+
+        Model(Formula formula, Physics p) {
+            this.f = formula;
+            speed = p.get("wave.speed");
+            strength = p.get("glyph.strength");
+            linkStrength = p.get("link.strength");
+            reach = p.get("link.reach");
+            fade = p.get("link.fade");
+            touch = p.get("link.touch");
+            spacing = p.get("sample.spacing");
+            undriven = p.get("drive.undriven");
+            steps = Math.max(10, (int) Math.round(p.get("search.steps")));
+            candidates = Math.max(1, (int) Math.round(p.get("report.candidates")));
+            double range = p.get("search.rangeCents");
+            kLo = Math.PI * Note.A4_HZ * Math.pow(2, -range / 1200) / (2 * speed);
+            kHi = Math.PI * Note.A4_HZ * Math.pow(2, range / 1200) / (2 * speed);
+            nodePoint = new int[f.nodes().size()];
+            nodePiece = new int[f.nodes().size()];
+            linePoints = new int[f.lines().size()][];
+            lineStep = new double[f.lines().size()];
+            check();
+            sample();
+            findLinks();
+            reduce();
         }
 
-        // --- Flow. Work out what the chain needs so every glyph gets its full draw, then supply
-        // what the battery can, and send it down the chain; earlier glyphs are served first.
-        double[] keep = new double[n];
-        double[] draw = new double[n];
-        for (int i = 0; i < n; i++) {
-            keep[i] = Math.exp(-length[i] / p.get("line.lossLength"));
-            draw[i] = p.get("glyph.drawPerSize") * glyphs.get(i).size();
-        }
-        double demand = 0;
-        for (int i = n - 1; i >= 0; i--) {
-            demand = (draw[i] + demand) / keep[i];
-        }
-        double supply = battery.capacity() > 0 ? Math.max(0, Math.min(battery.outputRate(), demand)) : 0;
-
-        double[] arrive = new double[n];
-        double[] used = new double[n];
-        List<LineResult> lines = new ArrayList<>();
-        double flowing = supply;
-        double lineLoss = 0;
-        double glyphWork = 0;
-        double[] coupling = new double[n];
-        for (int i = 0; i < n; i++) {
-            arrive[i] = flowing * keep[i];
-            lineLoss += flowing - arrive[i];
-            used[i] = Math.min(arrive[i], draw[i]);
-            glyphWork += used[i];
-            coupling[i] = i == 0 ? 0 : p.get("line.stiffness") * Math.exp(-length[i] / p.get("line.reach"));
-            lines.add(new LineResult(i - 1, i, length[i], flowing, arrive[i], flowing - arrive[i], coupling[i], null));
-            flowing = arrive[i] - used[i];
-        }
-        double leftover = flowing;
-        double conservationError = Math.abs(supply - (glyphWork + lineLoss + leftover));
-        if (supply < demand - EPSILON) {
-            notes.add("The battery can supply " + fmt(supply) + " mana/s but the chain needs " + fmt(demand)
-                    + ", so glyphs later in the chain are starved.");
+        double[] at(int node) {
+            if (node == Formula.BATTERY) {
+                return new double[] {f.battery().x(), f.battery().y()};
+            }
+            Node n = f.nodes().get(node);
+            return new double[] {n.x(), n.y()};
         }
 
-        // --- Loudness: size, reinforced by nearby glyphs of the same note.
-        double reach = p.get("neighbour.reach");
-        double[] loudness = new double[n];
-        for (int i = 0; i < n; i++) {
-            double reinforcement = 0;
-            for (int j = 0; j < n; j++) {
-                if (j != i && glyphs.get(j).type().note() == glyphs.get(i).type().note()) {
-                    reinforcement += falloff(distance(glyphs.get(i), glyphs.get(j)), reach);
+        // ---------- checks
+
+        void check() {
+            int n = f.nodes().size();
+            int[] degree = new int[n];
+            int batteryDegree = 0;
+            for (int i = 0; i < f.lines().size(); i++) {
+                Line l = f.lines().get(i);
+                for (int end : new int[] {l.from(), l.to()}) {
+                    if (end < Formula.BATTERY || end >= n) {
+                        throw new IllegalArgumentException("Line " + (i + 1) + " refers to a node that does not exist");
+                    }
+                    if (end == Formula.BATTERY) {
+                        batteryDegree++;
+                    } else {
+                        degree[end]++;
+                    }
+                }
+                if (l.from() == l.to()) {
+                    throw new IllegalArgumentException("Line " + (i + 1) + " starts and ends at the same point");
+                }
+                double[] a = at(l.from()), b = at(l.to());
+                if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-9) {
+                    throw new IllegalArgumentException("Line " + (i + 1) + " has no length");
+                }
+                for (int j = 0; j < i; j++) {
+                    Line m = f.lines().get(j);
+                    if (Math.min(l.from(), l.to()) == Math.min(m.from(), m.to())
+                            && Math.max(l.from(), l.to()) == Math.max(m.from(), m.to())) {
+                        throw new IllegalArgumentException("Lines " + (j + 1) + " and " + (i + 1) + " join the same points");
+                    }
                 }
             }
-            loudness[i] = glyphs.get(i).size() * (1 + p.get("reinforce.strength") * reinforcement);
-        }
-
-        // --- Pulls. Each glyph pulls its own hum toward its note, weighted by loudness and the mana
-        // reaching it. Lines and unconnected neighbours pull hums together.
-        double[] pull = new double[n];
-        double totalPull = 0;
-        for (int i = 0; i < n; i++) {
-            pull[i] = p.get("glyph.pull") * loudness[i] * arrive[i];
-            totalPull += pull[i];
-        }
-        double[][] k = new double[n][n];
-        for (int i = 1; i < n; i++) {
-            k[i - 1][i] = k[i][i - 1] = coupling[i];
-        }
-        for (int i = 0; i < n; i++) {
-            for (int j = i + 2; j < n; j++) {
-                double strength = p.get("neighbour.stiffness") * falloff(distance(glyphs.get(i), glyphs.get(j)), reach);
-                k[i][j] = k[j][i] = strength;
+            if (batteryDegree > 1) {
+                throw new IllegalArgumentException("The battery can feed only one line; split it with a junction");
             }
-        }
-
-        double battLeak = battery.leakRate() * battery.capacity();
-        Double batteryLife = life(battery.capacity(), supply + battLeak);
-
-        if (n == 0 || totalPull <= EPSILON) {
-            notes.add(n == 0 ? "No glyphs: nothing to hum." : "No mana reaches any glyph, so the formula is silent.");
-            List<GlyphResult> silentGlyphs = new ArrayList<>();
             for (int i = 0; i < n; i++) {
-                Glyph g = glyphs.get(i);
-                silentGlyphs.add(new GlyphResult(i, g.type().symbol(), g.type().note().label(), g.size(),
-                        loudness[i], arrive[i], used[i], pull[i], null, null, null, null, null, 0, null, null));
-            }
-            addUnmodelled(notes);
-            return new Report(true, null, null, null, null, null, demand, supply, glyphWork, lineLoss, leftover,
-                    battLeak, batteryLife, null, batteryLife, 0.0, conservationError < 1e-6, conservationError,
-                    silentGlyphs, lines, notes);
-        }
-
-        // --- Hum: search every candidate pitch across one octave for the least-tension state.
-        Settled best = null;
-        double step = Math.max(0.01, p.get("search.stepCents"));
-        for (double candidate = 0; candidate < Note.OCTAVE; candidate += step) {
-            Settled settled = settle(glyphs, pull, k, candidate);
-            if (best == null || settled.energy < best.energy - EPSILON) {
-                best = settled;
-            }
-        }
-
-        double resonance = 0;
-        for (int i = 0; i < n; i++) {
-            resonance += pull[i] * best.hum[i];
-        }
-        resonance /= totalPull;
-
-        // --- Push: how much each glyph and line moves the resonance, as the change in cents per
-        // unit of relative strength (d resonance / d ln strength), found by nudging it both ways
-        // with the settled octave targets held fixed.
-        double[] glyphPush = new double[n];
-        for (int i = 0; i < n; i++) {
-            final int g = i;
-            glyphPush[i] = push(pull, k, best.target, (pw, kw, scale) -> pw[g] *= scale);
-        }
-        for (int i = 1; i < n; i++) {
-            final int a = i - 1, b = i;
-            double linePush = push(pull, k, best.target, (pw, kw, scale) -> {
-                kw[a][b] *= scale;
-                kw[b][a] *= scale;
-            });
-            LineResult old = lines.get(i);
-            lines.set(i, new LineResult(old.from(), old.to(), old.length(), old.flowIn(), old.flowOut(), old.loss(),
-                    old.coupling(), linePush));
-        }
-        lines.set(0, withPush(lines.get(0), 0.0));
-        // The physics is the same in every octave; report the octave from C4 up to C5.
-        double shift = Note.OCTAVE * Math.floor((resonance - Note.C.cents()) / Note.OCTAVE);
-        resonance -= shift;
-
-        // --- Dissonance, wear and lifetimes.
-        List<GlyphResult> results = new ArrayList<>();
-        Double patternLife = null;
-        for (int i = 0; i < n; i++) {
-            Glyph g = glyphs.get(i);
-            double hum = best.hum[i] - shift;
-            double detune = hum - g.type().note().nearestOctave(hum);
-            double dissonance = p.dissonance((hum - g.type().note().cents()) / 100.0);
-            double wearRate = arrive[i] * p.get("wear.perMana") * (1 + p.get("wear.forcing") * dissonance);
-            Double glyphLife = life(p.get("glyph.integrityPerSize") * g.size(), wearRate);
-            if (glyphLife != null && (patternLife == null || glyphLife < patternLife)) {
-                patternLife = glyphLife;
-            }
-            results.add(new GlyphResult(i, g.type().symbol(), g.type().note().label(), g.size(), loudness[i],
-                    arrive[i], used[i], pull[i], Note.hz(hum), Note.name(hum),
-                    hum - Note.nearest(hum).nearestOctave(hum), detune, dissonance, wearRate, glyphLife,
-                    glyphPush[i]));
-        }
-
-        Double run = batteryLife == null ? patternLife
-                : patternLife == null ? batteryLife : Math.min(batteryLife, patternLife);
-        Double manaOverRun = run == null ? null : supply * run;
-        if (run != null && batteryLife != null && run.equals(batteryLife)) {
-            notes.add("The battery runs out before any glyph wears out.");
-        } else if (run != null) {
-            notes.add("A glyph wears out before the battery runs out.");
-        }
-        double tension = Math.sqrt(best.energy / totalPull);
-        addUnmodelled(notes);
-
-        return new Report(false, Note.hz(resonance), resonance, Note.name(resonance),
-                resonance - Note.nearest(resonance).nearestOctave(resonance), tension, demand, supply, glyphWork,
-                lineLoss, leftover, battLeak, batteryLife, patternLife, run, manaOverRun,
-                conservationError < 1e-6, conservationError, results, lines, notes);
-    }
-
-    /** A settled state: the local hum at each glyph, the octave each aims for, and the tension left. */
-    private record Settled(double[] hum, double[] target, double energy) {}
-
-    /** Scales one element's strength in copies of the pulls and couplings. */
-    private interface Nudge {
-        void apply(double[] pull, double[][] k, double scale);
-    }
-
-    private static final double NUDGE = 0.01;
-
-    /** Central difference of the resonance against the log of one element's strength, in cents. */
-    private static double push(double[] pull, double[][] k, double[] target, Nudge nudge) {
-        return (resonanceWith(pull, k, target, nudge, 1 + NUDGE) - resonanceWith(pull, k, target, nudge, 1 - NUDGE))
-                / (Math.log(1 + NUDGE) - Math.log(1 - NUDGE));
-    }
-
-    private static double resonanceWith(double[] pull, double[][] k, double[] target, Nudge nudge, double scale) {
-        double[] pw = pull.clone();
-        double[][] kw = new double[k.length][];
-        for (int i = 0; i < k.length; i++) {
-            kw[i] = k[i].clone();
-        }
-        nudge.apply(pw, kw, scale);
-        double[] hum = solve(pw, kw, target);
-        double sum = 0, total = 0;
-        for (int i = 0; i < pw.length; i++) {
-            sum += pw[i] * hum[i];
-            total += pw[i];
-        }
-        return sum / total;
-    }
-
-    private static LineResult withPush(LineResult l, Double push) {
-        return new LineResult(l.from(), l.to(), l.length(), l.flowIn(), l.flowOut(), l.loss(), l.coupling(), push);
-    }
-
-    /**
-     * Settles the system for one candidate pitch: each glyph aims for the octave of its note nearest
-     * the candidate, the hums are solved for least tension, and the targets are re-checked against
-     * the result until they stop changing.
-     */
-    private static Settled settle(List<Glyph> glyphs, double[] pull, double[][] k, double candidate) {
-        int n = glyphs.size();
-        double[] target = new double[n];
-        for (int i = 0; i < n; i++) {
-            target[i] = glyphs.get(i).type().note().nearestOctave(candidate);
-        }
-        double[] hum = null;
-        for (int iteration = 0; iteration < 20; iteration++) {
-            hum = solve(pull, k, target);
-            boolean changed = false;
-            for (int i = 0; i < n; i++) {
-                double nearest = glyphs.get(i).type().note().nearestOctave(hum[i]);
-                if (nearest != target[i]) {
-                    target[i] = nearest;
-                    changed = true;
+                Node node = f.nodes().get(i);
+                if (node.kind() == null) {
+                    throw new IllegalArgumentException("Node " + (i + 1) + " has no kind");
+                }
+                if (node.isGlyph() && node.type() == null) {
+                    throw new IllegalArgumentException("Glyph " + (i + 1) + " has no type");
+                }
+                if (node.isGlyph() && !(node.size() > 0)) {
+                    throw new IllegalArgumentException("Glyph " + (i + 1) + " needs a size above 0");
+                }
+                if (degree[i] > 4) {
+                    throw new IllegalArgumentException(
+                            "Node " + (i + 1) + " has " + degree[i] + " lines: a split has at most 3 branches (X)");
+                }
+                if (node.kind() == Formula.Kind.OUTPUT && degree[i] != 1) {
+                    throw new IllegalArgumentException("Output " + (i + 1) + " must be at the end of exactly one line");
                 }
             }
-            if (!changed) {
-                break;
-            }
-        }
-        double energy = 0;
-        for (int i = 0; i < n; i++) {
-            energy += pull[i] * sq(hum[i] - target[i]);
-            for (int j = i + 1; j < n; j++) {
-                energy += k[i][j] * sq(hum[i] - hum[j]);
-            }
-        }
-        return new Settled(hum, target, energy);
-    }
-
-    /**
-     * Minimises sum(pull_i (h_i - t_i)^2) + sum(k_ij (h_i - h_j)^2) for fixed targets, which is the
-     * linear system (W + L) h = W t, with W the pulls and L the coupling Laplacian.
-     */
-    private static double[] solve(double[] pull, double[][] k, double[] target) {
-        int n = pull.length;
-        double[][] a = new double[n][n + 1];
-        for (int i = 0; i < n; i++) {
-            double w = pull[i] + EPSILON;
-            a[i][i] += w;
-            a[i][n] = w * target[i];
-            for (int j = 0; j < n; j++) {
-                if (j != i && k[i][j] != 0) {
-                    a[i][i] += k[i][j];
-                    a[i][j] -= k[i][j];
-                }
-            }
-        }
-        for (int col = 0; col < n; col++) {
-            int pivot = col;
-            for (int row = col + 1; row < n; row++) {
-                if (Math.abs(a[row][col]) > Math.abs(a[pivot][col])) {
-                    pivot = row;
-                }
-            }
-            double[] tmp = a[col];
-            a[col] = a[pivot];
-            a[pivot] = tmp;
-            for (int row = 0; row < n; row++) {
-                if (row != col) {
-                    double factor = a[row][col] / a[col][col];
-                    for (int c = col; c <= n; c++) {
-                        a[row][c] -= factor * a[col][c];
+            // Lines may meet only at a shared node.
+            for (int i = 0; i < f.lines().size(); i++) {
+                for (int j = 0; j < i; j++) {
+                    Line a = f.lines().get(i), b = f.lines().get(j);
+                    if (a.from() == b.from() || a.from() == b.to() || a.to() == b.from() || a.to() == b.to()) {
+                        continue;
+                    }
+                    if (cross(at(a.from()), at(a.to()), at(b.from()), at(b.to()))) {
+                        throw new IllegalArgumentException("Lines " + (j + 1) + " and " + (i + 1)
+                                + " cross: lines may meet only at a junction");
                     }
                 }
             }
         }
-        double[] h = new double[n];
-        for (int i = 0; i < n; i++) {
-            h[i] = a[i][n] / a[i][i];
+
+        static boolean cross(double[] p1, double[] p2, double[] q1, double[] q2) {
+            double d1 = orient(q1, q2, p1), d2 = orient(q1, q2, p2), d3 = orient(p1, p2, q1), d4 = orient(p1, p2, q2);
+            return d1 * d2 <= 0 && d3 * d4 <= 0
+                    && Math.max(Math.min(p1[0], p2[0]), Math.min(q1[0], q2[0])) <= Math.min(Math.max(p1[0], p2[0]), Math.max(q1[0], q2[0]))
+                    && Math.max(Math.min(p1[1], p2[1]), Math.min(q1[1], q2[1])) <= Math.min(Math.max(p1[1], p2[1]), Math.max(q1[1], q2[1]));
         }
-        return h;
+
+        static double orient(double[] a, double[] b, double[] c) {
+            return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+        }
+
+        // ---------- sampling and pieces
+
+        void sample() {
+            int n = f.nodes().size();
+            // Pieces: connected sets of lines. The battery's piece is 0.
+            int[] parent = new int[n + 1];   // index n is the battery
+            for (int i = 0; i <= n; i++) {
+                parent[i] = i;
+            }
+            boolean[] onLine = new boolean[n];
+            for (Line l : f.lines()) {
+                int a = l.from() == Formula.BATTERY ? n : l.from(), b = l.to() == Formula.BATTERY ? n : l.to();
+                parent[root(parent, a)] = root(parent, b);
+                if (a < n) onLine[a] = true;
+                if (b < n) onLine[b] = true;
+            }
+            int[] pieceOfRoot = new int[n + 1];
+            Arrays.fill(pieceOfRoot, -1);
+            pieceOfRoot[root(parent, n)] = 0;
+            pieces = 1;
+            for (int i = 0; i < n; i++) {
+                int r = root(parent, i);
+                if (pieceOfRoot[r] < 0) {
+                    pieceOfRoot[r] = pieces++;
+                }
+                nodePiece[i] = pieceOfRoot[r];
+            }
+
+            point(at(Formula.BATTERY), 0);
+            for (int i = 0; i < n; i++) {
+                nodePoint[i] = onLine[i] ? point(at(i), nodePiece[i]) : -1;
+            }
+            for (int li = 0; li < f.lines().size(); li++) {
+                Line l = f.lines().get(li);
+                int from = l.from() == Formula.BATTERY ? 0 : nodePoint[l.from()];
+                int to = l.to() == Formula.BATTERY ? 0 : nodePoint[l.to()];
+                double[] a = pos.get(from), b = pos.get(to);
+                double length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+                int m = Math.max(1, (int) Math.rint(length / spacing));
+                int piece = pointPiece.get(from);
+                int[] pts = new int[m + 1];
+                pts[0] = from;
+                pts[m] = to;
+                for (int s = 1; s < m; s++) {
+                    double t = (double) s / m;
+                    pts[s] = point(new double[] {a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t}, piece);
+                }
+                linePoints[li] = pts;
+                lineStep[li] = length / m;
+                if (l.from() == Formula.BATTERY) {
+                    firstPoint = pts[1];
+                    firstStep = lineStep[li];
+                } else if (l.to() == Formula.BATTERY) {
+                    firstPoint = pts[m - 1];
+                    firstStep = lineStep[li];
+                }
+            }
+        }
+
+        static int root(int[] parent, int i) {
+            while (parent[i] != i) {
+                parent[i] = parent[parent[i]];
+                i = parent[i];
+            }
+            return i;
+        }
+
+        int point(double[] xy, int piece) {
+            pos.add(xy);
+            pointPiece.add(piece);
+            return pos.size() - 1;
+        }
+
+        // ---------- the hum's link across gaps
+
+        void findLinks() {
+            int n = pos.size();
+            List<List<double[]>> next = new ArrayList<>();   // {neighbour, length}
+            for (int i = 0; i < n; i++) {
+                next.add(new ArrayList<>());
+            }
+            double[] weight = new double[n];
+            for (int li = 0; li < linePoints.length; li++) {
+                int[] pts = linePoints[li];
+                for (int s = 0; s + 1 < pts.length; s++) {
+                    next.get(pts[s]).add(new double[] {pts[s + 1], lineStep[li]});
+                    next.get(pts[s + 1]).add(new double[] {pts[s], lineStep[li]});
+                    weight[pts[s]] += lineStep[li] / 2;
+                    weight[pts[s + 1]] += lineStep[li] / 2;
+                }
+            }
+            link = new double[n][n];
+            linkRowSum = new double[n];
+            double atReach = 1 / Math.pow(reach, fade);
+            double[] along = new double[n];
+            for (int i = 0; i < n; i++) {
+                // Distance along the lines from i (shortest path), only as far as the reach.
+                Arrays.fill(along, Double.POSITIVE_INFINITY);
+                along[i] = 0;
+                PriorityQueue<double[]> queue = new PriorityQueue<>(Comparator.comparingDouble(e -> e[1]));
+                queue.add(new double[] {i, 0});
+                while (!queue.isEmpty()) {
+                    double[] e = queue.poll();
+                    int a = (int) e[0];
+                    if (e[1] > along[a] || e[1] >= reach) {
+                        continue;
+                    }
+                    for (double[] edge : next.get(a)) {
+                        int b = (int) edge[0];
+                        double d = e[1] + edge[1];
+                        if (d < along[b]) {
+                            along[b] = d;
+                            queue.add(new double[] {b, d});
+                        }
+                    }
+                }
+                double[] pi = pos.get(i);
+                for (int j = 0; j < n; j++) {
+                    if (j == i || along[j] < reach) {
+                        continue;
+                    }
+                    double gap = Math.hypot(pos.get(j)[0] - pi[0], pos.get(j)[1] - pi[1]);
+                    if (gap >= reach) {
+                        continue;
+                    }
+                    if (gap < touch) {
+                        throw new IllegalArgumentException(String.format(
+                                "Lines touch near (%.2f, %.2f) and (%.2f, %.2f): join them with a junction or move them apart",
+                                pi[0], pi[1], pos.get(j)[0], pos.get(j)[1]));
+                    }
+                    link[i][j] = linkStrength * (1 / Math.pow(Math.max(gap, touch), fade) - atReach) * weight[i] * weight[j];
+                    linkRowSum[i] += link[i][j];
+                }
+            }
+        }
+
+        // ---------- reducing to kept points and merged elements
+
+        void reduce() {
+            int n = pos.size();
+            boolean[] keep = new boolean[n];
+            keep[0] = true;
+            for (int p : nodePoint) {
+                if (p >= 0) keep[p] = true;
+            }
+            for (int i = 0; i < n; i++) {
+                if (linkRowSum[i] != 0) keep[i] = true;
+                for (int j = 0; j < n && !keep[i]; j++) {
+                    if (link[j][i] != 0) keep[i] = true;
+                }
+            }
+            if (firstPoint >= 0) keep[firstPoint] = true;
+            keptIndex = new int[n];
+            Arrays.fill(keptIndex, -1);
+            size = 0;
+            for (int i = 1; i < n; i++) {
+                if (keep[i]) keptIndex[i] = size++;
+            }
+            for (int li = 0; li < linePoints.length; li++) {
+                int[] pts = linePoints[li];
+                int start = 0;
+                for (int s = 1; s < pts.length; s++) {
+                    boolean end = s == pts.length - 1 || keep[pts[s]] || (s - start + 1) * lineStep[li] > MERGE + 1e-9;
+                    if (end) {
+                        keep[pts[s]] = true;
+                        if (keptIndex[pts[s]] < 0 && pts[s] != 0) keptIndex[pts[s]] = size++;
+                        elements.add(new Element(keptIndex[pts[start]], keptIndex[pts[s]], (s - start) * lineStep[li], li, start, s));
+                        start = s;
+                    }
+                }
+            }
+            linkDiag = new double[size];
+            for (int i = 0; i < n; i++) {
+                int ri = keptIndex[i];
+                if (ri < 0) continue;
+                linkDiag[ri] = linkRowSum[i];
+                for (int j = i + 1; j < n; j++) {
+                    if (link[i][j] != 0 && keptIndex[j] >= 0) {
+                        linkPairs.add(new int[] {ri, keptIndex[j], i, j});
+                    }
+                }
+            }
+            for (int i = 0; i < f.nodes().size(); i++) {
+                Node node = f.nodes().get(i);
+                if (node.isGlyph() && nodePoint[i] >= 0) {
+                    glyphRows.add(new double[] {keptIndex[nodePoint[i]], node.type().note().cents(), node.size(), i});
+                }
+            }
+        }
+
+        // ---------- the equations
+
+        double detune(double noteCents, double k) {
+            double c = cents(k) - noteCents;
+            return c / 1200 - Math.rint(c / 1200);
+        }
+
+        double cents(double k) {
+            return 1200 * Math.log(2 * speed * k / Math.PI / Note.A4_HZ) / Math.log(2);
+        }
+
+        /** Sum of outward slopes at every kept point, plus the glyph and link terms, battery removed. */
+        double[][] matrix(double k, int scaledLine, double lineScale) {
+            double[][] a = new double[size][size];
+            for (Element e : elements) {
+                double h = e.line == scaledLine ? e.h * lineScale : e.h;
+                double c = Math.cos(k * h), s = Math.sin(k * h);
+                if (e.a >= 0) a[e.a][e.a] -= k * c / s;
+                if (e.b >= 0) a[e.b][e.b] -= k * c / s;
+                if (e.a >= 0 && e.b >= 0) {
+                    a[e.a][e.b] += k / s;
+                    a[e.b][e.a] += k / s;
+                }
+            }
+            for (double[] g : glyphRows) {
+                a[(int) g[0]][(int) g[0]] += strength * g[2] * k * k * Math.sin(2 * Math.PI * detune(g[1], k));
+            }
+            for (int[] pr : linkPairs) {
+                a[pr[0]][pr[1]] += link[pr[2]][pr[3]];
+                a[pr[1]][pr[0]] += link[pr[2]][pr[3]];
+            }
+            for (int i = 0; i < size; i++) {
+                a[i][i] -= linkDiag[i];
+            }
+            return a;
+        }
+
+        /** Negative pivots of the system, adjusted for merged elements (Wittrick-Williams). */
+        int count(double k) {
+            int negatives = negativePivots(matrix(k, -1, 1));
+            for (Element e : elements) {
+                negatives -= (int) Math.floor(k * e.h / Math.PI);
+            }
+            return negatives;
+        }
+
+        /** Every mode in range, as {k, how many share it}, low to high. */
+        List<double[]> modes() {
+            List<double[]> found = new ArrayList<>();
+            double[] ks = new double[steps + 1];
+            int[] counts = new int[steps + 1];
+            for (int i = 0; i <= steps; i++) {
+                ks[i] = i == steps ? kHi : kLo + (kHi - kLo) * i / steps;
+            }
+            // Every frequency is independent, so the scan and the bisections run in parallel.
+            java.util.stream.IntStream.rangeClosed(0, steps).parallel().forEach(i -> counts[i] = count(ks[i]));
+            List<List<double[]>> perStep = java.util.stream.IntStream.range(0, steps).parallel().mapToObj(i -> {
+                List<double[]> here = new ArrayList<>();
+                split(ks[i], counts[i], ks[i + 1], counts[i + 1], here);
+                return here;
+            }).toList();
+            perStep.forEach(found::addAll);
+            return found;
+        }
+
+        void split(double a, int ca, double b, int cb, List<double[]> found) {
+            if (ca == cb) {
+                return;
+            }
+            if (b - a < BISECT) {
+                found.add(new double[] {b, Math.abs(cb - ca)});
+                return;
+            }
+            double m = (a + b) / 2;
+            int cm = count(m);
+            split(a, ca, m, cm, found);
+            split(m, cm, b, cb, found);
+        }
+
+        /** The shapes of a mode: the system's near-null vectors at k, by inverse iteration. */
+        double[][] shapes(double k, int howMany) {
+            double[][] a = matrix(k, -1, 1);
+            double[][] x = new double[howMany][size];
+            for (int v = 0; v < howMany; v++) {
+                for (int r = 0; r < size; r++) {
+                    x[v][r] = 1 + 0.5 * Math.sin(1.618 * (r + 1) * (v + 1)) + 0.25 * Math.cos(0.7 * r * (v + 2));
+                }
+            }
+            Lu lu = new Lu(a);
+            for (int iteration = 0; iteration < 3; iteration++) {
+                for (int v = 0; v < howMany; v++) {
+                    x[v] = lu.solve(x[v]);
+                }
+                orthonormalise(x);
+            }
+            return x;
+        }
+
+        /** Heights at every fine point, from the heights at the kept points. */
+        double[] fine(double k, double[] kept) {
+            double[] u = new double[pos.size()];
+            for (int i = 1; i < pos.size(); i++) {
+                if (keptIndex[i] >= 0) u[i] = kept[keptIndex[i]];
+            }
+            for (Element e : elements) {
+                int[] pts = linePoints[e.line];
+                double ua = e.a >= 0 ? kept[e.a] : 0, ub = e.b >= 0 ? kept[e.b] : 0;
+                double s = Math.sin(k * e.h);
+                double step = e.h / (e.fineTo - e.fineFrom);
+                for (int q = e.fineFrom + 1; q < e.fineTo; q++) {
+                    double x = (q - e.fineFrom) * step;
+                    u[pts[q]] = Math.abs(s) < 1e-12 ? 0 : (ua * Math.sin(k * (e.h - x)) + ub * Math.sin(k * x)) / s;
+                }
+            }
+            return u;
+        }
+
+        // ---------- choosing what each piece sounds
+
+        record Shape(double k, double[] kept, double[] u, double[] energy, double total, double drive) {}
+
+        record Option(Shape shape, double cents, double strength, double share, double hold, double drive) {}
+
+        Report solve() {
+            List<String> notes = new ArrayList<>();
+            List<Shape> shapes = new ArrayList<>();
+            if (size > 0 && firstPoint >= 0) {
+                for (double[] mode : modes()) {
+                    double k = mode[0];
+                    double[][] basis = shapes(k, (int) mode[1]);
+                    if (basis.length > 1) {
+                        basis = favourDrive(k, basis);
+                    }
+                    for (double[] kept : basis) {
+                        double[] u = fine(k, kept);
+                        double[] energy = new double[pieces];
+                        for (int li = 0; li < linePoints.length; li++) {
+                            int[] pts = linePoints[li];
+                            for (int s = 0; s + 1 < pts.length; s++) {
+                                energy[pointPiece.get(pts[s])] += lineStep[li] * (sq(u[pts[s]]) + sq(u[pts[s + 1]])) / 2;
+                            }
+                        }
+                        double total = Arrays.stream(energy).sum();
+                        if (!(total > 0)) continue;
+                        double slope = k * u[firstPoint] / Math.sin(k * firstStep);
+                        shapes.add(new Shape(k, kept, u, energy, total, slope * slope / (k * k * total)));
+                    }
+                }
+            }
+            double topDrive = shapes.stream().mapToDouble(Shape::drive).max().orElse(0);
+            List<List<Option>> options = new ArrayList<>();
+            for (int c = 0; c < pieces; c++) {
+                options.add(new ArrayList<>());
+            }
+            for (Shape sh : shapes) {
+                if (sh.drive <= undriven * topDrive) continue;
+                for (int c = 0; c < pieces; c++) {
+                    double peak = peak(sh.u, c);
+                    if (peak == 0) continue;
+                    double hold = 0;
+                    boolean anyGlyph = false;
+                    for (double[] g : glyphRows) {
+                        int node = (int) g[3];
+                        if (nodePiece[node] != c) continue;
+                        anyGlyph = true;
+                        double influence = sq(sh.u[nodePoint[node]] / peak);
+                        hold += g[2] * influence * (1 + Math.cos(2 * Math.PI * detune(g[1], sh.k))) / 2;
+                    }
+                    if (!anyGlyph) hold = 1.0;
+                    double share = sh.energy[c] / sh.total;
+                    if (share < NOISE) continue;
+                    double score = share * hold;
+                    if (score > 0) {
+                        options.get(c).add(new Option(sh, cents(sh.k), score, share, hold, sh.drive));
+                    }
+                }
+            }
+            for (List<Option> o : options) {
+                o.sort(Comparator.comparingDouble(op -> -op.strength));   // stable: ties keep the lower pitch
+            }
+
+            // ----- pieces
+            List<PieceResult> pieceResults = new ArrayList<>();
+            for (int c = 0; c < pieces; c++) {
+                final int piece = c;
+                int glyphCount = 0, outputCount = 0;
+                for (int i = 0; i < f.nodes().size(); i++) {
+                    if (nodePiece[i] != c) continue;
+                    if (f.nodes().get(i).isGlyph()) glyphCount++;
+                    if (f.nodes().get(i).kind() == Formula.Kind.OUTPUT) outputCount++;
+                }
+                List<Candidate> list = options.get(c).stream().limit(candidates).map(o -> new Candidate(
+                        Note.hz(o.cents), o.cents, Note.name(o.cents), o.cents - Note.nearest(o.cents).nearestOctave(o.cents),
+                        o.strength, o.share, o.hold, o.drive, o.drive * o.share)).toList();
+                if (list.isEmpty()) {
+                    pieceResults.add(new PieceResult(c, c == 0, true, null, null, null, null, null, null, null,
+                            glyphCount, outputCount, list));
+                    boolean onLine = c == 0 ? firstPoint >= 0
+                            : java.util.stream.IntStream.range(0, f.nodes().size()).anyMatch(i -> nodePiece[i] == piece && nodePoint[i] >= 0);
+                    notes.add(c == 0
+                            ? (onLine ? "The battery's piece is silent: no vibration in range." : "The battery feeds no line, so nothing vibrates.")
+                            : "Separate path " + c + (onLine ? " is silent: no vibration the battery drives reaches it."
+                                    : " is not on any line, so it cannot vibrate."));
+                } else {
+                    Candidate best = list.getFirst();
+                    pieceResults.add(new PieceResult(c, c == 0, false, best.hz(), best.cents(), best.note(), best.centsOff(),
+                            best.loudness(), best.share(), best.strength(), glyphCount, outputCount, list));
+                    if (list.size() > 1 && list.get(1).strength() > 0.9 * best.strength()) {
+                        notes.add((c == 0 ? "The battery's piece" : "Separate path " + c) + " is a close call: "
+                                + String.format("%.1f Hz has strength %.3f against %.3f for %.1f Hz", list.get(1).hz(),
+                                        list.get(1).strength(), best.strength(), best.hz())
+                                + ", so a small change could flip it.");
+                    }
+                }
+            }
+
+            // ----- push: first-order shift of each piece's chosen mode
+            double[] pushGlyph = new double[f.nodes().size()];
+            Double[] glyphPush = new Double[f.nodes().size()];
+            Double[] linePush = new Double[f.lines().size()];
+            Double[] influence = new Double[f.nodes().size()];
+            Double[] detune = new Double[f.nodes().size()];
+            List<List<Double>> waves = new ArrayList<>();
+            for (int li = 0; li < f.lines().size(); li++) {
+                waves.add(List.of());
+            }
+            for (int c = 0; c < pieces; c++) {
+                if (options.get(c).isEmpty()) continue;
+                Shape sh = options.get(c).getFirst().shape;
+                double k = sh.k;
+                double[] u = sh.kept;
+                double dk = 1e-6 * k;
+                double slopeK = (quad(matrix(k + dk, -1, 1), u) - quad(matrix(k - dk, -1, 1), u)) / (2 * dk);
+                double peak = peak(sh.u, c);
+                int sign = 1;
+                double biggest = 0;
+                for (int i = 0; i < pos.size(); i++) {
+                    if (pointPiece.get(i) == c && Math.abs(sh.u[i]) > biggest) {
+                        biggest = Math.abs(sh.u[i]);
+                        sign = sh.u[i] >= 0 ? 1 : -1;
+                    }
+                }
+                for (double[] g : glyphRows) {
+                    int node = (int) g[3];
+                    if (nodePiece[node] != c) continue;
+                    int row = (int) g[0];
+                    double dA = strength * g[2] * k * k * Math.sin(2 * Math.PI * detune(g[1], k)) * u[row] * u[row];
+                    glyphPush[node] = pushCents(-dA / slopeK, k);
+                    influence[node] = sq(sh.u[nodePoint[node]] / peak);
+                    detune[node] = detune(g[1], k) * 1200;
+                }
+                for (int li = 0; li < f.lines().size(); li++) {
+                    int[] pts = linePoints[li];
+                    if (pointPiece.get(pts[0]) != c) continue;
+                    double eps = 1e-4;
+                    double dA = (quad(matrix(k, li, 1 + eps), u) - quad(matrix(k, li, 1 - eps), u))
+                            / (Math.log(1 + eps) - Math.log(1 - eps));
+                    linePush[li] = pushCents(-dA / slopeK, k);
+                    List<Double> wave = new ArrayList<>();
+                    for (int q : pts) {
+                        wave.add(Math.round(sign * sh.u[q] / peak * 1e4) / 1e4);
+                    }
+                    waves.set(li, wave);
+                }
+            }
+
+            // ----- glyphs and lines
+            List<GlyphResult> glyphResults = new ArrayList<>();
+            for (int i = 0; i < f.nodes().size(); i++) {
+                Node node = f.nodes().get(i);
+                if (!node.isGlyph()) continue;
+                glyphResults.add(new GlyphResult(i, node.type().symbol(), node.type().note().label(), node.size(),
+                        nodePiece[i], influence[i], detune[i], glyphPush[i]));
+            }
+            List<LineResult> lineResults = new ArrayList<>();
+            for (int li = 0; li < f.lines().size(); li++) {
+                Line l = f.lines().get(li);
+                double[] a = at(l.from()), b = at(l.to());
+                lineResults.add(new LineResult(l.from(), l.to(), Math.hypot(b[0] - a[0], b[1] - a[1]),
+                        pointPiece.get(linePoints[li][0]), linePush[li], waves.get(li)));
+            }
+            notes.add("Not modelled in this version: mana flow, wear and lifetimes (no rule yet for how mana splits at a"
+                    + " junction), and which chord makes which effect.");
+
+            PieceResult main = pieceResults.getFirst();
+            return new Report(main.silent(), main.hz(), main.cents(), main.note(), main.centsOff(), pieceResults,
+                    glyphResults, lineResults, notes);
+        }
+
+        double peak(double[] u, int piece) {
+            double peak = 0;
+            for (int i = 0; i < u.length; i++) {
+                if (pointPiece.get(i) == piece) peak = Math.max(peak, Math.abs(u[i]));
+            }
+            return peak;
+        }
+
+        static double pushCents(double dkPerLn, double k) {
+            return 1200 / Math.log(2) * dkPerLn / k;
+        }
+
+        /** For a mode several shapes share, puts all the battery's drive into the first shape. */
+        double[][] favourDrive(double k, double[][] basis) {
+            int m = basis.length;
+            double[] w = new double[m];
+            double norm = 0;
+            for (int v = 0; v < m; v++) {
+                w[v] = fine(k, basis[v])[firstPoint];
+                norm += w[v] * w[v];
+            }
+            norm = Math.sqrt(norm);
+            if (norm < 1e-12) return basis;
+            double[][] coef = new double[m][];
+            coef[0] = new double[m];
+            for (int v = 0; v < m; v++) coef[0][v] = w[v] / norm;
+            int filled = 1;
+            for (int e = 0; e < m && filled < m; e++) {
+                double[] c = new double[m];
+                c[e] = 1;
+                for (int q = 0; q < filled; q++) {
+                    double dot = 0;
+                    for (int v = 0; v < m; v++) dot += c[v] * coef[q][v];
+                    for (int v = 0; v < m; v++) c[v] -= dot * coef[q][v];
+                }
+                double len = Math.sqrt(Arrays.stream(c).map(x -> x * x).sum());
+                if (len < 1e-8) continue;
+                for (int v = 0; v < m; v++) c[v] /= len;
+                coef[filled++] = c;
+            }
+            double[][] out = new double[m][size];
+            for (int q = 0; q < m; q++) {
+                for (int v = 0; v < m; v++) {
+                    for (int r = 0; r < size; r++) out[q][r] += coef[q][v] * basis[v][r];
+                }
+            }
+            return out;
+        }
     }
 
-    private static void addUnmodelled(List<String> notes) {
-        notes.add("Not modelled yet: induction across gaps, which chord makes which effect, correction patterns,"
-                + " branching, and the battery's charge falling over time.");
+    // ------------------------------------------------------------------ linear algebra
+
+    /** Negative pivots of a symmetric matrix by LDL^T without pivoting (its inertia, by Sylvester). */
+    static int negativePivots(double[][] a) {
+        int n = a.length;
+        int negatives = 0;
+        int[] rows = new int[n];
+        for (int j = 0; j < n; j++) {
+            double d = a[j][j];
+            if (d == 0) d = 1e-300;
+            if (d < 0) negatives++;
+            int count = 0;
+            for (int i = j + 1; i < n; i++) {
+                if (a[i][j] != 0) rows[count++] = i;
+            }
+            for (int x = 0; x < count; x++) {
+                int i = rows[x];
+                double factor = a[i][j] / d;
+                double[] ai = a[i];
+                for (int y = 0; y <= x; y++) {
+                    int m = rows[y];
+                    ai[m] -= factor * a[m][j];
+                }
+            }
+        }
+        return negatives;
     }
 
-    private static double distance(Glyph a, Glyph b) {
-        return Math.hypot(a.x() - b.x(), a.y() - b.y());
+    static double quad(double[][] a, double[] u) {
+        double total = 0;
+        for (int i = 0; i < u.length; i++) {
+            double row = 0;
+            for (int j = 0; j < u.length; j++) row += a[i][j] * u[j];
+            total += u[i] * row;
+        }
+        return total;
     }
 
-    /** 1 at zero distance, falling linearly to 0 at the reach. */
-    private static double falloff(double distance, double reach) {
-        return reach <= 0 ? 0 : Math.max(0, 1 - distance / reach);
+    static void orthonormalise(double[][] x) {
+        for (int v = 0; v < x.length; v++) {
+            for (int q = 0; q < v; q++) {
+                double dot = 0;
+                for (int r = 0; r < x[v].length; r++) dot += x[v][r] * x[q][r];
+                for (int r = 0; r < x[v].length; r++) x[v][r] -= dot * x[q][r];
+            }
+            double len = 0;
+            for (double value : x[v]) len += value * value;
+            len = Math.sqrt(len);
+            for (int r = 0; r < x[v].length; r++) x[v][r] /= len;
+        }
     }
 
-    private static Double life(double amount, double ratePerSecond) {
-        return ratePerSecond <= EPSILON ? null : amount / ratePerSecond;
+    /** LU decomposition with partial pivoting, for inverse iteration on a nearly singular matrix. */
+    static final class Lu {
+        final double[][] lu;
+        final int[] perm;
+
+        Lu(double[][] a) {
+            int n = a.length;
+            lu = new double[n][];
+            for (int i = 0; i < n; i++) lu[i] = a[i].clone();
+            perm = new int[n];
+            for (int i = 0; i < n; i++) perm[i] = i;
+            double scale = 0;
+            for (double[] row : a) for (double v : row) scale = Math.max(scale, Math.abs(v));
+            for (int c = 0; c < n; c++) {
+                int p = c;
+                for (int r = c + 1; r < n; r++) {
+                    if (Math.abs(lu[r][c]) > Math.abs(lu[p][c])) p = r;
+                }
+                double[] t = lu[c]; lu[c] = lu[p]; lu[p] = t;
+                int ti = perm[c]; perm[c] = perm[p]; perm[p] = ti;
+                if (Math.abs(lu[c][c]) < 1e-300 + scale * 1e-18) lu[c][c] = scale * 1e-18 + 1e-300;
+                for (int r = c + 1; r < n; r++) {
+                    double factor = lu[r][c] / lu[c][c];
+                    if (factor == 0) continue;
+                    lu[r][c] = factor;
+                    for (int q = c + 1; q < n; q++) lu[r][q] -= factor * lu[c][q];
+                }
+            }
+        }
+
+        double[] solve(double[] b) {
+            int n = b.length;
+            double[] x = new double[n];
+            for (int i = 0; i < n; i++) {
+                double s = b[perm[i]];
+                for (int j = 0; j < i; j++) s -= lu[i][j] * x[j];
+                x[i] = s;
+            }
+            for (int i = n - 1; i >= 0; i--) {
+                double s = x[i];
+                for (int j = i + 1; j < n; j++) s -= lu[i][j] * x[j];
+                x[i] = s / lu[i][i];
+            }
+            return x;
+        }
     }
 
     private static double sq(double x) {
         return x * x;
-    }
-
-    private static String fmt(double x) {
-        return String.format("%.3g", x);
     }
 }

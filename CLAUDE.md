@@ -33,19 +33,22 @@ The project uses Java 25 and Maven, with Gson as its only runtime dependency. Th
 
 - [App.java](src/main/java/com/example/spellformula/App.java): entry point. It starts `WorkbenchServer` on localhost:8080, or on the port given as the first argument.
 - `engine/`
-  - [Simulator.java](src/main/java/com/example/spellformula/engine/Simulator.java): the provisional physics. It computes flow, hum/tension settling, resonance, dissonance, wear and lifetimes as a steady state.
-  - `Formula`: one battery plus a single chain of glyphs, with no branching.
+  - [Simulator.java](src/main/java/com/example/spellformula/engine/Simulator.java): the provisional physics, a port of `experiments/sheet.py`. It solves the whole sheet's vibration in one pass and picks what each piece sounds. Unlinked runs of samples are merged into exact longer pieces (counted with Wittrick-Williams), and the frequency scan runs in parallel.
+  - `Formula`: battery + nodes (`glyph`, `joint`, `output`) + lines between node indices (-1 = the battery). This covers Y/X splits, dead ends and separate paths.
+  - [PatternNotation.java](src/main/java/com/example/spellformula/engine/PatternNotation.java): builds a formula from sheet.py's notation (`a--Y(--a, --a-); a---a @ 3, 1`). It uses note letters a–g, # for sharp, and capitals for size 2.
   - `GlyphType` and `Note`: the 12 glyphs and pitch math.
   - `Physics`: loads and saves the properties.
   - `Report`: simulation output.
 - `web/`
-  - [WorkbenchServer.java](src/main/java/com/example/spellformula/web/WorkbenchServer.java): JDK `HttpServer`. Routes are `/api/glyphs`, `POST /api/simulate`, `/api/settings`, `/api/formulas[/NAME]` (GET/PUT/DELETE) and static files.
+  - [WorkbenchServer.java](src/main/java/com/example/spellformula/web/WorkbenchServer.java): JDK `HttpServer`. Routes are `/api/glyphs`, `POST /api/simulate`, `POST /api/pattern`, `/api/settings`, `/api/formulas[/NAME]` (GET/PUT/DELETE) and static files.
   - UI files are in [src/main/resources/web/](src/main/resources/web/) (vanilla JS). It has **Compare** and **Settings** tabs.
-  - The sheet draws arrows from each report's `pushCents` and `detuneCents`. A blue arrow on each glyph and line shows how it pushes the overall resonance. An orange arrow on each glyph shows whether its hum is sharp or flat of its own note. The Arrows checkbox toggles them.
+  - The sheet has a pattern box and draws each line's wave. Blue arrows show how a glyph (size) or line (length) pushes its piece's pitch. Orange arrows show whether the pitch is sharp or flat of each glyph's own note.
+  - The results panel lists each piece's top 5 candidates with their strengths, so near-ties are visible.
+  - Drawing: pick a piece and click; it joins on to the selected point. Esc deselects, so the next piece starts a separate path. Shift-click toggles a line.
 - Tests:
-  - [SimulatorTest.java](src/test/java/com/example/spellformula/engine/SimulatorTest.java) checks resonance (order, spacing, loudness, tuning), conservation and wear.
+  - [SimulatorTest.java](src/test/java/com/example/spellformula/engine/SimulatorTest.java) checks every sheet.py case against `src/test/resources/sheet-cases.txt`, which is sheet.py's own output. If sheet.py's rules or `CASES` change, regenerate that file. It also checks chords, reach, touching/crossing, the split limit, and push against actually resizing a glyph.
   - [AppTest.java](src/test/java/com/example/spellformula/AppTest.java) is a server smoke test.
-- Saved formulas are JSON files in `formulas/`, with `name`, `battery {x,y,capacity,outputRate,leakRate}` and `glyphs [{type,x,y,size}]`. Glyph `type` uses enum names such as `UPSILON`, `BETA` and `ETA`. The current files demonstrate that order and spacing change the resonance.
+- Saved formulas are JSON files in `formulas/`, with `name`, `battery {x,y}`, `nodes [{kind,type,size,x,y}]` and `lines [{from,to}]`. Glyph `type` uses enum names such as `UPSILON`, `BETA` and `ETA`.
 
 ## Experiments
 
@@ -60,7 +63,7 @@ The project uses Java 25 and Maven, with Gson as its only runtime dependency. Th
 - **Chords:** each connected piece (the battery's network or a separate path) sounds its own single vibration, so separate paths make chords.
 - **Selection:** a piece's vibration is chosen by share × hold. Battery drive decides only whether a piece is powered, and how loud. The run lists each piece's top 5 candidates with their strengths, so near-ties (where a small change flips the pitch, which the user accepts) are visible. The workbench should show the same list once ported.
 - **Reference check:** with `LINK = 0` and `SCORE = "glyphs"` it reproduces `standing_wave.py` exactly. Keep that check passing.
-- **Java:** the plan is to port it once the rules settle.
+- **Java:** ported into `Simulator.java`, which is now the reference the workbench uses. Prototype new rules here first, then port them.
 
 ## Commands
 
@@ -71,8 +74,7 @@ mvn compile exec:java      # run the workbench at http://localhost:8080 (run fro
 
 ## Current state and known gaps
 
-- The provisional physics does not yet model induction, the chord→effect mapping, correcting patterns, branching or change over time.
-- Known issue: under the provisional rules, resonance always equals the pull-weighted mean of the target notes. Line and neighbour pulls change each glyph's strain but not the resonance (see the docs file).
+- The provisional physics does not yet model mana flow, wear or lifetimes. The old chain-only rules were removed, since there is no agreed rule for mana splitting at junctions. It also lacks the chord→effect mapping, correcting patterns and change over time.
 - There is no Bible test file for Law 2 (processing) yet.
 - Git: the remote is https://github.com/DDiggs91/SpellFormula, a **SHA-256** repo. Clone or init it with `--object-format=sha256`. `target/` is ignored.
 - When the Bible or the physics changes, update this file, [docs/provisional-physics.md](docs/provisional-physics.md) and the setting comments in `config/physics.properties` to match.
