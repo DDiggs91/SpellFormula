@@ -47,6 +47,14 @@ The project uses Java 25 and Maven, with Gson as its only runtime dependency. Th
   - [AppTest.java](src/test/java/com/example/spellformula/AppTest.java) is a server smoke test.
 - Saved formulas are JSON files in `formulas/`, with `name`, `battery {x,y,capacity,outputRate,leakRate}` and `glyphs [{type,x,y,size}]`. Glyph `type` uses enum names such as `UPSILON`, `BETA` and `ETA`. The current files demonstrate that order and spacing change the resonance.
 
+## Experiments
+
+[experiments/standing_wave.py](experiments/standing_wave.py) is a Python prototype of a candidate replacement for the resonance rules. It isn't in the Bible or the workbench yet.
+- The formula's lines vibrate as one body. The battery end is still, and outputs and dead ends are open.
+- Glyphs are points on the wave that draw it toward their note.
+- Branching uses `Y(...)` (2 branches) and `X(...)` (3 branches).
+- Its docstring explains the rules and the pattern notation. Its `CASES` list holds the test patterns the user wants to give distinct results.
+
 ## Commands
 
 ```bash
