@@ -1,0 +1,39 @@
+/* The side panels and the footer tabs' contents. */
+
+/* Build palette */
+#palette h2 { margin-top: 14px; }
+#palette h2:first-child { margin-top: 0; }
+#examples { width: 100%; }
+.tools { margin-bottom: 8px; }
+.tools button { flex: 1; }
+#glyph-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+#glyph-buttons button { display: flex; flex-direction: column; align-items: center; padding: 6px 0; }
+#glyph-buttons .sym { font-size: 20px; line-height: 1.1; }
+#glyph-buttons .note { font-size: 11px; color: var(--muted); }
+#glyph-buttons button.active .note { color: #fff; }
+textarea#json { width: 100%; font: 11px/1.35 ui-monospace, monospace; border: 1px solid var(--line); border-radius: 6px; padding: 4px; margin-bottom: 6px; resize: vertical; }
+textarea#json.dirty { border-color: var(--detune); }
+.problems { color: var(--bad); font-size: 12px; padding-left: 16px; margin: 6px 0 0; }
+
+/* Selected item */
+dl.fields { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; margin: 0 0 10px; }
+dl.fields dt { color: var(--muted); }
+dl.fields dd { margin: 0; }
+dl.fields input { width: 100%; }
+
+/* Results */
+.piece { margin: 10px 0; }
+.piece h3 .hint { margin-left: 6px; }
+table.cands td:first-child { width: 14px; color: var(--accent); }
+tr.chosen td { font-weight: 600; }
+.bar { display: inline-block; height: 8px; background: #c5cff5; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+table.lines { margin-top: 10px; }
+.notes { color: var(--muted); font-size: 12px; padding-left: 16px; }
+
+/* Compare */
+.diff { font-size: 11px; margin-left: 4px; }
+
+/* Settings */
+#settings table { margin-top: 8px; }
+#settings input { width: 90px; text-align: right; }
+#settings td.desc { text-align: left; white-space: normal; color: var(--muted); }

@@ -1,0 +1,2362 @@
+[
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a---a-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -83.268272,
+            "strength": 0.428751855,
+            "loudness": 0.1761454
+          },
+          {
+            "cents": 257.579307,
+            "strength": 0.190431239,
+            "loudness": 0.1831993
+          },
+          {
+            "cents": 603.639190,
+            "strength": 0.000090687,
+            "loudness": 0.3974337
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "b---b-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 334.024062,
+            "strength": 0.430848286,
+            "loudness": 0.2654432
+          },
+          {
+            "cents": 43.334921,
+            "strength": 0.214180293,
+            "loudness": 0.08491180
+          },
+          {
+            "cents": -465.587847,
+            "strength": 0.032777044,
+            "loudness": 0.6447090
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a-----a-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 3.793634,
+            "strength": 1.016004944,
+            "loudness": 0.2943934
+          },
+          {
+            "cents": 381.102164,
+            "strength": 0.079945103,
+            "loudness": 0.09618431
+          },
+          {
+            "cents": 606.635478,
+            "strength": 0.000300451,
+            "loudness": 0.2825407
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a---b-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -20.171887,
+            "strength": 0.312625413,
+            "loudness": 0.1883339
+          },
+          {
+            "cents": 270.583870,
+            "strength": 0.202236216,
+            "loudness": 0.1600059
+          },
+          {
+            "cents": 603.661205,
+            "strength": 0.000108201,
+            "loudness": 0.3943968
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a-----b-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 36.864866,
+            "strength": 0.448309817,
+            "loudness": 0.2442620
+          },
+          {
+            "cents": 382.072598,
+            "strength": 0.089229673,
+            "loudness": 0.09576960
+          },
+          {
+            "cents": 606.685205,
+            "strength": 0.000323194,
+            "loudness": 0.2804739
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "b---a-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 331.565558,
+            "strength": 0.426366890,
+            "loudness": 0.2814526
+          },
+          {
+            "cents": -41.640942,
+            "strength": 0.302668754,
+            "loudness": 0.09647208
+          },
+          {
+            "cents": -587.012403,
+            "strength": 0.204526616,
+            "loudness": 0.8083262
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "b-----a-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 101.767619,
+            "strength": 0.430490012,
+            "loudness": 0.1418434
+          },
+          {
+            "cents": 389.552621,
+            "strength": 0.226907777,
+            "loudness": 0.1077430
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "A---A-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 2.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 2.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -48.416306,
+            "strength": 0.760774348,
+            "loudness": 0.1472163
+          },
+          {
+            "cents": 171.102465,
+            "strength": 0.268924598,
+            "loudness": 0.1002748
+          },
+          {
+            "cents": -675.563997,
+            "strength": 0.092557771,
+            "loudness": 0.9994427
+          },
+          {
+            "cents": 601.411772,
+            "strength": 0.000027306,
+            "loudness": 0.3980625
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "A---a-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 2.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -62.982694,
+            "strength": 0.566347930,
+            "loudness": 0.1358130
+          },
+          {
+            "cents": 183.423275,
+            "strength": 0.228611846,
+            "loudness": 0.08314579
+          },
+          {
+            "cents": -689.025201,
+            "strength": 0.123760785,
+            "loudness": 1.023142
+          },
+          {
+            "cents": 601.411815,
+            "strength": 0.000027307,
+            "loudness": 0.3980431
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "A---b-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 2.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -13.955983,
+            "strength": 0.467523545,
+            "loudness": 0.1791155
+          },
+          {
+            "cents": 207.346123,
+            "strength": 0.237316631,
+            "loudness": 0.05782207
+          },
+          {
+            "cents": -668.749743,
+            "strength": 0.139665105,
+            "loudness": 0.9744592
+          },
+          {
+            "cents": 601.416874,
+            "strength": 0.000038814,
+            "loudness": 0.3957193
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "A---B-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 2.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 2.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 34.366465,
+            "strength": 0.700647896,
+            "loudness": 0.2306788
+          },
+          {
+            "cents": 206.224921,
+            "strength": 0.326248068,
+            "loudness": 0.05880232
+          },
+          {
+            "cents": -649.585262,
+            "strength": 0.094523597,
+            "loudness": 0.8641971
+          },
+          {
+            "cents": 601.422052,
+            "strength": 0.000050363,
+            "loudness": 0.3933377
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a---a---",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 2.532547,
+            "strength": 1.770459610,
+            "loudness": 0.2925952
+          },
+          {
+            "cents": 299.760159,
+            "strength": 0.172559049,
+            "loudness": 0.1562109
+          },
+          {
+            "cents": 606.620427,
+            "strength": 0.000299920,
+            "loudness": 0.2831669
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a--Y(--a, --a-)",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "joint",
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.732050807568878,
+            "y": -0.9999999999999999,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.732050807568878,
+            "y": 0.9999999999999999,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "output",
+          "position": {
+            "x": 5.598076211353316,
+            "y": 1.4999999999999998,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n2",
+          "to": "n4"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -52.298635,
+            "strength": 1.335985814,
+            "loudness": 0.2488554
+          },
+          {
+            "cents": 93.017450,
+            "strength": 1.276110083,
+            "loudness": 0.3092502
+          },
+          {
+            "cents": -255.475388,
+            "strength": 0.241827593,
+            "loudness": 0.01878113
+          },
+          {
+            "cents": -455.886369,
+            "strength": 0.080762390,
+            "loudness": 0.03064848
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a--X(--a, --a, --a-)",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "joint",
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.414213562373095,
+            "y": -1.414213562373095,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.414213562373095,
+            "y": 1.414213562373095,
+            "z": 0
+          }
+        },
+        {
+          "id": "n6",
+          "kind": "output",
+          "position": {
+            "x": 5.121320343559643,
+            "y": 2.1213203435596424,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n2",
+          "to": "n4"
+        },
+        {
+          "from": "n2",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 96.694103,
+            "strength": 1.627722289,
+            "loudness": 0.2451863
+          },
+          {
+            "cents": -77.191951,
+            "strength": 1.376349441,
+            "loudness": 7.274955E-9
+          },
+          {
+            "cents": -43.661485,
+            "strength": 1.012983257,
+            "loudness": 0.3402798
+          },
+          {
+            "cents": -293.094563,
+            "strength": 0.208278999,
+            "loudness": 0.009457329
+          },
+          {
+            "cents": -408.123378,
+            "strength": 0.114872655,
+            "loudness": 0.01253910
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "a--X(--a-, --a-, --a-)",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "joint",
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.414213562373095,
+            "y": -1.414213562373095,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "output",
+          "position": {
+            "x": 5.121320343559643,
+            "y": -2.1213203435596424,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 5.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n6",
+          "kind": "output",
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n7",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 4.414213562373095,
+            "y": 1.414213562373095,
+            "z": 0
+          }
+        },
+        {
+          "id": "n8",
+          "kind": "output",
+          "position": {
+            "x": 5.121320343559643,
+            "y": 2.1213203435596424,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n3",
+          "to": "n4"
+        },
+        {
+          "from": "n2",
+          "to": "n5"
+        },
+        {
+          "from": "n5",
+          "to": "n6"
+        },
+        {
+          "from": "n2",
+          "to": "n7"
+        },
+        {
+          "from": "n7",
+          "to": "n8"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 49.976658,
+            "strength": 1.164489908,
+            "loudness": 0.3533143
+          },
+          {
+            "cents": -138.100789,
+            "strength": 0.874044697,
+            "loudness": 0.09220466
+          },
+          {
+            "cents": -325.980666,
+            "strength": 0.280776872,
+            "loudness": 1.100312E-7
+          },
+          {
+            "cents": -362.555668,
+            "strength": 0.230915308,
+            "loudness": 1.212635E-7
+          },
+          {
+            "cents": 608.639471,
+            "strength": 5.40E-7,
+            "loudness": 3.510571E-8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "---a---a-",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 7.723590,
+            "strength": 0.221882865,
+            "loudness": 0.2931240
+          },
+          {
+            "cents": 315.647988,
+            "strength": 0.208243761,
+            "loudness": 0.2920613
+          },
+          {
+            "cents": 606.624171,
+            "strength": 0.000300259,
+            "loudness": 0.2835587
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "---a---a-; a---a @ 3, 1",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 1.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -222.524157,
+            "strength": 0.193447450,
+            "loudness": 0.3992068
+          },
+          {
+            "cents": -55.174104,
+            "strength": 0.179369784,
+            "loudness": 0.03882608
+          },
+          {
+            "cents": 126.622427,
+            "strength": 0.142837802,
+            "loudness": 0.4201691
+          },
+          {
+            "cents": 33.272698,
+            "strength": 0.016727286,
+            "loudness": 0.008314218
+          },
+          {
+            "cents": -609.121394,
+            "strength": 0.000605673,
+            "loudness": 0.2276928
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "cents": 33.272698,
+            "strength": 1.620416183,
+            "loudness": 0.05375597
+          },
+          {
+            "cents": -55.174104,
+            "strength": 0.485213463,
+            "loudness": 0.04142646
+          },
+          {
+            "cents": 640.669910,
+            "strength": 0.014051887,
+            "loudness": 0.01899989
+          },
+          {
+            "cents": 126.622427,
+            "strength": 0.012516627,
+            "loudness": 0.003846221
+          },
+          {
+            "cents": -222.524157,
+            "strength": 0.010573859,
+            "loudness": 0.01403842
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "---a---a-; a---a @ 3, 2",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 2.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 2.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -290.162736,
+            "strength": 0.250257348,
+            "loudness": 0.3197485
+          },
+          {
+            "cents": 50.959934,
+            "strength": 0.167039666,
+            "loudness": 0.3278555
+          },
+          {
+            "cents": 355.382493,
+            "strength": 0.141458313,
+            "loudness": 0.2201827
+          },
+          {
+            "cents": -517.069672,
+            "strength": 0.042798036,
+            "loudness": 0.3041561
+          },
+          {
+            "cents": 571.142322,
+            "strength": 0.005336833,
+            "loudness": 0.2820814
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "cents": 4.764027,
+            "strength": 1.960172973,
+            "loudness": 0.003541254
+          },
+          {
+            "cents": 679.377841,
+            "strength": 0.040520881,
+            "loudness": 0.001647288
+          },
+          {
+            "cents": 355.382493,
+            "strength": 0.012010412,
+            "loudness": 0.01708134
+          },
+          {
+            "cents": -290.162736,
+            "strength": 0.006840995,
+            "loudness": 0.009558742
+          },
+          {
+            "cents": 50.959934,
+            "strength": 0.001156943,
+            "loudness": 0.0002151341
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "---a---a-; b---b @ 3, 1",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 1.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "CHI",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 1.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": -224.053063,
+            "strength": 0.188110701,
+            "loudness": 0.4017700
+          },
+          {
+            "cents": 8.566415,
+            "strength": 0.162769099,
+            "loudness": 0.07398922
+          },
+          {
+            "cents": 155.730414,
+            "strength": 0.156522559,
+            "loudness": 0.3853920
+          },
+          {
+            "cents": 440.425172,
+            "strength": 0.072359058,
+            "loudness": 0.1406440
+          },
+          {
+            "cents": -492.015470,
+            "strength": 0.040363954,
+            "loudness": 0.1522950
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "cents": 210.927705,
+            "strength": 1.813983032,
+            "loudness": 0.003621497
+          },
+          {
+            "cents": 8.566415,
+            "strength": 0.131620006,
+            "loudness": 0.07524413
+          },
+          {
+            "cents": 155.730414,
+            "strength": 0.122766883,
+            "loudness": 0.05154595
+          },
+          {
+            "cents": -610.315426,
+            "strength": 0.082485017,
+            "loudness": 0.01297837
+          },
+          {
+            "cents": 440.425172,
+            "strength": 0.060409083,
+            "loudness": 0.04433547
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "---a---a-; a---a @ 3, 3",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 3.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 3.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 24.062701,
+            "strength": 0.198706774,
+            "loudness": 0.3055505
+          },
+          {
+            "cents": 330.385124,
+            "strength": 0.179178228,
+            "loudness": 0.2626047
+          },
+          {
+            "cents": -369.431318,
+            "strength": 0.163962993,
+            "loudness": 0.3663539
+          },
+          {
+            "cents": -437.676679,
+            "strength": 0.115379654,
+            "loudness": 0.3395161
+          },
+          {
+            "cents": -4.618962,
+            "strength": 0.000638678,
+            "loudness": 9.126432E-8
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "cents": -4.618962,
+            "strength": 1.988404864,
+            "loudness": 0.0001297330
+          },
+          {
+            "cents": -698.879259,
+            "strength": 0.128690079,
+            "loudness": 0.0007821613
+          },
+          {
+            "cents": 698.092238,
+            "strength": 0.050688200,
+            "loudness": 0.0001538736
+          },
+          {
+            "cents": 330.385124,
+            "strength": 0.004879635,
+            "loudness": 0.007025846
+          },
+          {
+            "cents": 24.062701,
+            "strength": 0.000114263,
+            "loudness": 0.00002469982
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "---a---a-; a---a @ 3, 4",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 4.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 4.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 12.359268,
+            "strength": 0.215494890,
+            "loudness": 0.2966850
+          },
+          {
+            "cents": 319.990324,
+            "strength": 0.198889953,
+            "loudness": 0.2838851
+          },
+          {
+            "cents": 353.651999,
+            "strength": 0.000547795,
+            "loudness": 0.000005841715
+          },
+          {
+            "cents": 602.990129,
+            "strength": 0.000061208,
+            "loudness": 0.2842992
+          },
+          {
+            "cents": -687.508870,
+            "strength": 0.000057930,
+            "loudness": 8.109758E-8
+          }
+        ]
+      },
+      {
+        "candidates": [
+          {
+            "cents": -8.825055,
+            "strength": 1.991668191,
+            "loudness": 0.0001696660
+          },
+          {
+            "cents": 353.651999,
+            "strength": 0.145663486,
+            "loudness": 0.001141160
+          },
+          {
+            "cents": -687.508870,
+            "strength": 0.102831654,
+            "loudness": 0.0001227313
+          },
+          {
+            "cents": 459.826080,
+            "strength": 0.081471846,
+            "loudness": 0.00005522906
+          },
+          {
+            "cents": 319.990324,
+            "strength": 0.000931564,
+            "loudness": 0.001356214
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "formula": {
+      "schemaVersion": 1,
+      "name": "---a---a-; a---a @ 3, 5",
+      "nodes": [
+        {
+          "id": "battery",
+          "kind": "battery",
+          "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n1",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n2",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n3",
+          "kind": "output",
+          "position": {
+            "x": 7.0,
+            "y": 0.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n4",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 3.0,
+            "y": 5.0,
+            "z": 0
+          }
+        },
+        {
+          "id": "n5",
+          "kind": "glyph",
+          "glyph": "UPSILON",
+          "size": 1.0,
+          "position": {
+            "x": 6.0,
+            "y": 5.0,
+            "z": 0
+          }
+        }
+      ],
+      "lines": [
+        {
+          "from": "battery",
+          "to": "n1"
+        },
+        {
+          "from": "n1",
+          "to": "n2"
+        },
+        {
+          "from": "n2",
+          "to": "n3"
+        },
+        {
+          "from": "n4",
+          "to": "n5"
+        }
+      ]
+    },
+    "pieces": [
+      {
+        "candidates": [
+          {
+            "cents": 7.723590,
+            "strength": 0.221882865,
+            "loudness": 0.2931240
+          },
+          {
+            "cents": 315.647988,
+            "strength": 0.208243761,
+            "loudness": 0.2920613
+          },
+          {
+            "cents": 606.624171,
+            "strength": 0.000300259,
+            "loudness": 0.2835587
+          }
+        ]
+      },
+      {
+        "silent": true
+      }
+    ]
+  }
+]

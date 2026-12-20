@@ -1,0 +1,22 @@
+[
+  {
+    "file": "chord.json",
+    "label": "Two A paths a gap of 1 apart"
+  },
+  {
+    "file": "y-split.json",
+    "label": "Y split"
+  },
+  {
+    "file": "x-split.json",
+    "label": "X split"
+  },
+  {
+    "file": "b-beside-a.json",
+    "label": "B path beside an A path"
+  },
+  {
+    "file": "gap-4.json",
+    "label": "Two A paths a gap of 4 apart"
+  }
+]

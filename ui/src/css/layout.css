@@ -1,0 +1,15 @@
+/* The page's frame: header, the three columns, and the tabbed footer. */
+
+body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr minmax(160px, 34vh); }
+
+header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+.toggle { display: flex; align-items: center; gap: 4px; }
+
+main { display: grid; grid-template-columns: 240px 1fr 380px; min-height: 0; }
+aside { background: var(--panel); padding: 12px; overflow: auto; }
+#palette { border-right: 1px solid var(--line); }
+#side { border-left: 1px solid var(--line); }
+
+footer { display: grid; grid-template-rows: auto 1fr; background: var(--panel); border-top: 1px solid var(--line); min-height: 0; }
+footer nav { display: flex; gap: 4px; padding: 6px 12px 0; }
+.panel { overflow: auto; padding: 8px 12px; }

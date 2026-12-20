@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula workbench</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/sheet.css">
+<link rel="stylesheet" href="css/panels.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<header>
+  <h1>Formula workbench</h1>
+  <label class="toggle"><input type="checkbox" id="snap" checked> Snap to 0.25</label>
+  <label class="toggle" title="Each line's height in the vibration its piece sounds"><input type="checkbox" id="waves" checked> Wave</label>
+  <label class="toggle" title="Blue: how each glyph and line pushes its piece's pitch. Orange: how far the pitch is from each glyph's own note."><input type="checkbox" id="arrows" checked> Arrows</label>
+  <button id="fit" type="button" title="Centre the view on the formula">Fit view</button>
+  <span class="spacer"></span>
+  <input id="name" placeholder="Formula name" aria-label="Formula name">
+  <button id="save" type="button">Save</button>
+  <button id="new" type="button">New</button>
+</header>
+
+<main>
+  <aside id="palette" aria-label="Build">
+    <h2>Examples</h2>
+    <select id="examples" aria-label="Load an example">
+      <option value="">Load an example…</option>
+    </select>
+
+    <h2>Draw</h2>
+    <p class="hint">Pick a piece, then click the sheet. It joins on to the selected point. Esc deselects (to start a separate path), Esc again stops placing. Shift-click two points to join or unjoin them.</p>
+    <div class="row tools">
+      <button type="button" data-kind="joint" title="A junction, bend, or the start of a separate path">Joint</button>
+      <button type="button" data-kind="output" title="Where a path ends on a line">Output</button>
+    </div>
+    <div id="glyph-buttons"></div>
+
+    <h2>Formula JSON</h2>
+    <p class="hint">The formula in the <a href="schema/formula.schema.json" target="_blank" rel="noopener">schema</a>'s format. Edit and apply, or paste one in. Every z is 0 for now.</p>
+    <textarea id="json" rows="12" spellcheck="false" aria-label="Formula JSON"></textarea>
+    <div class="row">
+      <button id="json-apply" type="button">Apply</button>
+      <button id="json-revert" type="button">Revert</button>
+    </div>
+    <ul id="json-problems" class="problems"></ul>
+  </aside>
+
+  <section id="sheet-wrap">
+    <svg id="sheet" role="img" aria-label="Formula sheet"></svg>
+    <div id="sheet-help">Drag to move · drag the background to pan · scroll to zoom · Delete removes the selected point or line<br>
+      <span class="key push">▲▼</span> pushes its piece's pitch up/down · <span class="key detune">▲▼</span> pitch sharp/flat of the glyph's own note · hover for numbers</div>
+  </section>
+
+  <aside id="side">
+    <section id="selected">
+      <h2>Selected</h2>
+      <div id="selected-body"><p class="hint">Click a point, a line or the battery.</p></div>
+    </section>
+    <section id="results">
+      <h2>Results</h2>
+      <div id="results-body"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <nav>
+    <button type="button" class="tab active" data-tab="compare">Compare</button>
+    <button type="button" class="tab" data-tab="settings">Settings</button>
+  </nav>
+  <section id="compare" class="panel"></section>
+  <section id="settings" class="panel" hidden>
+    <p class="hint">Provisional constants. Saving re-runs the current formula and every saved one.</p>
+    <div class="row">
+      <button id="settings-save" type="button">Save settings</button>
+      <button id="settings-defaults" type="button">Fill in defaults</button>
+    </div>
+    <table>
+      <thead><tr><th>Setting</th><th>Value</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody id="settings-rows"></tbody>
+    </table>
+  </section>
+</footer>
+</body>
+</html>

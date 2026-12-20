@@ -1,0 +1,21 @@
+{
+  "name": "spellformula-ui",
+  "private": true,
+  "type": "module",
+  "description": "Formula workbench UI. Built into dist/, which the ui Maven module packages for Spring Boot.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "gen:types": "json2ts --input ../schema/formula.schema.json --output src/ts/generated/formula.ts --additionalProperties false --bannerComment \"/* Generated from schema/formula.schema.json by npm run gen:types. Do not edit. */\"",
+    "typecheck": "npm run gen:types && tsc --noEmit && tsc --noEmit -p scripts",
+    "build": "npm run typecheck && tsc && node scripts/copy-static.ts",
+    "watch": "npm run build && (node scripts/copy-static.ts --watch & tsc --watch --preserveWatchOutput)",
+    "clean": "node scripts/clean.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "7.1.2"
+  }
+}

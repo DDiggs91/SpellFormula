@@ -1,0 +1,45 @@
+package com.example.spellformula.format;
+
+import com.example.spellformula.engine.GlyphType;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
+
+/**
+ * A formula in the JSON format defined by schema/formula.schema.json. Read and write it with
+ * {@link FormulaFormat}, which checks it against the schema.
+ *
+ * <p>Nodes are points on a 3D board, named by id; lines join two nodes by id.
+ */
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines) {
+
+    /** The format version this code reads and writes. */
+    public static final int SCHEMA_VERSION = 1;
+
+    public FormulaDocument {
+        nodes = nodes == null ? List.of() : List.copyOf(nodes);
+        lines = lines == null ? List.of() : List.copyOf(lines);
+    }
+
+    public enum Kind {
+        @JsonProperty("battery") BATTERY,
+        @JsonProperty("glyph") GLYPH,
+        @JsonProperty("joint") JOINT,
+        @JsonProperty("output") OUTPUT
+    }
+
+    /** A point on the board. glyph and size are set for glyphs only. */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Node(String id, Kind kind, GlyphType glyph, Double size, Position position) {}
+
+    /** Board coordinates. z is the height above the board's plane. */
+    public record Position(double x, double y, double z) {}
+
+    /** A straight line between two nodes, by id. */
+    public record Line(String from, String to) {}
+
+    public FormulaDocument withName(String newName) {
+        return new FormulaDocument(schemaVersion, newName, nodes, lines);
+    }
+}

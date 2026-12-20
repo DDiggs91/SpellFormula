@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "name": "B path beside an A path",
+  "nodes": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0
+      }
+    },
+    {
+      "id": "n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1.0,
+      "position": {
+        "x": 3.0,
+        "y": 0.0,
+        "z": 0
+      }
+    },
+    {
+      "id": "n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1.0,
+      "position": {
+        "x": 6.0,
+        "y": 0.0,
+        "z": 0
+      }
+    },
+    {
+      "id": "n3",
+      "kind": "output",
+      "position": {
+        "x": 7.0,
+        "y": 0.0,
+        "z": 0
+      }
+    },
+    {
+      "id": "n4",
+      "kind": "glyph",
+      "glyph": "CHI",
+      "size": 1.0,
+      "position": {
+        "x": 3.0,
+        "y": 1.0,
+        "z": 0
+      }
+    },
+    {
+      "id": "n5",
+      "kind": "glyph",
+      "glyph": "CHI",
+      "size": 1.0,
+      "position": {
+        "x": 6.0,
+        "y": 1.0,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "battery",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "n2"
+    },
+    {
+      "from": "n2",
+      "to": "n3"
+    },
+    {
+      "from": "n4",
+      "to": "n5"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:spellformula:schema:formula:1",
+  "title": "Formula",
+  "description": "A spell formula on a 3D board: points (nodes) joined by straight lines. The schema describes any layout; limits that apply only to the current simulator (such as z = 0 and a single battery) are checked by the loader, not here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "nodes", "lines"],
+  "properties": {
+    "$schema": {
+      "description": "Optional pointer to this schema, for editors.",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "description": "Version of this format. Bump it on any change that old readers cannot handle.",
+      "const": 1
+    },
+    "name": {
+      "description": "Display name. When saved through the workbench it matches the file name.",
+      "type": "string",
+      "maxLength": 200
+    },
+    "nodes": {
+      "description": "Every point on the board. Ids must be unique.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "lines": {
+      "description": "Straight lines between two nodes, by id. A node with one line is an open end.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/line" }
+    }
+  },
+  "$defs": {
+    "nodeId": {
+      "description": "A node's id: letters, digits, _ . and -.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+    },
+    "position": {
+      "title": "Position",
+      "description": "A point on the board, in board units. z is the height above the board's plane.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "glyphType": {
+      "title": "GlyphType",
+      "description": "One of the 12 foundational glyphs (bible/02-resonance.md), by name.",
+      "enum": ["ALPHA", "BETA", "GAMMA", "DELTA", "ETA", "LAMBDA", "MU", "PI", "SIGMA", "UPSILON", "PHI", "CHI"]
+    },
+    "node": {
+      "title": "FormulaNode",
+      "oneOf": [
+        { "$ref": "#/$defs/batteryNode" },
+        { "$ref": "#/$defs/glyphNode" },
+        { "$ref": "#/$defs/jointNode" },
+        { "$ref": "#/$defs/outputNode" }
+      ]
+    },
+    "batteryNode": {
+      "title": "BatteryNode",
+      "description": "A mana source. Its end of the line is held still.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "position"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nodeId" },
+        "kind": { "const": "battery" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "glyphNode": {
+      "title": "GlyphNode",
+      "description": "A glyph: draws the vibration toward its note. Size scales how strongly.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "glyph", "size", "position"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nodeId" },
+        "kind": { "const": "glyph" },
+        "glyph": { "$ref": "#/$defs/glyphType" },
+        "size": { "type": "number", "exclusiveMinimum": 0 },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "jointNode": {
+      "title": "JointNode",
+      "description": "A plain point: a junction, a bend, or the free start of a separate path.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "position"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nodeId" },
+        "kind": { "const": "joint" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "outputNode": {
+      "title": "OutputNode",
+      "description": "Where a path ends on a line, so the formula's vibration leaves it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "position"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nodeId" },
+        "kind": { "const": "output" },
+        "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "line": {
+      "title": "FormulaLine",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "$ref": "#/$defs/nodeId" },
+        "to": { "$ref": "#/$defs/nodeId" }
+      }
+    }
+  }
+}

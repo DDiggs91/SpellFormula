@@ -5,6 +5,10 @@
     "ghcr.io/devcontainers/features/java:1": {
       "version": "none",
       "installMaven": true
+    },
+    // Node and npm, for the TypeScript UI in ui/ (the Maven build runs npm too).
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
     }
   },
   // Keeps downloaded dependencies across container rebuilds.
@@ -14,9 +18,10 @@
   // The new volume is owned by root, so hand it to the container user first.
   // numpy is for the Python prototypes in experiments/.
   "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.m2 && sudo apt-get update && sudo apt-get install -y python3-numpy && mvn -B verify",
+  "forwardPorts": [8080],
   "customizations": {
     "vscode": {
-      "extensions": ["vscjava.vscode-java-pack"]
+      "extensions": ["vscjava.vscode-java-pack", "vmware.vscode-spring-boot"]
     }
   },
   "remoteUser": "vscode"

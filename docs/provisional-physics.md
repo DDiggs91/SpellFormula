@@ -2,7 +2,7 @@
 
 These are **placeholder rules** for the formula workbench, so it can compute something while the real rules are worked out. They are not part of the Bible. Every number they use is a setting in `config/physics.properties`, which can also be edited in the workbench's Settings tab.
 
-The code is in `src/main/java/com/example/spellformula/engine/Simulator.java`. It is a port of the prototype `experiments/sheet.py` and reproduces its results; the test `SimulatorTest` checks this against `src/test/resources/sheet-cases.txt`, which is `sheet.py`'s output.
+The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.java`. It is a port of the prototype `experiments/sheet.py` and reproduces its results; the test `SimulatorTest` checks this against `engine/src/test/resources/sheet-cases.json`, which holds `sheet.py`'s output for its `CASES`, each converted to the JSON formula format.
 
 ## Shape
 
@@ -11,7 +11,7 @@ The code is in `src/main/java/com/example/spellformula/engine/Simulator.java`. I
 - A point with one line is an open end: a dead end if it is a glyph, an output if it is an output.
 - Lines may meet only at a shared point. Lines that cross, or come closer than `link.touch` anywhere else, are refused.
 - **Pieces.** A connected set of lines is a piece. Piece 0 is the battery's; the others are separate paths, with no battery of their own.
-- Formulas can also be typed in the pattern notation (`PatternNotation.java`), such as `a--Y(--a, --a-)` or `---a---a-; a---a @ 3, 1`.
+- Formulas are JSON documents in the format of `schema/formula.schema.json`. Positions are 3D, but for now every z must be 0, and there must be exactly one battery.
 
 ## The vibration
 

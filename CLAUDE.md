@@ -29,26 +29,24 @@ Never invent Bible rules alone. Propose or ask about one rule at a time, and wri
 
 ## Code
 
-The project uses Java 25 and Maven, with Gson as its only runtime dependency. The package is `com.example.spellformula`.
+Java 25 and Maven (Spring Boot 4.2 parent), plus a TypeScript UI built with npm (Node 24, in the dev container). Java package `com.example.spellformula`. Three Maven modules:
 
-- [App.java](src/main/java/com/example/spellformula/App.java): entry point. It starts `WorkbenchServer` on localhost:8080, or on the port given as the first argument.
-- `engine/`
-  - [Simulator.java](src/main/java/com/example/spellformula/engine/Simulator.java): the provisional physics, a port of `experiments/sheet.py`. It solves the whole sheet's vibration in one pass and picks what each piece sounds. Unlinked runs of samples are merged into exact longer pieces (counted with Wittrick-Williams), and the frequency scan runs in parallel.
-  - `Formula`: battery + nodes (`glyph`, `joint`, `output`) + lines between node indices (-1 = the battery). This covers Y/X splits, dead ends and separate paths.
-  - [PatternNotation.java](src/main/java/com/example/spellformula/engine/PatternNotation.java): builds a formula from sheet.py's notation (`a--Y(--a, --a-); a---a @ 3, 1`). It uses note letters a–g, # for sharp, and capitals for size 2.
-  - `GlyphType` and `Note`: the 12 glyphs and pitch math.
-  - `Physics`: loads and saves the properties.
-  - `Report`: simulation output.
-- `web/`
-  - [WorkbenchServer.java](src/main/java/com/example/spellformula/web/WorkbenchServer.java): JDK `HttpServer`. Routes are `/api/glyphs`, `POST /api/simulate`, `POST /api/pattern`, `/api/settings`, `/api/formulas[/NAME]` (GET/PUT/DELETE) and static files.
-  - UI files are in [src/main/resources/web/](src/main/resources/web/) (vanilla JS). It has **Compare** and **Settings** tabs.
-  - The sheet has a pattern box and draws each line's wave. Blue arrows show how a glyph (size) or line (length) pushes its piece's pitch. Orange arrows show whether the pitch is sharp or flat of each glyph's own note.
-  - The results panel lists each piece's top 5 candidates with their strengths, so near-ties are visible.
-  - Drawing: pick a piece and click; it joins on to the selected point. Esc deselects, so the next piece starts a separate path. Shift-click toggles a line.
+- **[engine/](engine/)**: the physics and the formula format. No Spring. Runtime dependencies: Jackson 3 and networknt json-schema-validator.
+  - [Simulator.java](engine/src/main/java/com/example/spellformula/engine/Simulator.java): the provisional physics, a port of `experiments/sheet.py`. It solves the whole sheet's vibration in one pass and picks what each piece sounds. Unlinked runs of samples are merged into exact longer pieces (counted with Wittrick-Williams), and the frequency scan runs in parallel.
+  - `Formula`: the simulator's own model: battery + nodes (`GLYPH`, `JOINT`, `OUTPUT`) + lines between node indices (-1 = the battery). Nodes keep their JSON id, and `Report` names glyphs and line ends by id.
+  - `GlyphType` and `Note`: the 12 glyphs and pitch math. `Physics`: loads and saves the properties. `Report`: simulation output.
+  - `format/`: [FormulaFormat.java](engine/src/main/java/com/example/spellformula/format/FormulaFormat.java) reads and writes `FormulaDocument`. Checks are layered: `read` = schema + unique ids + lines name real nodes; `toFormula` = the current simulator's limits (exactly one battery, every z = 0); then the simulator's own layout checks. Schema problems are reported as JSON Pointers (`/nodes/3: required property 'size' not found`).
+- **[ui/](ui/)**: the workbench page. `npm run build` (run by Maven) generates types from the schema, type-checks, compiles `src/ts/` to `dist/js/` and copies `src/index.html`, `src/css/` and `src/static/` (examples) into `dist/`. Maven packages `dist/` as `/static` for Spring Boot. HTML, CSS and TS are separate files; no inline scripts or styles, and TS builds DOM with `h()`/`s()` from `dom.ts` rather than HTML strings.
+  - `src/ts/`: `main.ts` (wiring), `events.ts` (event bus: modules talk through `formula`, `selection`, `view`, `report`, `placing`, `saved` events), `state.ts`, `api.ts`, `types.ts` (API shapes; formula types come from `generated/formula.ts`, made by `json-schema-to-typescript` and git-ignored), `formula.ts` (document editing), `format.ts`, `simulation.ts`, `sheet/` (`view`, `draw`, `interaction`), `panels/` (`palette`, `json-panel`, `selected`, `results`, `compare`, `settings`, `header`).
+  - Build scripts in `ui/scripts/` are TypeScript run directly by Node.
+  - The sheet draws each line's wave. Blue arrows show how a glyph (size) or line (length) pushes its piece's pitch. Orange arrows show whether the pitch is sharp or flat of each glyph's own note. The results panel lists each piece's top 5 candidates with their strengths, so near-ties are visible.
+  - Drawing: pick a piece and click; it joins on to the selected point. Esc deselects, so the next piece starts a separate path. Shift-click toggles a line. The **Formula JSON** box shows the formula and accepts edits or pasted formulas (checked by the server). Examples are JSON files in `ui/src/static/examples/` listed in `index.json`. **Compare** and **Settings** tabs.
+- **[server/](server/)**: Spring Boot app ([App.java](server/src/main/java/com/example/spellformula/App.java)), localhost:8080 only. [ApiController.java](server/src/main/java/com/example/spellformula/web/ApiController.java): `GET /api/glyphs`, `POST /api/simulate`, `GET/PUT /api/settings`, `GET /api/formulas`, `PUT/DELETE /api/formulas/{name}`, `GET /schema/formula.schema.json`. Errors are `{"error": summary, "problems": [...]}`. File locations: `spellformula.settings-file` and `spellformula.formula-dir` in `application.properties`, relative to the working directory (the repo root).
+- **Formula format**: [schema/formula.schema.json](schema/formula.schema.json) (JSON Schema 2020-12) is the single source of truth, used by the Java validator and the TS type generator. A formula is `{schemaVersion: 1, name?, nodes: [...], lines: [{from, to}]}`; a node is `{id, kind: battery|glyph|joint|output, position: {x, y, z}}`, and glyphs add `glyph` (enum name such as `UPSILON`) and `size`. The schema allows any 3D layout and any number of batteries; the current limits live in `FormulaFormat.toFormula`. Saved formulas in `formulas/` use this format. The old pattern notation (`a--Y(--a, --a-)`) is gone from the Java and UI; only the Python prototypes still use it.
 - Tests:
-  - [SimulatorTest.java](src/test/java/com/example/spellformula/engine/SimulatorTest.java) checks every sheet.py case against `src/test/resources/sheet-cases.txt`, which is sheet.py's own output. If sheet.py's rules or `CASES` change, regenerate that file. It also checks chords, reach, touching/crossing, the split limit, and push against actually resizing a glyph.
-  - [AppTest.java](src/test/java/com/example/spellformula/AppTest.java) is a server smoke test.
-- Saved formulas are JSON files in `formulas/`, with `name`, `battery {x,y}`, `nodes [{kind,type,size,x,y}]` and `lines [{from,to}]`. Glyph `type` uses enum names such as `UPSILON`, `BETA` and `ETA`.
+  - [SimulatorTest.java](engine/src/test/java/com/example/spellformula/engine/SimulatorTest.java) checks every sheet.py case in `engine/src/test/resources/sheet-cases.json` (each case's formula is named after its sheet.py pattern; the expected numbers are sheet.py's output). If sheet.py's rules or `CASES` change, regenerate the expected numbers; a new case needs its formula written as JSON too. It also checks chords, reach, touching/crossing, the split limit, and push against actually resizing a glyph.
+  - [FormulaFormatTest.java](engine/src/test/java/com/example/spellformula/format/FormulaFormatTest.java): schema, id and current-limit checks.
+  - [AppTest.java](server/src/test/java/com/example/spellformula/AppTest.java): Spring Boot smoke test over HTTP. It also simulates every UI example.
 
 ## Experiments
 
@@ -68,13 +66,19 @@ The project uses Java 25 and Maven, with Gson as its only runtime dependency. Th
 ## Commands
 
 ```bash
-mvn verify                 # build and run tests
-mvn compile exec:java      # run the workbench at http://localhost:8080 (run from the repo root; it uses the relative paths config/ and formulas/)
+mvn verify                                  # build everything (runs npm in ui/) and run the tests
+mvn verify -Dskip.npm                       # same, reusing ui/dist (faster when only Java changed)
+mvn compile spring-boot:run                 # run the workbench at http://localhost:8080 (from the repo root)
+mvn compile spring-boot:run -Dspring-boot.run.profiles=dev   # serve the UI live from ui/dist
+cd ui && npm run watch                      # with the dev profile: rebuild the UI on every change
+cd ui && npm run typecheck                  # regenerate schema types and type-check only
 ```
+
+Pass another port with `-Dspring-boot.run.arguments=--server.port=9090`.
 
 ## Current state and known gaps
 
 - The provisional physics does not yet model mana flow, wear or lifetimes. The old chain-only rules were removed, since there is no agreed rule for mana splitting at junctions. It also lacks the chord→effect mapping, correcting patterns and change over time.
 - There is no Bible test file for Law 2 (processing) yet.
-- Git: the remote is https://github.com/DDiggs91/SpellFormula, a **SHA-256** repo. Clone or init it with `--object-format=sha256`. `target/` is ignored.
+- Git: the remote is https://github.com/DDiggs91/SpellFormula, a **SHA-256** repo. Clone or init it with `--object-format=sha256`. `target/`, `ui/node_modules/`, `ui/dist/` and the generated TS types are ignored.
 - When the Bible or the physics changes, update this file, [docs/provisional-physics.md](docs/provisional-physics.md) and the setting comments in `config/physics.properties` to match.
