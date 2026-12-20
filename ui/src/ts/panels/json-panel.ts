@@ -66,7 +66,21 @@ async function apply(): Promise<void> {
 async function loadExamples(): Promise<void> {
   const select = byId<HTMLSelectElement>("examples");
   const examples = await api.examples();
-  select.append(...examples.map((ex) => h("option", { value: ex.file }, ex.label)));
+  const groups = new Map<string, HTMLElement>();
+  for (const ex of examples) {
+    const option = h("option", { value: ex.file }, ex.label);
+    if (!ex.group) {
+      select.append(option);
+      continue;
+    }
+    let group = groups.get(ex.group);
+    if (!group) {
+      group = h("optgroup", { label: ex.group });
+      groups.set(ex.group, group);
+      select.append(group);
+    }
+    group.append(option);
+  }
   select.addEventListener("change", async () => {
     const file = select.value;
     select.value = "";

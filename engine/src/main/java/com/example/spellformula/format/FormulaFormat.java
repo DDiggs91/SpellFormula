@@ -30,8 +30,10 @@ import tools.jackson.databind.node.ObjectNode;
  * <ol>
  *   <li>{@link #read}: the JSON must match the schema, ids must be unique and every line must name
  *       nodes that exist.
- *   <li>{@link #toFormula}: limits of the current simulator, which the schema itself does not
- *       impose: exactly one battery, and every z is 0 (the board is flat for now).
+ *   <li>{@link #checkBoard}: limits of the current simulator, which the schema itself does not
+ *       impose: at least one battery, and every z is 0 (the board is flat for now). {@link
+ *       BoardSimulator} then divides the board into circuits of one battery each, and {@link
+ *       #toFormula} converts each circuit.
  *   <li>The simulator's own checks on the layout (crossing lines, splits of more than 3, ...).
  * </ol>
  */
@@ -85,13 +87,11 @@ public final class FormulaFormat {
         return PRETTY.writeValueAsString(doc) + "\n";
     }
 
-    /** Converts a checked document to the simulator's model, enforcing its current limits (layer 2). */
-    public static Formula toFormula(FormulaDocument doc) {
+    /** Refuses what the simulator cannot run yet, wherever it is on the board (layer 2). */
+    public static void checkBoard(FormulaDocument doc) {
         List<String> problems = new ArrayList<>();
-        List<FormulaDocument.Node> batteries = doc.nodes().stream()
-                .filter(n -> n.kind() == FormulaDocument.Kind.BATTERY).toList();
-        if (batteries.size() != 1) {
-            problems.add("The simulator needs exactly one battery for now; this formula has " + batteries.size());
+        if (batteries(doc).isEmpty()) {
+            problems.add("The simulator needs at least one battery");
         }
         for (FormulaDocument.Node n : doc.nodes()) {
             if (n.position().z() != 0) {
@@ -101,7 +101,19 @@ public final class FormulaFormat {
         if (!problems.isEmpty()) {
             throw new FormulaFormatException("The simulator cannot run this formula yet", problems);
         }
+    }
 
+    private static List<FormulaDocument.Node> batteries(FormulaDocument doc) {
+        return doc.nodes().stream().filter(n -> n.kind() == FormulaDocument.Kind.BATTERY).toList();
+    }
+
+    /** Converts a checked document with a single battery to the simulator's model. */
+    public static Formula toFormula(FormulaDocument doc) {
+        checkBoard(doc);
+        List<FormulaDocument.Node> batteries = batteries(doc);
+        if (batteries.size() != 1) {
+            throw new FormulaFormatException("A circuit has exactly one battery; this one has " + batteries.size());
+        }
         FormulaDocument.Node battery = batteries.getFirst();
         Map<String, Integer> index = new HashMap<>();
         index.put(battery.id(), Formula.BATTERY);

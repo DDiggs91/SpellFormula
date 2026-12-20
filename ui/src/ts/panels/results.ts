@@ -1,7 +1,9 @@
 // The Results panel: what each piece sounds, its candidates, and per-glyph and per-line numbers.
 
 import { byId, h } from "../dom.js";
-import { cents, detuneColour, num, pieceClass, pieceName, pieceShort, pitch, plural } from "../format.js";
+import {
+  cents, detuneColour, hasCircuits, num, pieceClass, pieceName, pieceShort, pitch, plural, soundingByCircuit,
+} from "../format.js";
 import { lineLabel } from "../formula.js";
 import { state } from "../state.js";
 import type { PieceResult, Report } from "../types.js";
@@ -14,10 +16,10 @@ function table(cls: string | undefined, head: HTMLElement[], rows: HTMLElement[]
   return h("table", { class: cls }, h("thead", {}, h("tr", {}, ...head)), h("tbody", {}, ...rows));
 }
 
-function pieceSection(p: PieceResult): HTMLElement {
+function pieceSection(r: Report, p: PieceResult): HTMLElement {
   const facts = `${plural(p.glyphCount, "glyph")} · ${plural(p.outputCount, "output")}`
     + (p.silent ? "" : ` · loudness ${num(p.loudness, 2)}`);
-  const heading = h("h3", { class: `piece-text ${pieceClass(p.index)}` }, pieceName(p.index), h("span", { class: "hint" }, facts));
+  const heading = h("h3", { class: `piece-text ${pieceClass(p.index)}` }, pieceName(r, p), h("span", { class: "hint" }, facts));
   if (p.silent) return h("div", { class: "piece" }, heading, h("p", { class: "hint" }, "Silent"));
 
   const top = Math.max(1e-12, ...p.candidates.map((c) => c.strength));
@@ -43,7 +45,7 @@ function glyphTable(r: Report): HTMLElement | null {
     detune.style.color = detuneColour(g.detuneCents);
     return h("tr", {},
       h("td", {}, `${g.node} ${g.symbol} ${g.note}${g.size !== 1 ? " ×" + num(g.size) : ""}`),
-      h("td", { class: `piece-text ${pieceClass(g.piece)}` }, pieceShort(g.piece)),
+      h("td", { class: `piece-text ${pieceClass(g.piece)}` }, pieceShort(r, g.piece)),
       detune,
       h("td", {}, g.influence === null ? "–" : g.influence.toFixed(2)),
       h("td", {}, cents(g.pushCents)));
@@ -58,7 +60,7 @@ function lineTable(r: Report): HTMLElement | null {
   const rows = r.lines.map((l) => h("tr", {},
     h("td", {}, lineLabel(l.from, l.to)),
     h("td", {}, num(l.length)),
-    h("td", { class: `piece-text ${pieceClass(l.piece)}` }, pieceShort(l.piece)),
+    h("td", { class: `piece-text ${pieceClass(l.piece)}` }, pieceShort(r, l.piece)),
     h("td", {}, cents(l.pushCents))));
   return table("lines", [th("Line"), th("Length"), th("Piece"), th("Push", "Cents the piece's pitch moves per +100% length")], rows);
 }
@@ -74,15 +76,16 @@ export function renderResults(): void {
     body.replaceChildren();
     return;
   }
-  const sounding = r.pieces.filter((p) => !p.silent);
-  const chord = sounding.length > 1
-    ? h("p", {}, "Chord: ", ...sounding.flatMap((p, i) => [i > 0 ? " · " : "",
-      h("span", { class: `piece-text ${pieceClass(p.index)}` }, `${p.note} ${cents(p.centsOff)}`)]))
-    : null;
+  const several = hasCircuits(r);
+  const chords = soundingByCircuit(r).filter((pieces) => pieces.length > 1).map((pieces) =>
+    h("p", {}, several ? `Chord ${pieces[0]?.source}: ` : "Chord: ", ...pieces.flatMap((p, i) => [i > 0 ? " · " : "",
+      h("span", { class: `piece-text ${pieceClass(p.index)}` }, `${p.note} ${cents(p.centsOff)}`)])));
+  const headline = several ? `${r.pieces.filter((p) => p.battery).length} separate circuits`
+    : r.silent ? "Silent" : pitch(r.resonanceHz, r.resonanceNote, r.resonanceCentsOff);
   body.replaceChildren(...[
-    h("p", { class: "big" }, r.silent ? "Silent" : pitch(r.resonanceHz, r.resonanceNote, r.resonanceCentsOff)),
-    chord,
-    ...r.pieces.map(pieceSection),
+    h("p", { class: "big" }, headline),
+    ...chords,
+    ...r.pieces.map((p) => pieceSection(r, p)),
     glyphTable(r),
     lineTable(r),
     h("ul", { class: "notes" }, ...r.notes.map((n) => h("li", {}, n))),

@@ -2,7 +2,7 @@
 
 import { api } from "../api.js";
 import { byId, h } from "../dom.js";
-import { cents, num } from "../format.js";
+import { cents, num, soundingByCircuit } from "../format.js";
 import { state } from "../state.js";
 import type { Report, SavedFormula } from "../types.js";
 import { loadFormula } from "./json-panel.js";
@@ -26,7 +26,7 @@ const METRICS: Metric[] = [
   { label: "Runner-up strength ÷ best", get: runnerUp, numeric: true },
   {
     label: "Chord",
-    get: (r) => r.pieces.filter((p) => !p.silent).map((p) => `${p.note} ${cents(p.centsOff)}`).join(" · ") || "silent",
+    get: (r) => soundingByCircuit(r).map((c) => c.map((p) => `${p.note} ${cents(p.centsOff)}`).join(" · ")).join(" | ") || "silent",
     numeric: false,
   },
   { label: "Pieces sounding", get: (r) => r.pieces.filter((p) => !p.silent).length, numeric: true },

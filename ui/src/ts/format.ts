@@ -1,5 +1,7 @@
 // Turning numbers into short text, and the colours that carry meaning.
 
+import type { PieceResult, Report } from "./types.js";
+
 /** A number to a few significant digits; "–" when missing. */
 export function num(x: number | null | undefined, digits = 3): string {
   if (x === null || x === undefined || Number.isNaN(x)) return "–";
@@ -32,12 +34,28 @@ export function pieceClass(piece: number): string {
   return `piece-${piece % PIECE_COLOURS}`;
 }
 
-export function pieceName(piece: number): string {
-  return piece === 0 ? "Battery piece" : `Path ${piece}`;
+/** True when the board holds several batteries, each with its own circuit. */
+export function hasCircuits(r: Report): boolean {
+  return r.pieces.filter((p) => p.battery).length > 1;
 }
 
-export function pieceShort(piece: number): string {
-  return piece === 0 ? "BAT" : `P${piece}`;
+export function pieceName(r: Report, p: PieceResult): string {
+  if (!p.battery) return `Path ${p.index}`;
+  return hasCircuits(r) ? `Battery ${p.source}` : "Battery piece";
+}
+
+/** "BAT" for the battery's piece, else "P3". With several batteries every piece goes by number. */
+export function pieceShort(r: Report, piece: number): string {
+  return r.pieces[piece]?.battery && !hasCircuits(r) ? "BAT" : `P${piece}`;
+}
+
+/** The sounding pieces of each circuit: pieces only make a chord with others on the same battery. */
+export function soundingByCircuit(r: Report): PieceResult[][] {
+  const bySource = new Map<string, PieceResult[]>();
+  for (const p of r.pieces.filter((piece) => !piece.silent)) {
+    bySource.set(p.source, [...(bySource.get(p.source) ?? []), p]);
+  }
+  return [...bySource.values()];
 }
 
 /** Green when a glyph is on its note, through to red at 100 cents off. */

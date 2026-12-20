@@ -2,7 +2,7 @@ package com.example.spellformula.web;
 
 import com.example.spellformula.engine.GlyphType;
 import com.example.spellformula.engine.Report;
-import com.example.spellformula.engine.Simulator;
+import com.example.spellformula.format.BoardSimulator;
 import com.example.spellformula.format.FormulaDocument;
 import com.example.spellformula.format.FormulaFormat;
 import java.io.IOException;
@@ -90,7 +90,7 @@ public class ApiController {
     @PutMapping(path = "/api/formulas/{name}", consumes = MediaType.APPLICATION_JSON_VALUE)
     public Map<String, String> save(@PathVariable String name, @RequestBody String body) throws IOException {
         FormulaDocument doc = FormulaFormat.read(body);
-        FormulaFormat.toFormula(doc); // refuse what the simulator cannot run yet (z != 0, ...)
+        FormulaFormat.checkBoard(doc); // refuse what the simulator cannot run yet (z != 0, ...)
         store.save(name, doc);
         return Map.of("saved", name);
     }
@@ -102,6 +102,6 @@ public class ApiController {
     }
 
     private Report simulate(FormulaDocument doc) {
-        return Simulator.simulate(FormulaFormat.toFormula(doc), settings.physics());
+        return BoardSimulator.simulate(doc, settings.physics());
     }
 }

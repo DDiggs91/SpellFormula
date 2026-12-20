@@ -7,7 +7,8 @@ import java.util.List;
  * are listed in the formula's order; glyphs and lines name their nodes by id.
  *
  * <p>A formula splits into pieces: connected sets of lines. Piece 0 is the battery's; the others
- * are separate paths. Each piece sounds one vibration, so separate paths can make a chord.
+ * are separate paths. A board with several batteries lists each battery's piece followed by its
+ * separate paths, and the resonance fields below describe the first battery. Each piece sounds one vibration, so separate paths can make a chord.
  *
  * @param silent true when the battery's piece has no vibration the battery can drive
  * @param resonanceHz the battery piece's pitch (null when silent); the other pieces are in pieces
@@ -26,6 +27,7 @@ public record Report(
     /**
      * One connected piece of the formula.
      *
+     * @param source the id of the battery whose circuit this piece is in
      * @param battery true for the battery's piece
      * @param silent true when no vibration the battery drives reaches this piece
      * @param loudness how much the battery pumps into this piece: drive × share of the chosen vibration
@@ -34,6 +36,7 @@ public record Report(
      */
     public record PieceResult(
             int index,
+            String source,
             boolean battery,
             boolean silent,
             Double hz,

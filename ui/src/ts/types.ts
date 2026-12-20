@@ -36,9 +36,11 @@ export interface Candidate {
   loudness: number;
 }
 
-/** One connected piece of the formula. Piece 0 is the battery's. */
+/** One connected piece of the formula: a battery's own piece, or a separate path. */
 export interface PieceResult {
   index: number;
+  /** The id of the battery whose circuit this piece is in. */
+  source: string;
   battery: boolean;
   silent: boolean;
   hz: number | null;
@@ -114,4 +116,6 @@ export interface ApiErrorBody {
 export interface ExampleEntry {
   file: string;
   label: string;
+  /** Heading it is listed under, if any. */
+  group?: string;
 }

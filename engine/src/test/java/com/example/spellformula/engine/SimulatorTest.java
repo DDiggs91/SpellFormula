@@ -31,7 +31,7 @@ class SimulatorTest {
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
     /**
-     * sheet-cases.json holds reference results recorded from the original prototype. Each case is a
+     * sheet-cases.json holds recorded reference results. Each case is a
      * formula and, for each piece, its top candidates or "silent".
      */
     private static JsonNode sheetCases() {

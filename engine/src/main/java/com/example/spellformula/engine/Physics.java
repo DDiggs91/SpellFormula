@@ -22,7 +22,7 @@ public final class Physics {
     public static final List<Setting> SETTINGS = List.of(
             new Setting("wave.speed", 620.0,
                     "How fast the wave runs along a line: a line of length L between a still end and an open end"
-                    + " sounds speed / (4 L) Hz on its own"),
+                    + " sounds speed / L Hz on its own, and odd multiples of that"),
             new Setting("glyph.strength", 1.5,
                     "How strongly a glyph of size 1 draws the vibration toward its note"),
             new Setting("link.strength", 0.3,
@@ -36,10 +36,14 @@ public final class Physics {
                     "Lines closer than this, except where they meet at a node, count as touching, which is not allowed"),
             new Setting("sample.spacing", 0.125,
                     "Lines are sampled at this spacing to find the links across gaps"),
-            new Setting("search.rangeCents", 700.0,
-                    "Vibrations are searched for this many cents either side of A4"),
-            new Setting("search.steps", 2000.0,
-                    "Steps in the first scan for vibrations. Fewer is faster but can miss vibrations close together"),
+            new Setting("search.lowCents", -4850.0,
+                    "Lowest pitch searched for vibrations, in cents from A4. The default is half a semitone below A0,"
+                    + " the lowest note of a piano"),
+            new Setting("search.highCents", 3950.0,
+                    "Highest pitch searched for vibrations, in cents from A4. The default is half a semitone above C8,"
+                    + " the highest note of a piano"),
+            new Setting("search.steps", 4000.0,
+                    "Steps in the first scan for vibrations, evenly spaced in pitch. Fewer is faster but can miss vibrations close together"),
             new Setting("drive.undriven", 1e-12,
                     "A vibration the battery drives less than this share of its best-driven vibration counts as"
                     + " undriven: it cannot power anything"),

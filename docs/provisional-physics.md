@@ -2,7 +2,7 @@
 
 These are **placeholder rules** for the formula workbench, so it can compute something while the real rules are worked out. They are not part of the Bible. Every number they use is a setting in `config/physics.properties`, which can also be edited in the workbench's Settings tab.
 
-The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.java`. The test `SimulatorTest` checks it against the reference results in `engine/src/test/resources/sheet-cases.json`, recorded from the original prototype; each case is a formula in the JSON format.
+The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.java`. The test `SimulatorTest` checks it against the reference results in `engine/src/test/resources/sheet-cases.json`, first recorded from the original prototype and re-recorded when the search was widened to the whole piano and again when separate paths stopped sounding their motion as a whole; each case is a formula in the JSON format.
 
 ## Shape
 
@@ -10,20 +10,22 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - The battery feeds one line. A point may have at most 4 lines: a split has at most 3 branches.
 - A point with one line is an open end: a dead end if it is a glyph, an output if it is an output.
 - Lines may meet only at a shared point. Lines that cross, or come closer than `link.touch` anywhere else, are refused.
-- **Pieces.** A connected set of lines is a piece. Piece 0 is the battery's; the others are separate paths, with no battery of their own.
-- Formulas are JSON documents in the format of `schema/formula.schema.json`. Positions are 3D, but for now every z must be 0, and there must be exactly one battery.
+- **Pieces.** A connected set of lines is a piece. Piece 0 is the battery's; the others are separate paths, with no battery of their own. With several batteries, pieces are numbered circuit by circuit.
+- Formulas are JSON documents in the format of `schema/formula.schema.json`. Positions are 3D, but for now every z must be 0, and there must be at least one battery.
+- **Several batteries.** A board may hold several batteries only if they cannot affect each other. Each battery, with everything joined to it by lines or by the hum (lines closer than `link.reach`, directly or through other lines), is a circuit, and each circuit is solved as if it were alone. Batteries that share a circuit are refused, because there is no rule for them yet. A path out of reach of every battery is silent.
 
 ## The vibration
 
-- **Lines carry a wave** that runs at `wave.speed`. On its own, a line of length L with one end still and the other open sounds `wave.speed / (4 L)`.
+- **Lines carry a wave** that runs at `wave.speed`. On its own, a line of length L with one end still and the other open sounds `wave.speed / L`, and odd multiples of that.
 - **Ends.** The battery's end is held still. Outputs, dead ends and the free ends of separate paths are open. At a point where lines meet, the wave has the same height on every line, and what flows in flows out.
 - **Glyphs** are points on the wave that draw it toward their note. A glyph adds `glyph.strength × size × k² × sin(2π × detune)` to the balance at its point, where detune is how far the pitch is from the nearest octave of the glyph's note, as a fraction of an octave (−½ to ½). Above its note it acts like a weight and below like a spring, so vibrations are drawn toward the note. The tritone is where it pushes away.
 - **The hum's link across gaps.** Any two sample points within `link.reach` of each other are joined like a spring, with strength `link.strength × (1/d^link.fade − 1/link.reach^link.fade)`. The only exception is two points on the same piece that are already closer than `link.reach` along the lines. The link also stiffens the lines it joins, so a nearby line changes a formula even when it barely moves. This is kept on purpose: layout matters.
-- **One solve.** The whole sheet is one set of equations, and lines are sampled every `sample.spacing` to place the links. A frequency is a vibration (mode) of the formula when the equations have a solution there. One scan over the `search.rangeCents` either side of A4, in `search.steps` steps, plus bisection, finds every mode. There is no back-and-forth.
+- **One solve.** The whole sheet is one set of equations, and lines are sampled every `sample.spacing` to place the links. A frequency is a vibration (mode) of the formula when the equations have a solution there. One scan from `search.lowCents` to `search.highCents` (by default the whole piano, A0 to C8), in `search.steps` steps evenly spaced in pitch, plus bisection, finds every mode. There is no back-and-forth.
 
 ## What each piece sounds
 
 - Each piece sounds one vibration, so separate paths can sound different notes. That is how one battery makes a chord.
+- **No pitch from floating.** A separate path is open at both ends, so it can also move as a whole. That motion gives it no pitch: for a separate path, its mean height along its length is taken out before share and hold are worked out, so only the rest of its motion counts. The battery's piece is held at the battery and is left as it is. (Without this, a path moving as a whole held every glyph fully and always won, landing on a low octave of its glyphs' note. Agreed with the user.)
 - **Drive.** How hard the battery pumps a mode: (its slope at the battery ÷ k)² ÷ its total energy. A mode with less than `drive.undriven` of the best drive can power nothing.
 - **Strength** of a mode for a piece is share × hold:
   - share is the fraction of the mode's energy in this piece;
@@ -44,4 +46,5 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - Which chord makes which effect
 - Correction patterns
 - Change over time (everything is a steady state)
+- Batteries that affect each other
 - 3D positions

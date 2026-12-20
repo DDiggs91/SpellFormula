@@ -91,6 +91,9 @@ function drawNode(svg: SVGSVGElement, n: FormulaNode, res: GlyphResult | undefin
     case "battery":
       g.append(s("rect", { x: sx - 18, y: sy - 12, width: 36, height: 24, rx: 4 }), s("text", { x: sx, y: sy }, "BAT"),
         s("title", {}, `Battery ${n.id}`));
+      if (state.formula.nodes.filter((other) => other.kind === "battery").length > 1) {
+        g.append(s("text", { x: sx - 18, y: sy - 34, class: "battery-id" }, n.id));
+      }
       break;
     case "output":
       g.append(s("rect", { x: sx - 13, y: sy - 8, width: 26, height: 16, rx: 8 }), s("text", { x: sx, y: sy }, "OUT"),

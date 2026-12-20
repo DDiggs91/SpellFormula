@@ -32,10 +32,18 @@ public final class Simulator {
     /** A share of energy below this is rounding noise (a piece no link reaches), not a vibration. */
     private static final double NOISE = 1e-12;
 
+    /** Slack on distances along lines, so points exactly at the reach count the same wherever the formula sits. */
+    private static final double ROUNDING = 1e-9;
+
     private Simulator() {}
 
     public static Report simulate(Formula formula, Physics p) {
-        return new Model(formula, p).solve();
+        return simulate(formula, p, 0);
+    }
+
+    /** The same, numbering the pieces from firstPiece, for a formula that is one circuit of a larger board. */
+    public static Report simulate(Formula formula, Physics p, int firstPiece) {
+        return new Model(formula, p).solve(firstPiece);
     }
 
     // ------------------------------------------------------------------ the model
@@ -83,9 +91,12 @@ public final class Simulator {
             undriven = p.get("drive.undriven");
             steps = Math.max(10, (int) Math.round(p.get("search.steps")));
             candidates = Math.max(1, (int) Math.round(p.get("report.candidates")));
-            double range = p.get("search.rangeCents");
-            kLo = Math.PI * Note.A4_HZ * Math.pow(2, -range / 1200) / (2 * speed);
-            kHi = Math.PI * Note.A4_HZ * Math.pow(2, range / 1200) / (2 * speed);
+            double low = p.get("search.lowCents"), high = p.get("search.highCents");
+            if (!(low < high)) {
+                throw new IllegalArgumentException("search.lowCents must be below search.highCents");
+            }
+            kLo = Math.PI * Note.hz(low) / (2 * speed);
+            kHi = Math.PI * Note.hz(high) / (2 * speed);
             nodePoint = new int[f.nodes().size()];
             nodePiece = new int[f.nodes().size()];
             linePoints = new int[f.lines().size()][];
@@ -317,7 +328,7 @@ public final class Simulator {
                 }
                 double[] pi = pos.get(i);
                 for (int j = 0; j < n; j++) {
-                    if (j == i || along[j] < reach) {
+                    if (j == i || along[j] < reach - ROUNDING) {
                         continue;
                     }
                     double gap = Math.hypot(pos.get(j)[0] - pi[0], pos.get(j)[1] - pi[1]);
@@ -441,7 +452,7 @@ public final class Simulator {
             double[] ks = new double[steps + 1];
             int[] counts = new int[steps + 1];
             for (int i = 0; i <= steps; i++) {
-                ks[i] = i == steps ? kHi : kLo + (kHi - kLo) * i / steps;
+                ks[i] = i == steps ? kHi : kLo * Math.pow(kHi / kLo, (double) i / steps);
             }
             // Every frequency is independent, so the scan and the bisections run in parallel.
             java.util.stream.IntStream.rangeClosed(0, steps).parallel().forEach(i -> counts[i] = count(ks[i]));
@@ -512,7 +523,7 @@ public final class Simulator {
 
         record Option(Shape shape, double cents, double strength, double share, double hold, double drive) {}
 
-        Report solve() {
+        Report solve(int firstPiece) {
             List<String> notes = new ArrayList<>();
             List<Shape> shapes = new ArrayList<>();
             if (size > 0 && firstPoint >= 0) {
@@ -524,6 +535,16 @@ public final class Simulator {
                     }
                     for (double[] kept : basis) {
                         double[] u = fine(k, kept);
+                        double total = 0;
+                        for (int li = 0; li < linePoints.length; li++) {
+                            int[] pts = linePoints[li];
+                            for (int s = 0; s + 1 < pts.length; s++) {
+                                total += lineStep[li] * (sq(u[pts[s]]) + sq(u[pts[s + 1]])) / 2;
+                            }
+                        }
+                        if (!(total > 0)) continue;
+                        double slope = k * u[firstPoint] / Math.sin(k * firstStep);
+                        u = withoutBounce(u);
                         double[] energy = new double[pieces];
                         for (int li = 0; li < linePoints.length; li++) {
                             int[] pts = linePoints[li];
@@ -531,9 +552,6 @@ public final class Simulator {
                                 energy[pointPiece.get(pts[s])] += lineStep[li] * (sq(u[pts[s]]) + sq(u[pts[s + 1]])) / 2;
                             }
                         }
-                        double total = Arrays.stream(energy).sum();
-                        if (!(total > 0)) continue;
-                        double slope = k * u[firstPoint] / Math.sin(k * firstStep);
                         shapes.add(new Shape(k, kept, u, energy, total, slope * slope / (k * k * total)));
                     }
                 }
@@ -584,20 +602,20 @@ public final class Simulator {
                         Note.hz(o.cents), o.cents, Note.name(o.cents), o.cents - Note.nearest(o.cents).nearestOctave(o.cents),
                         o.strength, o.share, o.hold, o.drive, o.drive * o.share)).toList();
                 if (list.isEmpty()) {
-                    pieceResults.add(new PieceResult(c, c == 0, true, null, null, null, null, null, null, null,
+                    pieceResults.add(new PieceResult(firstPiece + c, f.battery().id(), c == 0, true, null, null, null, null, null, null, null,
                             glyphCount, outputCount, list));
                     boolean onLine = c == 0 ? firstPoint >= 0
                             : java.util.stream.IntStream.range(0, f.nodes().size()).anyMatch(i -> nodePiece[i] == piece && nodePoint[i] >= 0);
                     notes.add(c == 0
                             ? (onLine ? "The battery's piece is silent: no vibration in range." : "The battery feeds no line, so nothing vibrates.")
-                            : "Separate path " + c + (onLine ? " is silent: no vibration the battery drives reaches it."
+                            : "Separate path " + (firstPiece + c) + (onLine ? " is silent: no vibration the battery drives reaches it."
                                     : " is not on any line, so it cannot vibrate."));
                 } else {
                     Candidate best = list.getFirst();
-                    pieceResults.add(new PieceResult(c, c == 0, false, best.hz(), best.cents(), best.note(), best.centsOff(),
+                    pieceResults.add(new PieceResult(firstPiece + c, f.battery().id(), c == 0, false, best.hz(), best.cents(), best.note(), best.centsOff(),
                             best.loudness(), best.share(), best.strength(), glyphCount, outputCount, list));
                     if (list.size() > 1 && list.get(1).strength() > 0.9 * best.strength()) {
-                        notes.add((c == 0 ? "The battery's piece" : "Separate path " + c) + " is a close call: "
+                        notes.add((c == 0 ? "The battery's piece" : "Separate path " + (firstPiece + c)) + " is a close call: "
                                 + String.format("%.1f Hz has strength %.3f against %.3f for %.1f Hz", list.get(1).hz(),
                                         list.get(1).strength(), best.strength(), best.hz())
                                 + ", so a small change could flip it.");
@@ -661,14 +679,14 @@ public final class Simulator {
                 Node node = f.nodes().get(i);
                 if (!node.isGlyph()) continue;
                 glyphResults.add(new GlyphResult(node.id(), node.type().symbol(), node.type().note().label(), node.size(),
-                        nodePiece[i], influence[i], detune[i], glyphPush[i]));
+                        firstPiece + nodePiece[i], influence[i], detune[i], glyphPush[i]));
             }
             List<LineResult> lineResults = new ArrayList<>();
             for (int li = 0; li < f.lines().size(); li++) {
                 Line l = f.lines().get(li);
                 double[] a = at(l.from()), b = at(l.to());
                 lineResults.add(new LineResult(idOf(l.from()), idOf(l.to()), Math.hypot(b[0] - a[0], b[1] - a[1]),
-                        pointPiece.get(linePoints[li][0]), linePush[li], waves.get(li)));
+                        firstPiece + pointPiece.get(linePoints[li][0]), linePush[li], waves.get(li)));
             }
             notes.add("Not modelled in this version: mana flow, wear and lifetimes (no rule yet for how mana splits at a"
                     + " junction), and which chord makes which effect.");
@@ -676,6 +694,30 @@ public final class Simulator {
             PieceResult main = pieceResults.getFirst();
             return new Report(main.silent(), main.hz(), main.cents(), main.note(), main.centsOff(), pieceResults,
                     glyphResults, lineResults, notes);
+        }
+
+        /**
+         * What each piece is heard to do in a vibration. A separate path floats free, so moving as a whole (its
+         * mean displacement along its length) gives it no pitch: only the rest of its motion counts. The battery's
+         * piece is held at the battery, so it is left as it is.
+         */
+        double[] withoutBounce(double[] u) {
+            double[] sum = new double[pieces];
+            double[] length = new double[pieces];
+            for (int li = 0; li < linePoints.length; li++) {
+                int[] pts = linePoints[li];
+                int c = pointPiece.get(pts[0]);
+                for (int s = 0; s + 1 < pts.length; s++) {
+                    sum[c] += lineStep[li] * (u[pts[s]] + u[pts[s + 1]]) / 2;
+                    length[c] += lineStep[li];
+                }
+            }
+            double[] heard = u.clone();
+            for (int i = 0; i < heard.length; i++) {
+                int c = pointPiece.get(i);
+                if (c != 0 && length[c] > 0) heard[i] -= sum[c] / length[c];
+            }
+            return heard;
         }
 
         double peak(double[] u, int piece) {

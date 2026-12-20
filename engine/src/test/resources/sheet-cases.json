@@ -64,19 +64,29 @@
       {
         "candidates": [
           {
-            "cents": -83.268272,
-            "strength": 0.428751855,
-            "loudness": 0.1761454
+            "cents": -2340.364012,
+            "strength": 0.989407487,
+            "loudness": 0.4715276
           },
           {
-            "cents": 257.579307,
-            "strength": 0.190431239,
-            "loudness": 0.1831993
+            "cents": 1193.703658,
+            "strength": 0.939349242,
+            "loudness": 0.4383704
           },
           {
-            "cents": 603.639190,
-            "strength": 0.000090687,
-            "loudness": 0.3974337
+            "cents": 3609.328299,
+            "strength": 0.904257208,
+            "loudness": 0.2599877
+          },
+          {
+            "cents": 2428.425394,
+            "strength": 0.613911769,
+            "loudness": 0.2913078
+          },
+          {
+            "cents": -1498.220843,
+            "strength": 0.452571567,
+            "loudness": 0.1862269
           }
         ]
       }
@@ -147,19 +157,29 @@
       {
         "candidates": [
           {
-            "cents": 334.024062,
-            "strength": 0.430848286,
-            "loudness": 0.2654432
+            "cents": -2198.005382,
+            "strength": 1.00052209,
+            "loudness": 0.4024106
           },
           {
-            "cents": 43.334921,
-            "strength": 0.214180293,
-            "loudness": 0.08491180
+            "cents": 3788.19352,
+            "strength": 0.858413832,
+            "loudness": 0.2120035
           },
           {
-            "cents": -465.587847,
-            "strength": 0.032777044,
-            "loudness": 0.6447090
+            "cents": 1455.556927,
+            "strength": 0.809266666,
+            "loudness": 0.2049505
+          },
+          {
+            "cents": -756.727944,
+            "strength": 0.778268788,
+            "loudness": 1.156355
+          },
+          {
+            "cents": 2569.056259,
+            "strength": 0.546280176,
+            "loudness": 0.2469268
           }
         ]
       }
@@ -231,18 +251,28 @@
         "candidates": [
           {
             "cents": 3.793634,
-            "strength": 1.016004944,
+            "strength": 1.01600494,
             "loudness": 0.2943934
           },
           {
-            "cents": 381.102164,
-            "strength": 0.079945103,
-            "loudness": 0.09618431
+            "cents": -2524.482007,
+            "strength": 0.887723425,
+            "loudness": 0.2252229
           },
           {
-            "cents": 606.635478,
-            "strength": 0.000300451,
-            "loudness": 0.2825407
+            "cents": -1074.961312,
+            "strength": 0.843765751,
+            "loudness": 0.5309278
+          },
+          {
+            "cents": 1146.978563,
+            "strength": 0.784318322,
+            "loudness": 0.3790199
+          },
+          {
+            "cents": 3618.987777,
+            "strength": 0.615376083,
+            "loudness": 0.1462873
           }
         ]
       }
@@ -313,19 +343,29 @@
       {
         "candidates": [
           {
-            "cents": -20.171887,
-            "strength": 0.312625413,
-            "loudness": 0.1883339
+            "cents": -2210.992133,
+            "strength": 0.996357424,
+            "loudness": 0.487072
           },
           {
-            "cents": 270.583870,
-            "strength": 0.202236216,
-            "loudness": 0.1600059
+            "cents": 3792.690815,
+            "strength": 0.73714092,
+            "loudness": 0.01390753
           },
           {
-            "cents": 603.661205,
-            "strength": 0.000108201,
-            "loudness": 0.3943968
+            "cents": 1448.483348,
+            "strength": 0.71649676,
+            "loudness": 0.05949148
+          },
+          {
+            "cents": 1218.251082,
+            "strength": 0.483630424,
+            "loudness": 0.3735757
+          },
+          {
+            "cents": 3581.295957,
+            "strength": 0.327741099,
+            "loudness": 0.9906121
           }
         ]
       }
@@ -396,19 +436,29 @@
       {
         "candidates": [
           {
+            "cents": -1010.963849,
+            "strength": 1.19416764,
+            "loudness": 0.5821531
+          },
+          {
+            "cents": -2412.140546,
+            "strength": 0.736678515,
+            "loudness": 0.2348591
+          },
+          {
+            "cents": 1154.72527,
+            "strength": 0.692864331,
+            "loudness": 0.4169877
+          },
+          {
+            "cents": 3781.714466,
+            "strength": 0.560130771,
+            "loudness": 0.01550854
+          },
+          {
             "cents": 36.864866,
             "strength": 0.448309817,
-            "loudness": 0.2442620
-          },
-          {
-            "cents": 382.072598,
-            "strength": 0.089229673,
-            "loudness": 0.09576960
-          },
-          {
-            "cents": 606.685205,
-            "strength": 0.000323194,
-            "loudness": 0.2804739
+            "loudness": 0.244262
           }
         ]
       }
@@ -479,19 +529,29 @@
       {
         "candidates": [
           {
-            "cents": 331.565558,
-            "strength": 0.426366890,
-            "loudness": 0.2814526
+            "cents": -2328.4658,
+            "strength": 0.956448949,
+            "loudness": 0.3954261
           },
           {
-            "cents": -41.640942,
-            "strength": 0.302668754,
-            "loudness": 0.09647208
+            "cents": 3604.293163,
+            "strength": 0.789672234,
+            "loudness": 0.02343959
           },
           {
-            "cents": -587.012403,
-            "strength": 0.204526616,
-            "loudness": 0.8083262
+            "cents": -739.886137,
+            "strength": 0.63784214,
+            "loudness": 1.123553
+          },
+          {
+            "cents": 1271.460491,
+            "strength": 0.622861077,
+            "loudness": 0.2631926
+          },
+          {
+            "cents": 1387.224886,
+            "strength": 0.468346992,
+            "loudness": 0.5829894
           }
         ]
       }
@@ -562,14 +622,29 @@
       {
         "candidates": [
           {
-            "cents": 101.767619,
-            "strength": 0.430490012,
-            "loudness": 0.1418434
+            "cents": -2521.090552,
+            "strength": 0.866062592,
+            "loudness": 0.2113624
           },
           {
-            "cents": 389.552621,
-            "strength": 0.226907777,
-            "loudness": 0.1077430
+            "cents": 3614.085719,
+            "strength": 0.791177836,
+            "loudness": 0.02312397
+          },
+          {
+            "cents": 1323.935723,
+            "strength": 0.624857694,
+            "loudness": 0.5018031
+          },
+          {
+            "cents": -1007.162232,
+            "strength": 0.563237269,
+            "loudness": 0.3191994
+          },
+          {
+            "cents": 1217.816169,
+            "strength": 0.516990637,
+            "loudness": 0.1007147
           }
         ]
       }
@@ -640,24 +715,29 @@
       {
         "candidates": [
           {
-            "cents": -48.416306,
-            "strength": 0.760774348,
-            "loudness": 0.1472163
+            "cents": -2365.102161,
+            "strength": 2.01517402,
+            "loudness": 0.4847317
           },
           {
-            "cents": 171.102465,
-            "strength": 0.268924598,
-            "loudness": 0.1002748
+            "cents": 1196.380779,
+            "strength": 1.8599932,
+            "loudness": 0.4442516
           },
           {
-            "cents": -675.563997,
-            "strength": 0.092557771,
-            "loudness": 0.9994427
+            "cents": -1015.416044,
+            "strength": 1.83227521,
+            "loudness": 1.748159
           },
           {
-            "cents": 601.411772,
-            "strength": 0.000027306,
-            "loudness": 0.3980625
+            "cents": 3605.326711,
+            "strength": 1.77792491,
+            "loudness": 0.2439138
+          },
+          {
+            "cents": -1322.240416,
+            "strength": 1.54551505,
+            "loudness": 0.1532561
           }
         ]
       }
@@ -728,24 +808,29 @@
       {
         "candidates": [
           {
-            "cents": -62.982694,
-            "strength": 0.566347930,
-            "loudness": 0.1358130
+            "cents": -995.949767,
+            "strength": 1.71517023,
+            "loudness": 1.629501
           },
           {
-            "cents": 183.423275,
-            "strength": 0.228611846,
-            "loudness": 0.08314579
+            "cents": 1195.810802,
+            "strength": 1.57620217,
+            "loudness": 0.4464351
           },
           {
-            "cents": -689.025201,
-            "strength": 0.123760785,
-            "loudness": 1.023142
+            "cents": -2344.177068,
+            "strength": 1.09619535,
+            "loudness": 0.4970847
           },
           {
-            "cents": 601.411815,
-            "strength": 0.000027307,
-            "loudness": 0.3980431
+            "cents": 2417.731964,
+            "strength": 0.993925874,
+            "loudness": 0.2402856
+          },
+          {
+            "cents": 3608.703613,
+            "strength": 0.942722133,
+            "loudness": 0.1899555
           }
         ]
       }
@@ -816,24 +901,29 @@
       {
         "candidates": [
           {
-            "cents": -13.955983,
-            "strength": 0.467523545,
-            "loudness": 0.1791155
+            "cents": -958.445871,
+            "strength": 1.91956952,
+            "loudness": 1.250829
           },
           {
-            "cents": 207.346123,
-            "strength": 0.237316631,
-            "loudness": 0.05782207
+            "cents": -2225.195434,
+            "strength": 1.13336773,
+            "loudness": 0.5848896
           },
           {
-            "cents": -668.749743,
-            "strength": 0.139665105,
-            "loudness": 0.9744592
+            "cents": 1211.603927,
+            "strength": 0.857793483,
+            "loudness": 0.3497063
           },
           {
-            "cents": 601.416874,
-            "strength": 0.000038814,
-            "loudness": 0.3957193
+            "cents": 3792.221493,
+            "strength": 0.736905344,
+            "loudness": 0.003084397
+          },
+          {
+            "cents": 1445.443796,
+            "strength": 0.708536972,
+            "loudness": 0.02096119
           }
         ]
       }
@@ -904,24 +994,29 @@
       {
         "candidates": [
           {
-            "cents": 34.366465,
-            "strength": 0.700647896,
-            "loudness": 0.2306788
+            "cents": -968.010123,
+            "strength": 2.46693177,
+            "loudness": 1.347043
           },
           {
-            "cents": 206.224921,
-            "strength": 0.326248068,
-            "loudness": 0.05880232
+            "cents": -2215.644581,
+            "strength": 2.04086142,
+            "loudness": 0.5922401
           },
           {
-            "cents": -649.585262,
-            "strength": 0.094523597,
-            "loudness": 0.8641971
+            "cents": 2411.468185,
+            "strength": 1.53636162,
+            "loudness": 0.3801822
           },
           {
-            "cents": 601.422052,
-            "strength": 0.000050363,
-            "loudness": 0.3933377
+            "cents": -1195.062177,
+            "strength": 1.50959007,
+            "loudness": 0.3243662
+          },
+          {
+            "cents": 3795.574732,
+            "strength": 1.43763962,
+            "loudness": 0.002782709
           }
         ]
       }
@@ -993,18 +1088,28 @@
         "candidates": [
           {
             "cents": 2.532547,
-            "strength": 1.770459610,
+            "strength": 1.77045961,
             "loudness": 0.2925952
           },
           {
-            "cents": 299.760159,
-            "strength": 0.172559049,
-            "loudness": 0.1562109
+            "cents": 1163.265908,
+            "strength": 1.26249935,
+            "loudness": 0.3770395
           },
           {
-            "cents": 606.620427,
-            "strength": 0.000299920,
-            "loudness": 0.2831669
+            "cents": 2380.706101,
+            "strength": 0.94063025,
+            "loudness": 0.1313742
+          },
+          {
+            "cents": 2434.143048,
+            "strength": 0.570314552,
+            "loudness": 0.211528
+          },
+          {
+            "cents": -2570.12917,
+            "strength": 0.462955176,
+            "loudness": 0.1992301
           }
         ]
       }
@@ -1103,24 +1208,29 @@
       {
         "candidates": [
           {
+            "cents": -1161.631662,
+            "strength": 1.69058495,
+            "loudness": 0.03362819
+          },
+          {
+            "cents": -2501.017355,
+            "strength": 1.5867599,
+            "loudness": 0.2527331
+          },
+          {
+            "cents": 3595.658665,
+            "strength": 1.45420694,
+            "loudness": 0.02467722
+          },
+          {
+            "cents": 1194.547974,
+            "strength": 1.39863844,
+            "loudness": 0.4311762
+          },
+          {
             "cents": -52.298635,
-            "strength": 1.335985814,
+            "strength": 1.33598581,
             "loudness": 0.2488554
-          },
-          {
-            "cents": 93.017450,
-            "strength": 1.276110083,
-            "loudness": 0.3092502
-          },
-          {
-            "cents": -255.475388,
-            "strength": 0.241827593,
-            "loudness": 0.01878113
-          },
-          {
-            "cents": -455.886369,
-            "strength": 0.080762390,
-            "loudness": 0.03064848
           }
         ]
       }
@@ -1234,29 +1344,29 @@
       {
         "candidates": [
           {
+            "cents": -2546.398102,
+            "strength": 2.10746156,
+            "loudness": 0.2100249
+          },
+          {
+            "cents": -3390.406459,
+            "strength": 2.04291379,
+            "loudness": 0.531215
+          },
+          {
+            "cents": 1212.718134,
+            "strength": 1.92679547,
+            "loudness": 1.656972e-9
+          },
+          {
+            "cents": -1106.265754,
+            "strength": 1.88039952,
+            "loudness": 1.655186e-8
+          },
+          {
             "cents": 96.694103,
-            "strength": 1.627722289,
+            "strength": 1.62772229,
             "loudness": 0.2451863
-          },
-          {
-            "cents": -77.191951,
-            "strength": 1.376349441,
-            "loudness": 7.274955E-9
-          },
-          {
-            "cents": -43.661485,
-            "strength": 1.012983257,
-            "loudness": 0.3402798
-          },
-          {
-            "cents": -293.094563,
-            "strength": 0.208278999,
-            "loudness": 0.009457329
-          },
-          {
-            "cents": -408.123378,
-            "strength": 0.114872655,
-            "loudness": 0.01253910
           }
         ]
       }
@@ -1396,29 +1506,29 @@
       {
         "candidates": [
           {
+            "cents": -3459.775581,
+            "strength": 2.62990851,
+            "loudness": 0.4427432
+          },
+          {
+            "cents": -2655.214249,
+            "strength": 1.80183715,
+            "loudness": 0.1820635
+          },
+          {
+            "cents": 3617.486406,
+            "strength": 1.59593923,
+            "loudness": 0.1013899
+          },
+          {
+            "cents": -1184.57939,
+            "strength": 1.23106552,
+            "loudness": 4.627597e-7
+          },
+          {
             "cents": 49.976658,
-            "strength": 1.164489908,
+            "strength": 1.16448991,
             "loudness": 0.3533143
-          },
-          {
-            "cents": -138.100789,
-            "strength": 0.874044697,
-            "loudness": 0.09220466
-          },
-          {
-            "cents": -325.980666,
-            "strength": 0.280776872,
-            "loudness": 1.100312E-7
-          },
-          {
-            "cents": -362.555668,
-            "strength": 0.230915308,
-            "loudness": 1.212635E-7
-          },
-          {
-            "cents": 608.639471,
-            "strength": 5.40E-7,
-            "loudness": 3.510571E-8
           }
         ]
       }
@@ -1489,19 +1599,29 @@
       {
         "candidates": [
           {
-            "cents": 7.723590,
-            "strength": 0.221882865,
-            "loudness": 0.2931240
+            "cents": -1106.083974,
+            "strength": 1.47977829,
+            "loudness": 0.2965052
           },
           {
-            "cents": 315.647988,
-            "strength": 0.208243761,
-            "loudness": 0.2920613
+            "cents": -2496.785372,
+            "strength": 1.24038492,
+            "loudness": 0.218213
           },
           {
-            "cents": 606.624171,
-            "strength": 0.000300259,
-            "loudness": 0.2835587
+            "cents": 3613.284946,
+            "strength": 1.22852894,
+            "loudness": 0.1671152
+          },
+          {
+            "cents": 3591.310515,
+            "strength": 1.0815845,
+            "loudness": 0.2420376
+          },
+          {
+            "cents": 1253.131723,
+            "strength": 0.720970649,
+            "loudness": 0.4153183
           }
         ]
       }
@@ -1598,58 +1718,58 @@
       {
         "candidates": [
           {
-            "cents": -222.524157,
-            "strength": 0.193447450,
-            "loudness": 0.3992068
+            "cents": 3614.164024,
+            "strength": 1.17050073,
+            "loudness": 0.1606772
           },
           {
-            "cents": -55.174104,
-            "strength": 0.179369784,
-            "loudness": 0.03882608
+            "cents": 3592.274364,
+            "strength": 1.142342,
+            "loudness": 0.2492898
           },
           {
-            "cents": 126.622427,
-            "strength": 0.142837802,
-            "loudness": 0.4201691
+            "cents": -1015.460829,
+            "strength": 0.909596047,
+            "loudness": 0.1577027
           },
           {
-            "cents": 33.272698,
-            "strength": 0.016727286,
-            "loudness": 0.008314218
+            "cents": -2516.957166,
+            "strength": 0.859457072,
+            "loudness": 0.1407649
           },
           {
-            "cents": -609.121394,
-            "strength": 0.000605673,
-            "loudness": 0.2276928
+            "cents": -3399.724134,
+            "strength": 0.718340854,
+            "loudness": 0.3464186
           }
         ]
       },
       {
         "candidates": [
           {
+            "cents": 1201.379345,
+            "strength": 1.97948007,
+            "loudness": 0.002146163
+          },
+          {
             "cents": 33.272698,
-            "strength": 1.620416183,
-            "loudness": 0.05375597
+            "strength": 1.6627734,
+            "loudness": 0.05373095
           },
           {
-            "cents": -55.174104,
-            "strength": 0.485213463,
-            "loudness": 0.04142646
+            "cents": 2392.387397,
+            "strength": 1.6126911,
+            "loudness": 1.947812e-7
           },
           {
-            "cents": 640.669910,
-            "strength": 0.014051887,
-            "loudness": 0.01899989
+            "cents": 3612.400413,
+            "strength": 1.13082037,
+            "loudness": 5.443194e-7
           },
           {
-            "cents": 126.622427,
-            "strength": 0.012516627,
-            "loudness": 0.003846221
-          },
-          {
-            "cents": -222.524157,
-            "strength": 0.010573859,
-            "loudness": 0.01403842
+            "cents": 3588.694837,
+            "strength": 1.04084199,
+            "loudness": 3.222706e-7
           }
         ]
       }
@@ -1746,29 +1866,29 @@
       {
         "candidates": [
           {
-            "cents": -290.162736,
-            "strength": 0.250257348,
-            "loudness": 0.3197485
+            "cents": -1055.983645,
+            "strength": 1.23913928,
+            "loudness": 0.2752385
           },
           {
-            "cents": 50.959934,
-            "strength": 0.167039666,
-            "loudness": 0.3278555
+            "cents": 3613.558399,
+            "strength": 1.2120751,
+            "loudness": 0.1651758
           },
           {
-            "cents": 355.382493,
-            "strength": 0.141458313,
-            "loudness": 0.2201827
+            "cents": 3591.619876,
+            "strength": 1.09907999,
+            "loudness": 0.2441499
           },
           {
-            "cents": -517.069672,
-            "strength": 0.042798036,
-            "loudness": 0.3041561
+            "cents": -2533.062549,
+            "strength": 0.757395626,
+            "loudness": 0.110727
           },
           {
-            "cents": 571.142322,
-            "strength": 0.005336833,
-            "loudness": 0.2820814
+            "cents": -3449.222618,
+            "strength": 0.7068134,
+            "loudness": 0.2599942
           }
         ]
       },
@@ -1776,28 +1896,28 @@
         "candidates": [
           {
             "cents": 4.764027,
-            "strength": 1.960172973,
-            "loudness": 0.003541254
+            "strength": 1.96633198,
+            "loudness": 0.003540633
           },
           {
-            "cents": 679.377841,
-            "strength": 0.040520881,
-            "loudness": 0.001647288
+            "cents": 1193.432247,
+            "strength": 1.70934449,
+            "loudness": 0.00000689136
           },
           {
-            "cents": 355.382493,
-            "strength": 0.012010412,
-            "loudness": 0.01708134
+            "cents": 2390.178422,
+            "strength": 1.49919917,
+            "loudness": 9.853454e-9
           },
           {
-            "cents": -290.162736,
-            "strength": 0.006840995,
-            "loudness": 0.009558742
+            "cents": 3611.651819,
+            "strength": 1.19272271,
+            "loudness": 1.148118e-8
           },
           {
-            "cents": 50.959934,
-            "strength": 0.001156943,
-            "loudness": 0.0002151341
+            "cents": -964.180262,
+            "strength": 1.12414841,
+            "loudness": 0.0249018
           }
         ]
       }
@@ -1894,29 +2014,29 @@
       {
         "candidates": [
           {
-            "cents": -224.053063,
-            "strength": 0.188110701,
-            "loudness": 0.4017700
+            "cents": 3614.164019,
+            "strength": 1.17050563,
+            "loudness": 0.160678
           },
           {
-            "cents": 8.566415,
-            "strength": 0.162769099,
-            "loudness": 0.07398922
+            "cents": 3592.274362,
+            "strength": 1.14234143,
+            "loudness": 0.2492899
           },
           {
-            "cents": 155.730414,
-            "strength": 0.156522559,
-            "loudness": 0.3853920
+            "cents": -985.479615,
+            "strength": 1.08196148,
+            "loudness": 0.2105778
           },
           {
-            "cents": 440.425172,
-            "strength": 0.072359058,
-            "loudness": 0.1406440
+            "cents": -2458.515244,
+            "strength": 0.949413599,
+            "loudness": 0.1390035
           },
           {
-            "cents": -492.015470,
-            "strength": 0.040363954,
-            "loudness": 0.1522950
+            "cents": 1263.839183,
+            "strength": 0.649253882,
+            "loudness": 0.4344989
           }
         ]
       },
@@ -1924,28 +2044,28 @@
         "candidates": [
           {
             "cents": 210.927705,
-            "strength": 1.813983032,
-            "loudness": 0.003621497
+            "strength": 1.94073509,
+            "loudness": 0.003609001
           },
           {
-            "cents": 8.566415,
-            "strength": 0.131620006,
-            "loudness": 0.07524413
+            "cents": 2610.57279,
+            "strength": 1.80968825,
+            "loudness": 0.00000124809
           },
           {
-            "cents": 155.730414,
-            "strength": 0.122766883,
-            "loudness": 0.05154595
+            "cents": 3809.754274,
+            "strength": 1.46354387,
+            "loudness": 1.77219e-8
           },
           {
-            "cents": -610.315426,
-            "strength": 0.082485017,
-            "loudness": 0.01297837
+            "cents": 3788.569336,
+            "strength": 1.13769573,
+            "loudness": 1.513738e-8
           },
           {
-            "cents": 440.425172,
-            "strength": 0.060409083,
-            "loudness": 0.04433547
+            "cents": 1381.314215,
+            "strength": 1.12320528,
+            "loudness": 0.0001284774
           }
         ]
       }
@@ -2042,29 +2162,29 @@
       {
         "candidates": [
           {
-            "cents": 24.062701,
-            "strength": 0.198706774,
-            "loudness": 0.3055505
+            "cents": -1085.934408,
+            "strength": 1.42330096,
+            "loudness": 0.2885934
           },
           {
-            "cents": 330.385124,
-            "strength": 0.179178228,
-            "loudness": 0.2626047
+            "cents": 3613.386981,
+            "strength": 1.22252971,
+            "loudness": 0.1663939
           },
           {
-            "cents": -369.431318,
-            "strength": 0.163962993,
-            "loudness": 0.3663539
+            "cents": 3591.426641,
+            "strength": 1.08798977,
+            "loudness": 0.2428159
           },
           {
-            "cents": -437.676679,
-            "strength": 0.115379654,
-            "loudness": 0.3395161
+            "cents": -2243.075025,
+            "strength": 0.741609212,
+            "loudness": 0.06506892
           },
           {
-            "cents": -4.618962,
-            "strength": 0.000638678,
-            "loudness": 9.126432E-8
+            "cents": 1254.614243,
+            "strength": 0.707886203,
+            "loudness": 0.418078
           }
         ]
       },
@@ -2072,28 +2192,28 @@
         "candidates": [
           {
             "cents": -4.618962,
-            "strength": 1.988404864,
-            "loudness": 0.0001297330
+            "strength": 1.99137245,
+            "loudness": 0.0001297285
           },
           {
-            "cents": -698.879259,
-            "strength": 0.128690079,
-            "loudness": 0.0007821613
+            "cents": 1190.939238,
+            "strength": 1.60547799,
+            "loudness": 2.193926e-9
           },
           {
-            "cents": 698.092238,
-            "strength": 0.050688200,
-            "loudness": 0.0001538736
+            "cents": -1001.671138,
+            "strength": 1.47639843,
+            "loudness": 0.003487735
           },
           {
-            "cents": 330.385124,
-            "strength": 0.004879635,
-            "loudness": 0.007025846
+            "cents": 2389.491084,
+            "strength": 1.46480427,
+            "loudness": 9.401558e-11
           },
           {
-            "cents": 24.062701,
-            "strength": 0.000114263,
-            "loudness": 0.00002469982
+            "cents": 3611.432238,
+            "strength": 1.2115148,
+            "loudness": 1.13692e-9
           }
         ]
       }
@@ -2190,29 +2310,29 @@
       {
         "candidates": [
           {
-            "cents": 12.359268,
-            "strength": 0.215494890,
-            "loudness": 0.2966850
+            "cents": -1100.494651,
+            "strength": 1.46718517,
+            "loudness": 0.2952346
           },
           {
-            "cents": 319.990324,
-            "strength": 0.198889953,
-            "loudness": 0.2838851
+            "cents": 3613.314727,
+            "strength": 1.22665479,
+            "loudness": 0.166895
           },
           {
-            "cents": 353.651999,
-            "strength": 0.000547795,
-            "loudness": 0.000005841715
+            "cents": -2424.456206,
+            "strength": 1.13550271,
+            "loudness": 0.1489869
           },
           {
-            "cents": 602.990129,
-            "strength": 0.000061208,
-            "loudness": 0.2842992
+            "cents": 3591.344231,
+            "strength": 1.08357077,
+            "loudness": 0.2422861
           },
           {
-            "cents": -687.508870,
-            "strength": 0.000057930,
-            "loudness": 8.109758E-8
+            "cents": 1253.528664,
+            "strength": 0.718051334,
+            "loudness": 0.4160761
           }
         ]
       },
@@ -2220,28 +2340,28 @@
         "candidates": [
           {
             "cents": -8.825055,
-            "strength": 1.991668191,
-            "loudness": 0.0001696660
+            "strength": 1.99168864,
+            "loudness": 0.0001696658
           },
           {
-            "cents": 353.651999,
-            "strength": 0.145663486,
-            "loudness": 0.001141160
+            "cents": -1015.1697,
+            "strength": 1.56331462,
+            "loudness": 0.0005135611
           },
           {
-            "cents": -687.508870,
-            "strength": 0.102831654,
-            "loudness": 0.0001227313
+            "cents": 1189.843149,
+            "strength": 1.56153736,
+            "loudness": 1.416622e-7
           },
           {
-            "cents": 459.826080,
-            "strength": 0.081471846,
-            "loudness": 0.00005522906
+            "cents": 2389.190546,
+            "strength": 1.44992358,
+            "loudness": 6.343476e-10
           },
           {
-            "cents": 319.990324,
-            "strength": 0.000931564,
-            "loudness": 0.001356214
+            "cents": 3611.338138,
+            "strength": 1.21966265,
+            "loudness": 3.56698e-10
           }
         ]
       }
@@ -2338,19 +2458,29 @@
       {
         "candidates": [
           {
-            "cents": 7.723590,
-            "strength": 0.221882865,
-            "loudness": 0.2931240
+            "cents": -1106.083974,
+            "strength": 1.47977829,
+            "loudness": 0.2965052
           },
           {
-            "cents": 315.647988,
-            "strength": 0.208243761,
-            "loudness": 0.2920613
+            "cents": -2496.785372,
+            "strength": 1.24038492,
+            "loudness": 0.218213
           },
           {
-            "cents": 606.624171,
-            "strength": 0.000300259,
-            "loudness": 0.2835587
+            "cents": 3613.284946,
+            "strength": 1.22852894,
+            "loudness": 0.1671152
+          },
+          {
+            "cents": 3591.310515,
+            "strength": 1.0815845,
+            "loudness": 0.2420376
+          },
+          {
+            "cents": 1253.131723,
+            "strength": 0.720970649,
+            "loudness": 0.4153183
           }
         ]
       },
