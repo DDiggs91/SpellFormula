@@ -59,5 +59,5 @@ mvn compile exec:java      # run the workbench at http://localhost:8080 (run fro
 - The provisional physics does not yet model induction, the chord→effect mapping, correcting patterns, branching or change over time.
 - Known issue: under the provisional rules, resonance always equals the pull-weighted mean of the target notes. Line and neighbour pulls change each glyph's strain but not the resonance (see the docs file).
 - There is no Bible test file for Law 2 (processing) yet.
-- The directory is not a git repository.
+- Git: the remote is https://github.com/DDiggs91/SpellFormula, a **SHA-256** repo. Clone or init it with `--object-format=sha256`. `target/` is ignored.
 - When the Bible or the physics changes, update this file, [docs/provisional-physics.md](docs/provisional-physics.md) and the setting comments in `config/physics.properties` to match.
