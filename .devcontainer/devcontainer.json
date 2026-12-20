@@ -12,7 +12,8 @@
     "source=spellformula-m2,target=/home/vscode/.m2,type=volume"
   ],
   // The new volume is owned by root, so hand it to the container user first.
-  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.m2 && mvn -B verify",
+  // numpy is for the Python prototypes in experiments/.
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.m2 && sudo apt-get update && sudo apt-get install -y python3-numpy && mvn -B verify",
   "customizations": {
     "vscode": {
       "extensions": ["vscjava.vscode-java-pack"]
