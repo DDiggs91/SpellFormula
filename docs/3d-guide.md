@@ -1,0 +1,52 @@
+# Guide: moving formulas into 3D
+
+A plan for formulas carved onto 3D objects: staves, cubes, spheres and two-sided plates. The schema already allows any 3D position (`position.z`). Today `FormulaFormat.checkBoard` refuses any z ≠ 0, and the simulator works in 2D. How the hum and lines behave on a curved or folded surface is physics, so each rule below is a question for the user.
+
+## Two ways to think about it
+
+1. **Formulas live on a surface.** Lines are carved into the object's skin: around a staff, over a cube's faces, across a sphere, on either side of a plate. Distances along the surface matter for lines. For the hum, it's a choice: through the material, or around the surface.
+2. **Formulas live in free space.** Points can float anywhere, as in a wire sculpture, and the object is only a mounting.
+
+Option 1 fits "carved" and the tablet look, and keeps things manageable. Option 2 is the more general case.
+
+## What changes in the simulation
+
+The simulator already handles lines as real lengths and links them by distance, so most of it generalises:
+
+- **Line length:** 3D distance, or distance along the surface for lines that bend over it.
+- **Hum distance:** 3D segment-to-segment distance (`BoardSimulator.distance` and the simulator's link code become 3D). The key rule to decide is whether the hum passes **through** the object:
+  - through a cube or a plate, linking opposite faces;
+  - only around the surface;
+  - weakened by the material, with a new setting for how much.
+- **Touching and crossing:** in 3D, lines rarely cross exactly, so the "closer than `link.touch`" check does the work.
+- **Circuits:** splitting into circuits by reach works unchanged in 3D.
+
+## Each shape, and the questions it raises
+
+| Shape | Natural formulas | Questions |
+|---|---|---|
+| **Staff** (cylinder) | Lines spiralling around it or running along it, rings of glyphs | Does a full ring, closing on itself, make a new kind of line with no ends? |
+| **Cube** | A formula per face, lines wrapping over edges | Does an edge bend the wave, or change it like a joint? Do faces link through the cube? |
+| **Sphere** | Great circles, bands, a formula covering the whole surface | Closed loops again; is there a "pole"? |
+| **Plate** (two-sided) | A formula on each side, linked through the plate | How much does thickness weaken the hum? Can a line pass through a hole to the other side? |
+
+**The big new idea is closed loops.** A ring has no still or open end, so it sounds n × speed / L and has no fundamental "end". Does a loop need a glyph or a joint to anchor it, or is it a special pattern in the world, such as a ward ring?
+
+## Steps
+
+1. **3D data, still flat physics.** Add a `surface` field to the schema, for example `{type: "plate" | "staff" | "cube" | "sphere", size...}`, and store points as positions on that surface, such as face plus (u, v), or angle plus height. The flat sheet becomes `plate` with one side. No physics changes in this step.
+2. **3D distances.** Make every length and distance 3D, and relax `checkBoard` to allow z. Re-run the reference cases, which must stay identical at z = 0, then add 3D cases.
+3. **Decide the hum-through-material rule** with the user, and add it with its setting.
+4. **Closed loops:** decide their rule, then support lines that end where they start.
+5. **UI:**
+   - 3D view: a Three.js or plain WebGL view of the object, with the tablet look carried over as carved grooves and runes on its material.
+   - Editing: keep editing in 2D by unfolding the surface (net of a cube, unrolled staff, map projection of a sphere, two sides of a plate side by side), and show the 3D result live. That's far easier than clicking in 3D.
+6. **Comparison boards and tests in 3D:** for example, a plate with formulas on both sides against the same formulas apart, and a ring against an open line of the same length.
+
+## Questions for the user
+
+1. Surface-carved formulas only, or free 3D wire formulas too?
+2. Does the hum pass through an object's material, and does the material matter (stone, wood, metal)?
+3. What should a closed loop do?
+4. Does an object's shape itself mean something, such as a staff focusing or a sphere radiating, or is it just a surface to carve on?
+5. Should one object be one circuit, or can an object hold several batteries out of each other's reach?
