@@ -11,7 +11,10 @@ Physics
     branch, flow in = flow out.
   - A glyph draws the wave toward its note (weight above its note, spring below), scaled by size.
   - The hum links any two points that are near each other but not already close along the same
-    line, like a spring between them: strength LINK x (1/d^2 - 1/REACH^2), zero beyond REACH.
+    line, like a spring between them: strength LINK x (1/d^FADE - 1/REACH^FADE), zero beyond
+    REACH. Pairs on the same piece closer than REACH along the line are not linked (the line
+    already joins them). The link also stiffens the lines it joins, so a nearby line changes a
+    formula even when it barely moves: kept on purpose.
     Points closer than TOUCH that are not neighbours along a line count as touching, which is not
     allowed (lines may meet only at junctions).
   - Everything is one set of equations. A frequency is a vibration (mode) of the formula if the
@@ -29,6 +32,8 @@ Which vibration each piece sounds
   loudness  drive x share for the chosen mode: how much the battery pumps into this piece.
   Drive decides whether a piece is powered and how loud it is, not its pitch: weighting the choice
   by drive was tried and rejected, because the modes glyphs hold well tend to be weakly driven.
+  The run lists each piece's top TOP candidates by strength (share x hold); * marks the one it
+  sounds. Close strengths mean a small change can flip the piece to another pitch.
   Every output on a piece sounds that piece's vibration. Different pieces can sound different
   vibrations: that is how one battery makes a chord.
 
@@ -51,8 +56,9 @@ F = 620.0        # wave speed (see standing_wave.py)
 MU = 1.5         # glyph strength
 SMALL, LARGE = 1.0, 2.0
 RANGE = 700.0    # cents either side of A4 to search
-LINK = 0.1       # strength of the hum's link across gaps
-REACH = 3.0      # distance beyond which the link is zero
+LINK = 0.3       # strength of the hum's link across gaps
+REACH = 5.0      # distance beyond which the link is zero (also: points closer than this along a line are not linked)
+FADE = 2.0       # the link fades as 1/d^FADE (minus its value at REACH, so it reaches zero smoothly)
 TOUCH = 0.25     # points closer than this (and not neighbours along a line) are touching
 PIECE = 0.125    # length of the pieces lines are cut into
 SCORE = "share"  # "share": share x hold (above). "glyphs": standing_wave.py's rule, for checking.
@@ -192,7 +198,7 @@ def link(sheet):
     for i, j, h in sheet.elements:
         weight[i] += h / 2
         weight[j] += h / 2
-    strength = np.where(candidates, LINK * (1 / np.maximum(gap, TOUCH) ** 2 - 1 / REACH ** 2), 0.0)
+    strength = np.where(candidates, LINK * (1 / np.maximum(gap, TOUCH) ** FADE - 1 / REACH ** FADE), 0.0)
     sheet.link = strength * weight[:, None] * weight[None, :]
 
 
@@ -265,7 +271,7 @@ def cents_of(k):
 def solve(main, extras=()):
     sheet = build(main, extras)
     piece = np.array(sheet.piece)
-    best = [None] * sheet.pieces
+    options = [[] for _ in range(sheet.pieces)]
     first = next(j if i == sheet.battery else i for i, j, _ in sheet.elements if sheet.battery in (i, j))
     first_h = next(h for i, j, h in sheet.elements if sheet.battery in (i, j))
     found = []
@@ -294,10 +300,13 @@ def solve(main, extras=()):
                 score = hold if c == 0 else 0.0
             else:
                 score = share * hold
-            if score > 0 and (best[c] is None or score > best[c]["score"] + 1e-15):
-                best[c] = {"cents": cents_of(k), "score": score, "share": share, "drive": drive,
-                           "loudness": drive * share, "influence": [round(i, 2) for _, _, i, _ in glyphs]}
-    return sheet, best
+            if score > 0:
+                options[c].append({"cents": cents_of(k), "score": score, "share": share, "drive": drive,
+                                   "loudness": drive * share, "influence": [round(i, 2) for _, _, i, _ in glyphs]})
+    for c in range(sheet.pieces):
+        options[c].sort(key=lambda o: -o["score"])
+    best = [o[0] if o else None for o in options]
+    return sheet, best, options
 
 
 def hz(cents):
@@ -316,8 +325,11 @@ CASES = [
     ("---a---a-", (("a---a", 3.0, 1.0),)),
     ("---a---a-", (("a---a", 3.0, 2.0),)),
     ("---a---a-", (("b---b", 3.0, 1.0),)),
+    ("---a---a-", (("a---a", 3.0, 3.0),)),
     ("---a---a-", (("a---a", 3.0, 4.0),)),
+    ("---a---a-", (("a---a", 3.0, 5.0),)),
 ]
+TOP = 5  # how many candidate vibrations to list per piece
 
 
 def label(main, extras):
@@ -327,12 +339,13 @@ def label(main, extras):
 if __name__ == "__main__":
     print(f"LINK {LINK}, REACH {REACH}, score {SCORE}")
     for main, extras in CASES:
-        sheet, best = solve(main, extras)
-        parts = []
-        for c, b in enumerate(best):
+        sheet, best, options = solve(main, extras)
+        print(label(main, extras))
+        for c, opts in enumerate(options):
             name = "battery piece" if c == 0 else f"path {c}"
-            if b is None:
-                parts.append(f"{name}: silent")
-            else:
-                parts.append(f"{name}: {hz(b['cents']):7.2f} Hz ({b['cents']:+7.1f}¢) loud {b['loudness']:.3g}")
-        print(f"{label(main, extras):<38} " + " | ".join(parts))
+            if not opts:
+                print(f"  {name:<13} silent")
+                continue
+            for rank, o in enumerate(opts[:TOP]):
+                print(f"  {name if rank == 0 else '':<13} {'*' if rank == 0 else ' '} {hz(o['cents']):7.2f} Hz"
+                      f" ({o['cents']:+7.1f}¢)  strength {o['score']:.3f}  loud {o['loudness']:.2g}")

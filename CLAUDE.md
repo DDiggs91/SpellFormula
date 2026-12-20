@@ -56,9 +56,9 @@ The project uses Java 25 and Maven, with Gson as its only runtime dependency. Th
 - Its docstring explains the rules and the pattern notation. Its `CASES` list holds the test patterns the user wants to give distinct results.
 
 [experiments/sheet.py](experiments/sheet.py) (numpy) is the next step: the whole sheet solved as one system with real 2D positions. It is a single solve, with no back-and-forth.
-- **Gaps:** the hum links nearby lines across gaps, fading as 1/d² and cut off at a reach. Lines may not touch except at junctions.
+- **Gaps:** the hum links nearby lines across gaps, fading as 1/d² and reaching zero at `REACH` = 5. The link also stiffens the lines it joins, so a nearby line changes a formula even if it barely moves (the user wants this kept). Lines may not touch except at junctions.
 - **Chords:** each connected piece (the battery's network or a separate path) sounds its own single vibration, so separate paths make chords.
-- **Selection:** a piece's vibration is chosen by share × hold. Battery drive decides only whether a piece is powered, and how loud.
+- **Selection:** a piece's vibration is chosen by share × hold. Battery drive decides only whether a piece is powered, and how loud. The run lists each piece's top 5 candidates with their strengths, so near-ties (where a small change flips the pitch, which the user accepts) are visible. The workbench should show the same list once ported.
 - **Reference check:** with `LINK = 0` and `SCORE = "glyphs"` it reproduces `standing_wave.py` exactly. Keep that check passing.
 - **Java:** the plan is to port it once the rules settle.
 
