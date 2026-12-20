@@ -1,0 +1,22 @@
+{
+  "name": "spellFormula",
+  "image": "mcr.microsoft.com/devcontainers/java:25-trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "none",
+      "installMaven": true
+    }
+  },
+  // Keeps downloaded dependencies across container rebuilds.
+  "mounts": [
+    "source=spellformula-m2,target=/home/vscode/.m2,type=volume"
+  ],
+  // The new volume is owned by root, so hand it to the container user first.
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.m2 && mvn -B verify",
+  "customizations": {
+    "vscode": {
+      "extensions": ["vscjava.vscode-java-pack"]
+    }
+  },
+  "remoteUser": "vscode"
+}

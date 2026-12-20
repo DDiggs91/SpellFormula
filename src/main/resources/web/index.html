@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula workbench</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Formula workbench</h1>
+  <label class="toggle"><input type="checkbox" id="snap" checked> Snap to 0.25</label>
+  <label class="toggle" title="Blue: how each glyph and line pushes the overall resonance. Orange: how far each glyph's hum is from its own note."><input type="checkbox" id="arrows" checked> Arrows</label>
+  <button id="fit" title="Centre the view on the formula">Fit view</button>
+  <span class="spacer"></span>
+  <input id="name" placeholder="Formula name" aria-label="Formula name">
+  <button id="save">Save</button>
+  <button id="new">New</button>
+</header>
+
+<main>
+  <aside id="palette" aria-label="Glyphs">
+    <h2>Glyphs</h2>
+    <p class="hint">Pick a glyph, then click the sheet to add it to the end of the chain. Esc stops placing.</p>
+    <div id="glyph-buttons"></div>
+  </aside>
+
+  <section id="sheet-wrap">
+    <svg id="sheet" role="img" aria-label="Formula sheet"></svg>
+    <div id="sheet-help">Drag to move · drag the background to pan · scroll to zoom · Delete removes the selected glyph<br>
+      <span class="key push">▲▼</span> pushes the resonance up/down · <span class="key detune">▲▼</span> hum sharp/flat of the glyph's own note · hover an arrow for numbers</div>
+  </section>
+
+  <aside id="side">
+    <section id="selected"><h2>Selected</h2><p class="hint">Click a glyph or the battery.</p></section>
+    <section id="results"><h2>Results</h2></section>
+  </aside>
+</main>
+
+<footer>
+  <nav>
+    <button class="tab active" data-tab="compare">Compare</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+  <section id="compare" class="panel"></section>
+  <section id="settings" class="panel" hidden></section>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
