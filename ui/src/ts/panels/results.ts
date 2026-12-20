@@ -34,7 +34,7 @@ function pieceSection(r: Report, p: PieceResult): HTMLElement {
       h("td", {}, num(c.loudness, 2)));
   });
   return h("div", { class: "piece" }, heading, table("cands",
-    [th(""), th("Hz"), th("Note"), th("Strength", "share × hold: the strongest is the one it sounds"), th("Loud", "drive × share")],
+    [th(""), th("Hz"), th("Note"), th("Strength", "share × hold: the strongest is the one it sounds"), th("Loud", "share × d / (d + leak): the battery pumps it in at drive d, and it leaks back to raw mana")],
     rows));
 }
 
@@ -44,15 +44,17 @@ function glyphTable(r: Report): HTMLElement | null {
     const detune = h("td", {}, cents(g.detuneCents));
     detune.style.color = detuneColour(g.detuneCents);
     return h("tr", {},
-      h("td", {}, `${g.node} ${g.symbol} ${g.note}${g.size !== 1 ? " ×" + num(g.size) : ""}`),
+      h("td", {}, `${g.node} ${g.symbol} ${g.note}${g.tunerOctave !== null ? g.tunerOctave : ""}${g.size !== 1 ? " ×" + num(g.size) : ""}`),
       h("td", { class: `piece-text ${pieceClass(g.piece)}` }, pieceShort(r, g.piece)),
       detune,
       h("td", {}, g.influence === null ? "–" : g.influence.toFixed(2)),
-      h("td", {}, cents(g.pushCents)));
+      h("td", {}, cents(g.pushCents)),
+      h("td", {}, num(g.wear)));
   });
   return table(undefined, [th("Glyph"), th("Piece"), th("Detune", "Piece pitch minus the glyph's own note"),
     th("Infl.", "Height² in the vibration (highest point of the piece = 1)"),
-    th("Push", "Cents the piece's pitch moves per +100% size")], rows);
+    th("Push", "Cents the piece's pitch moves per +100% size"),
+    th("Wear", "Wear against a plain glyph (1). An octave tuner adds wear. Reported only: wear is not modelled yet")], rows);
 }
 
 function lineTable(r: Report): HTMLElement | null {

@@ -50,7 +50,7 @@ public final class Simulator {
 
     private static final class Model {
         final Formula f;
-        final double speed, strength, linkStrength, reach, fade, touch, spacing, undriven;
+        final double speed, strength, linkStrength, reach, fade, touch, spacing, undriven, leak, tunerWear;
         final int steps, candidates;
         final double kLo, kHi;
 
@@ -71,7 +71,7 @@ public final class Simulator {
         final List<Element> elements = new ArrayList<>();
         final List<int[]> linkPairs = new ArrayList<>();   // {row i, row j} with i < j, nonzero link
         double[] linkDiag;                 // per row: the link's pull back to its own place
-        final List<double[]> glyphRows = new ArrayList<>(); // {row, note cents, size, node}
+        final List<double[]> glyphRows = new ArrayList<>(); // {row, note cents, size, node, tuner octave or NaN}
 
         int firstPoint = -1;               // the sample next to the battery on its line
         double firstStep;
@@ -89,6 +89,8 @@ public final class Simulator {
             touch = p.get("link.touch");
             spacing = p.get("sample.spacing");
             undriven = p.get("drive.undriven");
+            leak = p.get("hum.leak");
+            tunerWear = p.get("tuner.wear");
             steps = Math.max(10, (int) Math.round(p.get("search.steps")));
             candidates = Math.max(1, (int) Math.round(p.get("report.candidates")));
             double low = p.get("search.lowCents"), high = p.get("search.highCents");
@@ -395,7 +397,8 @@ public final class Simulator {
             for (int i = 0; i < f.nodes().size(); i++) {
                 Node node = f.nodes().get(i);
                 if (node.isGlyph() && nodePoint[i] >= 0) {
-                    glyphRows.add(new double[] {keptIndex[nodePoint[i]], node.type().note().cents(), node.size(), i});
+                    glyphRows.add(new double[] {keptIndex[nodePoint[i]], node.type().note().cents(), node.size(), i,
+                            node.tunerOctave() == null ? Double.NaN : node.tunerOctave()});
                 }
             }
         }
@@ -405,6 +408,29 @@ public final class Simulator {
         double detune(double noteCents, double k) {
             double c = cents(k) - noteCents;
             return c / 1200 - Math.rint(c / 1200);
+        }
+
+        /**
+         * A glyph's detune at wavenumber k, as a fraction of an octave (-1/2 to 1/2): from the nearest octave of
+         * its note, or for a glyph in an octave tuner, from its note in the tuner's octave. A tuned glyph has no
+         * detune (NaN) outside that octave: there it neither draws nor holds.
+         */
+        double glyphDetune(double[] g, double k) {
+            if (Double.isNaN(g[4])) return detune(g[1], k);
+            double d = (cents(k) - g[1] - 1200 * (g[4] - 4)) / 1200;
+            return Math.abs(d) <= 0.5 ? d : Double.NaN;
+        }
+
+        /** The glyph's draw toward its note, as the sin term of the balance (0 outside a tuner's octave). */
+        double glyphDraw(double[] g, double k) {
+            double d = glyphDetune(g, k);
+            return Double.isNaN(d) ? 0 : Math.sin(2 * Math.PI * d);
+        }
+
+        /** How close the pitch is to the glyph's note, 1 on it, 0 at a tritone or outside a tuner's octave. */
+        double glyphCloseness(double[] g, double k) {
+            double d = glyphDetune(g, k);
+            return Double.isNaN(d) ? 0 : (1 + Math.cos(2 * Math.PI * d)) / 2;
         }
 
         double cents(double k) {
@@ -425,7 +451,7 @@ public final class Simulator {
                 }
             }
             for (double[] g : glyphRows) {
-                a[(int) g[0]][(int) g[0]] += strength * g[2] * k * k * Math.sin(2 * Math.PI * detune(g[1], k));
+                a[(int) g[0]][(int) g[0]] += strength * g[2] * k * k * glyphDraw(g, k);
             }
             for (int[] pr : linkPairs) {
                 a[pr[0]][pr[1]] += link[pr[2]][pr[3]];
@@ -573,14 +599,14 @@ public final class Simulator {
                         if (nodePiece[node] != c) continue;
                         anyGlyph = true;
                         double influence = sq(sh.u[nodePoint[node]] / peak);
-                        hold += g[2] * influence * (1 + Math.cos(2 * Math.PI * detune(g[1], sh.k))) / 2;
+                        hold += g[2] * influence * glyphCloseness(g, sh.k);
                     }
                     if (!anyGlyph) hold = 1.0;
                     double share = sh.energy[c] / sh.total;
                     if (share < NOISE) continue;
                     double score = share * hold;
                     if (score > 0) {
-                        options.get(c).add(new Option(sh, cents(sh.k), score, share, hold, sh.drive));
+                        options.get(c).add(new Option(sh, cents(sh.k), score, share, hold, sh.drive / topDrive));
                     }
                 }
             }
@@ -600,7 +626,7 @@ public final class Simulator {
                 }
                 List<Candidate> list = options.get(c).stream().limit(candidates).map(o -> new Candidate(
                         Note.hz(o.cents), o.cents, Note.name(o.cents), o.cents - Note.nearest(o.cents).nearestOctave(o.cents),
-                        o.strength, o.share, o.hold, o.drive, o.drive * o.share)).toList();
+                        o.strength, o.share, o.hold, o.drive, o.share * o.drive / (o.drive + leak))).toList();
                 if (list.isEmpty()) {
                     pieceResults.add(new PieceResult(firstPiece + c, f.battery().id(), c == 0, true, null, null, null, null, null, null, null,
                             glyphCount, outputCount, list));
@@ -653,10 +679,10 @@ public final class Simulator {
                     int node = (int) g[3];
                     if (nodePiece[node] != c) continue;
                     int row = (int) g[0];
-                    double dA = strength * g[2] * k * k * Math.sin(2 * Math.PI * detune(g[1], k)) * u[row] * u[row];
+                    double dA = strength * g[2] * k * k * glyphDraw(g, k) * u[row] * u[row];
                     glyphPush[node] = pushCents(-dA / slopeK, k);
                     influence[node] = sq(sh.u[nodePoint[node]] / peak);
-                    detune[node] = detune(g[1], k) * 1200;
+                    detune[node] = Double.isNaN(g[4]) ? detune(g[1], k) * 1200 : cents(k) - g[1] - 1200 * (g[4] - 4);
                 }
                 for (int li = 0; li < f.lines().size(); li++) {
                     int[] pts = linePoints[li];
@@ -679,7 +705,8 @@ public final class Simulator {
                 Node node = f.nodes().get(i);
                 if (!node.isGlyph()) continue;
                 glyphResults.add(new GlyphResult(node.id(), node.type().symbol(), node.type().note().label(), node.size(),
-                        firstPiece + nodePiece[i], influence[i], detune[i], glyphPush[i]));
+                        firstPiece + nodePiece[i], influence[i], detune[i], glyphPush[i], node.tunerOctave(),
+                        node.tunerOctave() == null ? 1.0 : tunerWear));
             }
             List<LineResult> lineResults = new ArrayList<>();
             for (int li = 0; li < f.lines().size(); li++) {

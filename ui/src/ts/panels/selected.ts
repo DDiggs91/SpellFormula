@@ -6,7 +6,7 @@ import { num, plural } from "../format.js";
 import { lineCount, lineLabel, nodeById, replaceNode, withKind } from "../formula.js";
 import { deleteSelected } from "../sheet/interaction.js";
 import { state } from "../state.js";
-import type { FormulaNode, GlyphType } from "../types.js";
+import type { FormulaNode, GlyphNode, GlyphType } from "../types.js";
 
 const KINDS: FormulaNode["kind"][] = ["battery", "glyph", "joint", "output"];
 
@@ -36,6 +36,23 @@ function defaultGlyph(): GlyphType {
   return state.glyphTypes.find((t) => t.note === "A")?.id ?? "UPSILON";
 }
 
+const OCTAVES = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+/** The octave tuner wrapped around a glyph: none, or the octave it holds the glyph to. */
+function tunerField(node: GlyphNode): HTMLElement[] {
+  const note = state.glyphTypes.find((t) => t.id === node.glyph)?.note ?? "";
+  const select = h("select", { "aria-label": "Octave tuner" },
+    h("option", { value: "", selected: !node.tuner }, "none"),
+    ...OCTAVES.map((o) => h("option", { value: String(o), selected: node.tuner?.octave === o }, `${note}${o}`)));
+  select.addEventListener("change", () => {
+    if (select.value === "") delete node.tuner;
+    else node.tuner = { octave: Number(select.value) };
+    emit("formula", { keepPanel: true });
+  });
+  return [h("dt", { title: "Holds the glyph to one octave of its note, at the cost of extra wear" }, "Tuner"),
+    h("dd", {}, select)];
+}
+
 function nodePanel(node: FormulaNode): HTMLElement[] {
   const kind = h("select", { "aria-label": "Kind" },
     ...KINDS.map((k) => h("option", { value: k, selected: k === node.kind }, k)));
@@ -54,7 +71,7 @@ function nodePanel(node: FormulaNode): HTMLElement[] {
       emit("formula", {});
     });
     header.append(" ", type);
-    fields.push(...numberField("Size", node.size, 0.1, (v) => (node.size = Math.max(0.05, v))));
+    fields.push(...numberField("Size", node.size, 0.1, (v) => (node.size = Math.max(0.05, v))), ...tunerField(node));
   }
   const p = node.position;
   fields.push(

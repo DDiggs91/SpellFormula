@@ -125,7 +125,7 @@ public final class FormulaFormat {
             index.put(n.id(), nodes.size());
             double x = n.position().x(), y = n.position().y();
             nodes.add(switch (n.kind()) {
-                case GLYPH -> Formula.Node.glyph(n.id(), n.glyph(), n.size(), x, y);
+                case GLYPH -> Formula.Node.glyph(n.id(), n.glyph(), n.size(), n.tuner() == null ? null : n.tuner().octave(), x, y);
                 case JOINT -> Formula.Node.joint(n.id(), x, y);
                 case OUTPUT -> Formula.Node.output(n.id(), x, y);
                 case BATTERY -> throw new IllegalStateException("Second battery");

@@ -65,6 +65,10 @@ export interface GlyphResult {
   influence: number | null;
   detuneCents: number | null;
   pushCents: number | null;
+  /** The octave an octave tuner holds the glyph to (4 = C4 to B4), or null for none. */
+  tunerOctave: number | null;
+  /** Wear against a plain glyph (1). Reported only: wear is not modelled yet. */
+  wear: number;
 }
 
 /** One line's result, in the same order as the formula's lines. */

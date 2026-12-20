@@ -83,6 +83,16 @@ class FormulaFormatTest {
     }
 
     @Test
+    void anOctaveTunerReachesTheSimulatorAndSurvivesARoundTrip() {
+        FormulaDocument doc = FormulaFormat.read(VALID.replace("\"size\": 1,", "\"size\": 1, \"tuner\": {\"octave\": 5},"));
+        assertEquals(new FormulaDocument.Tuner(5), doc.nodes().get(1).tuner());
+        assertEquals(doc, FormulaFormat.read(FormulaFormat.write(doc)));
+        Formula f = FormulaFormat.toFormula(doc);
+        assertEquals(5, f.nodes().get(0).tunerOctave());
+        assertEquals(null, f.nodes().get(2).tunerOctave());
+    }
+
+    @Test
     void refusesSchemaBreaches() {
         for (String bad : List.of(
                 VALID.replace("\"schemaVersion\": 1", "\"schemaVersion\": 2"),
@@ -91,7 +101,10 @@ class FormulaFormatTest {
                 VALID.replace("\"size\": 1,", "\"size\": 0,"),
                 VALID.replace("\"x\": 3, \"y\": 0, \"z\": 0", "\"x\": 3, \"y\": 0"),
                 VALID.replace("\"id\": \"j\"", "\"id\": \"has space\""),
-                VALID.replace("\"name\"", "\"colour\""))) {
+                VALID.replace("\"name\"", "\"colour\""),
+                VALID.replace("\"size\": 1,", "\"size\": 1, \"tuner\": {\"octave\": 9},"),
+                VALID.replace("\"size\": 1,", "\"size\": 1, \"tuner\": {\"octave\": 4.5},"),
+                VALID.replace("\"kind\": \"joint\",", "\"kind\": \"joint\", \"tuner\": {\"octave\": 4},"))) {
             assertThrows(FormulaFormatException.class, () -> FormulaFormat.read(bad), bad);
         }
     }

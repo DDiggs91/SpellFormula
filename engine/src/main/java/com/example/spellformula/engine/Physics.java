@@ -47,6 +47,13 @@ public final class Physics {
             new Setting("drive.undriven", 1e-12,
                     "A vibration the battery drives less than this share of its best-driven vibration counts as"
                     + " undriven: it cannot power anything"),
+            new Setting("hum.leak", 1e-3,
+                    "How fast a vibration's hum leaks back to raw mana, against the best-driven vibration's drive."
+                    + " A vibration settles where the battery's pumping equals the leak, so loudness is"
+                    + " share x d / (d + leak), with d its drive over the best drive. 0 makes loudness share alone"),
+            new Setting("tuner.wear", 1.5,
+                    "Wear on a glyph wrapped in an octave tuner, against 1 for a plain glyph. Reported only: wear is"
+                    + " not modelled yet"),
             new Setting("report.candidates", 5.0,
                     "How many candidate vibrations to list for each piece"));
 

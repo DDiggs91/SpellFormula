@@ -32,12 +32,22 @@ public record Formula(String name, Battery battery, List<Node> nodes, List<Line>
 
     /**
      * A point on the sheet. The id is the one in the JSON format, used in messages and results. Type
-     * and size apply to glyphs only; size scales how strongly it draws.
+     * and size apply to glyphs only; size scales how strongly it draws. tunerOctave is the octave an octave
+     * tuner holds the glyph to (4 = C4 to B4), or null for a glyph with no tuner.
      */
-    public record Node(String id, Kind kind, GlyphType type, double size, double x, double y) {
+    public record Node(String id, Kind kind, GlyphType type, double size, Integer tunerOctave, double x, double y) {
+
+        public Node(String id, Kind kind, GlyphType type, double size, double x, double y) {
+            this(id, kind, type, size, null, x, y);
+        }
 
         public static Node glyph(String id, GlyphType type, double size, double x, double y) {
             return new Node(id, Kind.GLYPH, type, size, x, y);
+        }
+
+        /** A glyph wrapped in an octave tuner (tunerOctave null for none). */
+        public static Node glyph(String id, GlyphType type, double size, Integer tunerOctave, double x, double y) {
+            return new Node(id, Kind.GLYPH, type, size, tunerOctave, x, y);
         }
 
         public static Node joint(String id, double x, double y) {

@@ -2,7 +2,7 @@
 
 These are **placeholder rules** for the formula workbench, so it can compute something while the real rules are worked out. They are not part of the Bible. Every number they use is a setting in `config/physics.properties`, which can also be edited in the workbench's Settings tab.
 
-The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.java`. The test `SimulatorTest` checks it against the reference results in `engine/src/test/resources/sheet-cases.json`, first recorded from the original prototype and re-recorded when the search was widened to the whole piano and again when separate paths stopped sounding their motion as a whole; each case is a formula in the JSON format.
+The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.java`. The test `SimulatorTest` checks it against the reference results in `engine/src/test/resources/sheet-cases.json`, first recorded from the original prototype and re-recorded when the search was widened to the whole piano, again when separate paths stopped sounding their motion as a whole, and (loudness only) for leak balance; each case is a formula in the JSON format.
 
 ## Shape
 
@@ -19,6 +19,7 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - **Lines carry a wave** that runs at `wave.speed`. On its own, a line of length L with one end still and the other open sounds `wave.speed / L`, and odd multiples of that.
 - **Ends.** The battery's end is held still. Outputs, dead ends and the free ends of separate paths are open. At a point where lines meet, the wave has the same height on every line, and what flows in flows out.
 - **Glyphs** are points on the wave that draw it toward their note. A glyph adds `glyph.strength × size × k² × sin(2π × detune)` to the balance at its point, where detune is how far the pitch is from the nearest octave of the glyph's note, as a fraction of an octave (−½ to ½). Above its note it acts like a weight and below like a spring, so vibrations are drawn toward the note. The tritone is where it pushes away.
+- **Octave tuners.** A glyph may be wrapped in an octave tuner (`"tuner": {"octave": 4}` on the glyph node; 4 means C4 to B4). Detune is then measured from the glyph's note in that octave only. Outside that octave (more than a tritone from that note) the glyph neither draws nor holds, so a piece whose glyphs are all tuned can sound only in their octave. The draw is zero at the tritone either way, so the balance stays continuous. The cost is wear: a tuned glyph reports `tuner.wear` (default 1.5) against 1 for a plain glyph. Wear is not modelled yet, so this is only reported. (Asked for by the user as a provisional mechanic. Glyph patterns are not laws, so it is not a Bible rule.)
 - **The hum's link across gaps.** Any two sample points within `link.reach` of each other are joined like a spring, with strength `link.strength × (1/d^link.fade − 1/link.reach^link.fade)`. The only exception is two points on the same piece that are already closer than `link.reach` along the lines. The link also stiffens the lines it joins, so a nearby line changes a formula even when it barely moves. This is kept on purpose: layout matters.
 - **One solve.** The whole sheet is one set of equations, and lines are sampled every `sample.spacing` to place the links. A frequency is a vibration (mode) of the formula when the equations have a solution there. One scan from `search.lowCents` to `search.highCents` (by default the whole piano, A0 to C8), in `search.steps` steps evenly spaced in pitch, plus bisection, finds every mode. There is no back-and-forth.
 
@@ -29,9 +30,9 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - **Drive.** How hard the battery pumps a mode: (its slope at the battery ÷ k)² ÷ its total energy. A mode with less than `drive.undriven` of the best drive can power nothing.
 - **Strength** of a mode for a piece is share × hold:
   - share is the fraction of the mode's energy in this piece;
-  - hold is the sum, over the piece's glyphs, of `size × influence × (1 + cos(2π × detune)) / 2`, where influence is the glyph's height², with the piece's highest point = 1. A piece with no glyphs has hold 1.
+  - hold is the sum, over the piece's glyphs, of `size × influence × (1 + cos(2π × detune)) / 2`, where influence is the glyph's height², with the piece's highest point = 1. A tuned glyph adds nothing outside its octave. A piece with no glyphs has hold 1.
 - Among the modes the battery drives, the piece sounds the one with the highest strength. A piece that no driven mode reaches is silent.
-- **Loudness** is drive × share for the chosen mode: how much the battery pumps into the piece.
+- **Loudness (leak balance).** Hum leaks back to raw mana (Law 3), so each mode settles where what the battery pumps in equals what leaks out. With d the mode's drive divided by the best-driven mode's, loudness is `share × d / (d + hum.leak)`. A weakly coupled separate path takes longer to build up but is not crushed: with `hum.leak` = 0.001, across the 56 separate paths on the chord boards the median loudness went from about 1/3000 of the battery line's to 0.14, and 35 are at 0.1 or more. The most weakly coupled paths stay faint (12 are below 0.01), and a far path is still fainter than a near one. `hum.leak` = 0 makes loudness share alone. (Before this, loudness was drive × share.) The reported drive is relative to the best-driven mode.
 - **Candidates.** The workbench lists each piece's `report.candidates` strongest modes. When the runner-up comes within 10% of the best, it notes a close call: a small change could flip the piece to the other pitch.
 
 ## Workbench readouts

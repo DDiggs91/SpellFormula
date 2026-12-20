@@ -70,7 +70,7 @@ class ComparisonBoardsTest {
                 .filter(c -> c.nodes().stream().anyMatch(n -> n.id().equals(battery))).findFirst().orElseThrow();
         var origin = circuit.nodes().stream().filter(n -> n.id().equals(battery)).findFirst().orElseThrow().position();
         return new FormulaDocument(1, battery, circuit.nodes().stream().map(n -> new FormulaDocument.Node(n.id(), n.kind(),
-                n.glyph(), n.size(), new FormulaDocument.Position(
+                n.glyph(), n.size(), n.tuner(), new FormulaDocument.Position(
                         n.position().x() - origin.x(), n.position().y() - origin.y(), 0))).toList(), circuit.lines());
     }
 

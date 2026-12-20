@@ -156,12 +156,49 @@ class SimulatorTest {
         }
     }
 
+    /** Every glyph of a formula wrapped in an octave tuner for the given octave. */
+    private static Formula tuned(Formula f, int octave) {
+        List<Node> nodes = f.nodes().stream()
+                .map(n -> n.isGlyph() ? Node.glyph(n.id(), n.type(), n.size(), octave, n.x(), n.y()) : n).toList();
+        return new Formula(f.name(), f.battery(), nodes, f.lines());
+    }
+
+    @Test
+    void anOctaveTunerHoldsItsGlyphsToOneOctave() {
+        Formula plain = sheetCase("a---a-");
+        double plainPitch = Simulator.simulate(plain, PHYSICS).resonanceCents();
+        assertTrue(Math.abs(plainPitch) > 600, "the plain formula should sound outside octave 4: " + plainPitch);
+        Report report = Simulator.simulate(tuned(plain, 4), PHYSICS);
+        for (Candidate c : report.pieces().getFirst().candidates()) {
+            assertTrue(Math.abs(c.cents()) <= 600, "A in octave 4 allows only -600 to 600 cents: " + c.cents());
+        }
+        for (Report.GlyphResult g : report.glyphs()) {
+            assertEquals(4, g.tunerOctave());
+            assertEquals(PHYSICS.get("tuner.wear"), g.wear());
+        }
+        Simulator.simulate(plain, PHYSICS).glyphs().forEach(g -> assertEquals(1.0, g.wear()));
+    }
+
+    @Test
+    void loudnessBalancesTheBatteryAgainstTheLeak() {
+        Formula chord = sheetCase("---a---a-; a---a @ 3, 1");
+        Physics noLeak = new Physics().set("hum.leak", 0);
+        for (PieceResult piece : Simulator.simulate(chord, noLeak).pieces()) {
+            assertEquals(piece.share(), piece.loudness(), 1e-12, "with no leak, loudness is share");
+        }
+        double leak = PHYSICS.get("hum.leak");
+        for (PieceResult piece : Simulator.simulate(chord, PHYSICS).pieces()) {
+            Candidate c = piece.candidates().getFirst();
+            assertEquals(c.share() * c.drive() / (c.drive() + leak), piece.loudness(), 1e-12);
+        }
+    }
+
     private static Formula resized(Formula f, String id, double scale) {
         List<Node> nodes = new ArrayList<>(f.nodes());
         for (int i = 0; i < nodes.size(); i++) {
             Node n = nodes.get(i);
             if (n.id().equals(id)) {
-                nodes.set(i, Node.glyph(n.id(), n.type(), n.size() * scale, n.x(), n.y()));
+                nodes.set(i, Node.glyph(n.id(), n.type(), n.size() * scale, n.tunerOctave(), n.x(), n.y()));
             }
         }
         return new Formula(f.name(), f.battery(), nodes, f.lines());

@@ -8,7 +8,8 @@
 //
 // A circuit is a sheet case, a fixture, or written out as paths: "bat@0,0 A@1,0 B*2@4,0 out@5,0".
 // Each word is what@x,y, joined by a line to the word before it. What is bat, out, "." (a joint) or a
-// glyph's note, with *size if not 1. A bare "@x,y" goes back to a point already placed there, to
+// glyph's note, with *size if not 1. A note followed by an octave ("A4", "C#5") is a glyph wrapped in an
+// octave tuner for that octave. A bare "@x,y" goes back to a point already placed there, to
 // branch from it or close a loop.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -57,9 +58,12 @@ function makeNode(id: string, what: string, size: number, position: Position): F
   if (what === "bat") return { id: "battery", kind: "battery", position };
   if (what === "out") return { id, kind: "output", position };
   if (what === ".") return { id, kind: "joint", position };
-  const glyph = GLYPHS[what];
-  if (!glyph) throw new Error(`No glyph sounds "${what}"`);
-  return { id, kind: "glyph", glyph, size, position };
+  const m = /^([A-G]#?)(\d)?$/.exec(what);
+  const glyph = m ? GLYPHS[m[1]!] : undefined;
+  if (!m || !glyph) throw new Error(`No glyph sounds "${what}"`);
+  const node: FormulaNode = { id, kind: "glyph", glyph, size, position };
+  if (m[2] !== undefined) node.tuner = { octave: Number(m[2]) };
+  return node;
 }
 
 function parsePaths(paths: string[]): Formula {

@@ -30,7 +30,8 @@ public record Report(
      * @param source the id of the battery whose circuit this piece is in
      * @param battery true for the battery's piece
      * @param silent true when no vibration the battery drives reaches this piece
-     * @param loudness how much the battery pumps into this piece: drive × share of the chosen vibration
+     * @param loudness how much hum this piece settles at, in the chosen vibration: share × d / (d + hum.leak),
+     *     where d is its drive (the battery pumps it in, and it leaks back to raw mana)
      * @param strength share × hold of the chosen vibration; the highest strength is the one it sounds
      * @param candidates the strongest vibrations, best first (the first is the one it sounds)
      */
@@ -56,8 +57,8 @@ public record Report(
      * @param share fraction of the vibration's energy in this piece
      * @param hold how well the piece's glyphs hold it (sum of size × influence × closeness to their note)
      * @param strength share × hold
-     * @param drive how hard the battery pumps the vibration as a whole
-     * @param loudness drive × share
+     * @param drive how hard the battery pumps the vibration as a whole, against the best-driven vibration (1)
+     * @param loudness share × drive / (drive + hum.leak)
      */
     public record Candidate(
             double hz, double cents, String note, double centsOff, double strength, double share, double hold,
@@ -68,9 +69,13 @@ public record Report(
      * @param piece the piece it belongs to
      * @param influence its height in the piece's vibration, squared, with the piece's highest point = 1
      *     (null when the piece is silent)
-     * @param detuneCents the piece's pitch minus the nearest octave of the glyph's own note
+     * @param detuneCents the piece's pitch minus the nearest octave of the glyph's own note; for a tuned glyph,
+     *     minus its note in the tuner's octave (beyond ±600 when the pitch is outside that octave)
      * @param pushCents how far a bigger glyph moves its piece's pitch: cents per unit of relative size
      *     (d cents / d ln size). Positive raises it.
+     * @param tunerOctave the octave an octave tuner holds the glyph to (4 = C4 to B4), or null for none
+     * @param wear the glyph's wear against a plain glyph (1); a tuner costs {@code tuner.wear}. Wear is not
+     *     modelled yet, so this is only reported
      */
     public record GlyphResult(
             String node,
@@ -80,7 +85,9 @@ public record Report(
             int piece,
             Double influence,
             Double detuneCents,
-            Double pushCents) {}
+            Double pushCents,
+            Integer tunerOctave,
+            double wear) {}
 
     /**
      * @param from the id of the node it starts at (the battery's id if it starts at the battery)

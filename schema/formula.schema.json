@@ -86,7 +86,23 @@
         "kind": { "const": "glyph" },
         "glyph": { "$ref": "#/$defs/glyphType" },
         "size": { "type": "number", "exclusiveMinimum": 0 },
+        "tuner": { "$ref": "#/$defs/octaveTuner" },
         "position": { "$ref": "#/$defs/position" }
+      }
+    },
+    "octaveTuner": {
+      "title": "OctaveTuner",
+      "description": "An octave tuner wrapped around a glyph: the glyph draws and holds only within one octave of its note (from a tritone below to a tritone above), at the cost of extra wear.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["octave"],
+      "properties": {
+        "octave": {
+          "description": "The octave the glyph is held to, in scientific pitch notation: 4 means C4 to B4, so an upsilon (A) tuned to 4 sounds A4 = 440 Hz.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8
+        }
       }
     },
     "jointNode": {

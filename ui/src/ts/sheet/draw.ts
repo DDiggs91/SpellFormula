@@ -108,8 +108,13 @@ function drawNode(svg: SVGSVGElement, n: FormulaNode, res: GlyphResult | undefin
       g.append(
         s("circle", { cx: sx, cy: sy, r, fill: detuneColour(res?.detuneCents) }),
         s("text", { x: sx, y: sy, class: "sym" }, info?.symbol ?? "?"),
-        s("text", { x: sx, y: sy - r - 6, class: "order" }, `${n.id} · ${info?.note ?? ""}`),
+        s("text", { x: sx, y: sy - r - 6 - (n.tuner ? 4 : 0), class: "order" },
+          `${n.id} · ${info?.note ?? ""}${n.tuner ? n.tuner.octave : ""}`),
       );
+      if (n.tuner) {
+        g.append(s("circle", { cx: sx, cy: sy, r: r + 4, class: "tuner" },
+          s("title", {}, `Octave tuner: glyph ${n.id} acts only in octave ${n.tuner.octave}`)));
+      }
       if (res && res.detuneCents !== null) {
         g.append(s("text", { x: sx, y: sy + r + 13, class: "hum" },
           `${cents(res.detuneCents)} · infl ${res.influence?.toFixed(2) ?? "–"}`));

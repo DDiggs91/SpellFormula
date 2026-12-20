@@ -29,9 +29,17 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
         @JsonProperty("output") OUTPUT
     }
 
-    /** A point on the board. glyph and size are set for glyphs only. */
+    /** A point on the board. glyph, size and tuner are set for glyphs only; tuner is optional. */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record Node(String id, Kind kind, GlyphType glyph, Double size, Position position) {}
+    public record Node(String id, Kind kind, GlyphType glyph, Double size, Tuner tuner, Position position) {
+
+        public Node(String id, Kind kind, GlyphType glyph, Double size, Position position) {
+            this(id, kind, glyph, size, null, position);
+        }
+    }
+
+    /** An octave tuner wrapped around a glyph: it holds the glyph to one octave of its note (4 = C4 to B4). */
+    public record Tuner(int octave) {}
 
     /** Board coordinates. z is the height above the board's plane. */
     public record Position(double x, double y, double z) {}

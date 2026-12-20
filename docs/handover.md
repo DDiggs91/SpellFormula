@@ -21,13 +21,13 @@ Where the work stands, and what to do next. Read [CLAUDE.md](../CLAUDE.md) first
 
 ## Well-tuned chord boards
 
-All three are in the Chords group, and every note is within 0.05 cents:
+All three are in the Chords group. Every glyph on them is wrapped in an octave tuner for its intended octave (written `A4*5@x,y` in `comparisons.json`), and every note is within 0.05 cents. They were re-tuned with tuners by scaling each path's length, using Newton steps on the summed line pushes:
 
 | Board | Notes | Notes |
 |---|---|---|
-| Well tuned: A and A an octave up | A4, A5 | |
-| Well tuned: A, C, E | A4, C5, E5 | Separate paths about 1/40 to 1/500 as loud as A |
-| Well tuned: C, E, G, C | C4, E4, G4, C5 | Narrowest margin: G4's runner-up at 0.80 of its strength |
+| Well tuned: A and A an octave up | A4, A5 | Closest runner-up 0.31 (A5) |
+| Well tuned: A, C, E | A4, C5, E5 | Closest runner-up 0.19 (E5); loudness 0.90, 0.46, 0.83 |
+| Well tuned: C, E, G, C | C4, E4, G4, C5 | Closest runner-up 0.08 (C5), down from 0.80 without tuners; E4 is faint (0.011) |
 
 **How they were found.** I tried analytic design first, but it couldn't finish on its own; the method that worked is:
 
@@ -36,12 +36,12 @@ All three are in the Chords group, and every note is within 0.05 cents:
 - Correct the lengths with Newton steps, using the sum of the simulator's line pushes (cents per change in log length) for each piece.
 - Build the chord one piece at a time, randomly sampling where each new path sits (gap, side, x offset, glyph sizes), and keep the layouts with the smallest runner-up ratio.
 
-The scratch tool, `D4.java`, is in the session scratchpad and may be gone. The method above is enough to rebuild it.
+The tool is saved as [tools/ChordDesigner.java](../tools/ChordDesigner.java); its run instructions are at the top of the file.
 
 ## Next steps, in suggested order
 
-1. **Rule to decide next: octaves.** A glyph holds every octave of its note equally, and its pull grows with pitch (the k² term). So pieces often land on the right note in a high octave, such as E7 instead of E4. This is now the main thing making chords hard. Options include making glyphs favour lower vibrations, or penalising distance from the glyph's own octave. Ask the user; don't choose.
-2. **Faint separate paths.** Induced notes are 1/200 to 1/2000 as loud as the battery line. Is that intended?
+1. **Octaves: trial of the octave tuner (later session, not yet committed).** At the user's request, a glyph can be wrapped in an optional octave tuner that holds it to one octave, at a reported wear cost (`tuner.wear`). Untuned glyphs still hold every octave equally. Open questions: what the cost should really be, whether to add tuner example boards, and re-tuning the three chord boards with tuners.
+2. **Faint separate paths: trial of leak balance (same session).** Loudness is now share × d/(d + `hum.leak`), so most separate paths on the chord boards now land at 0.1–0.9 (median 0.14); the 12 most weakly coupled of 56 stay below 0.01. The user is to judge whether to keep it and what `hum.leak` should be.
 3. **A semitone barely matters.** A glyph's hold drops only about 7% one semitone off its note, so a path can pick a neighbour's vibration near the wrong note.
 4. **Batteries that affect each other.** These are still refused, since there's no rule yet.
 5. **Tooling.** Turn the design method into a repo script, or a "tune this piece" button in the workbench.
