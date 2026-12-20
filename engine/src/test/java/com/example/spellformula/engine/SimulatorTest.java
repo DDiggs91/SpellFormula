@@ -31,8 +31,8 @@ class SimulatorTest {
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
     /**
-     * sheet-cases.json holds experiments/sheet.py's output for its CASES. Each case is a formula
-     * (named after its sheet.py pattern) and, for each piece, its top candidates or "silent".
+     * sheet-cases.json holds reference results recorded from the original prototype. Each case is a
+     * formula and, for each piece, its top candidates or "silent".
      */
     private static JsonNode sheetCases() {
         return JSON.readTree(resource("/sheet-cases.json"));

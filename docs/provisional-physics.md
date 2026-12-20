@@ -2,7 +2,7 @@
 
 These are **placeholder rules** for the formula workbench, so it can compute something while the real rules are worked out. They are not part of the Bible. Every number they use is a setting in `config/physics.properties`, which can also be edited in the workbench's Settings tab.
 
-The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.java`. It is a port of the prototype `experiments/sheet.py` and reproduces its results; the test `SimulatorTest` checks this against `engine/src/test/resources/sheet-cases.json`, which holds `sheet.py`'s output for its `CASES`, each converted to the JSON formula format.
+The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.java`. The test `SimulatorTest` checks it against the reference results in `engine/src/test/resources/sheet-cases.json`, recorded from the original prototype; each case is a formula in the JSON format.
 
 ## Shape
 

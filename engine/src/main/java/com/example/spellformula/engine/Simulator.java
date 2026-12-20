@@ -13,8 +13,7 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 /**
- * Works out how a formula vibrates, under the provisional rules in docs/provisional-physics.md. A
- * port of experiments/sheet.py, which it reproduces.
+ * Works out how a formula vibrates, under the provisional rules in docs/provisional-physics.md.
  *
  * <p>The whole sheet is one set of equations. Every line is sampled at {@code sample.spacing}; the
  * wave between two sample points is solved exactly, so the spacing only matters for where the hum's
