@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "name": "Which octave to tune to",
+  "nodes": [
+    {
+      "id": "tuned-3",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "1.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.8,
+        "y": 0,
+        "z": 0
+      },
+      "tuner": {
+        "octave": 3
+      }
+    },
+    {
+      "id": "1.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3.5,
+        "y": 0,
+        "z": 0
+      },
+      "tuner": {
+        "octave": 3
+      }
+    },
+    {
+      "id": "1.n3",
+      "kind": "output",
+      "position": {
+        "x": 4.23,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "id": "tuned-4",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.8,
+        "y": 6,
+        "z": 0
+      },
+      "tuner": {
+        "octave": 4
+      }
+    },
+    {
+      "id": "2.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3.5,
+        "y": 6,
+        "z": 0
+      },
+      "tuner": {
+        "octave": 4
+      }
+    },
+    {
+      "id": "2.n3",
+      "kind": "output",
+      "position": {
+        "x": 4.23,
+        "y": 6,
+        "z": 0
+      }
+    },
+    {
+      "id": "tuned-5",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": 0
+      }
+    },
+    {
+      "id": "3.n1",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.8,
+        "y": 12,
+        "z": 0
+      },
+      "tuner": {
+        "octave": 5
+      }
+    },
+    {
+      "id": "3.n2",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 3.5,
+        "y": 12,
+        "z": 0
+      },
+      "tuner": {
+        "octave": 5
+      }
+    },
+    {
+      "id": "3.n3",
+      "kind": "output",
+      "position": {
+        "x": 4.23,
+        "y": 12,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "tuned-3",
+      "to": "1.n1"
+    },
+    {
+      "from": "1.n1",
+      "to": "1.n2"
+    },
+    {
+      "from": "1.n2",
+      "to": "1.n3"
+    },
+    {
+      "from": "tuned-4",
+      "to": "2.n1"
+    },
+    {
+      "from": "2.n1",
+      "to": "2.n2"
+    },
+    {
+      "from": "2.n2",
+      "to": "2.n3"
+    },
+    {
+      "from": "tuned-5",
+      "to": "3.n1"
+    },
+    {
+      "from": "3.n1",
+      "to": "3.n2"
+    },
+    {
+      "from": "3.n2",
+      "to": "3.n3"
+    }
+  ]
+}

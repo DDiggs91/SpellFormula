@@ -235,5 +235,32 @@
   ]},
   {"file": "compare-chord-tuned-cegc.json", "label": "Well tuned: C, E, G, C", "group": "Chords", "circuits": [
     {"label": "C4-E4-G4-C5", "paths": ["bat@0,0 C4*1.935@2.5457,0 out@3.6563,0", ".@-1.345,-2.692 E4*0.6@-0.5951,-2.692 E4*1.4@1.9821,-2.692 .@2.6139,-2.692", ".@-0.913,2.88 G4*1.332@-0.1145,2.88 G4*1.706@2.4221,2.88 .@2.9674,2.88", ".@-0.874,1.893 C5*0.515@-0.4157,1.893 C5*1.65@1.7205,1.893 .@2.1588,1.893"]}
+  ]},
+  {"file": "compare-tuner-or-not.json", "label": "Tuner or not", "group": "Octave tuners", "circuits": [
+    {"label": "plain", "paths": ["bat@0,0 A@1.8,0 A@3.5,0 out@4.23,0"]},
+    {"label": "tuned-4", "paths": ["bat@0,0 A4@1.8,0 A4@3.5,0 out@4.23,0"]}
+  ]},
+  {"file": "compare-tuner-octave.json", "label": "Which octave to tune to", "group": "Octave tuners", "circuits": [
+    {"label": "tuned-3", "paths": ["bat@0,0 A3@1.8,0 A3@3.5,0 out@4.23,0"]},
+    {"label": "tuned-4", "paths": ["bat@0,0 A4@1.8,0 A4@3.5,0 out@4.23,0"]},
+    {"label": "tuned-5", "paths": ["bat@0,0 A5@1.8,0 A5@3.5,0 out@4.23,0"]}
+  ]},
+  {"file": "compare-tuner-layout.json", "label": "A tuner can't fix the layout", "group": "Octave tuners", "circuits": [
+    {"label": "suits-A4", "paths": ["bat@0,0 A4@1.8,0 A4@3.5,0 out@4.23,0"]},
+    {"label": "does-not", "paths": ["bat@0,0 A4@3,0 A4@6,0 out@7,0"]}
+  ]},
+  {"file": "compare-tuner-one-glyph.json", "label": "One glyph tuned or both", "group": "Octave tuners", "circuits": [
+    {"label": "first-tuned", "paths": ["bat@0,0 A4@1.8,0 A@3.5,0 out@4.23,0"]},
+    {"label": "second-tuned", "paths": ["bat@0,0 A@1.8,0 A4@3.5,0 out@4.23,0"]},
+    {"label": "both-tuned", "paths": ["bat@0,0 A4@1.8,0 A4@3.5,0 out@4.23,0"]}
+  ]},
+  {"file": "compare-tuner-chord.json", "label": "Chord with and without tuners", "group": "Octave tuners", "circuits": [
+    {"label": "plain", "paths": ["bat@0,0 C*1.935@2.48,0 out@3.562,0", ".@-1.345,-2.692 E*0.6@-0.596,-2.692 E*1.4@1.978,-2.692 .@2.609,-2.692", ".@-0.913,2.88 G*1.332@-0.115,2.88 G*1.706@2.42,2.88 .@2.965,2.88", ".@-0.874,1.893 C*0.515@-0.416,1.893 C*1.65@1.719,1.893 .@2.157,1.893"]},
+    {"label": "tuned", "paths": ["bat@0,0 C4*1.935@2.5457,0 out@3.6563,0", ".@-1.345,-2.692 E4*0.6@-0.5951,-2.692 E4*1.4@1.9821,-2.692 .@2.6139,-2.692", ".@-0.913,2.88 G4*1.332@-0.1145,2.88 G4*1.706@2.4221,2.88 .@2.9674,2.88", ".@-0.874,1.893 C5*0.515@-0.4157,1.893 C5*1.65@1.7205,1.893 .@2.1588,1.893"]}
+  ]},
+  {"file": "compare-tuner-out-of-reach.json", "label": "Path tuned out of reach", "group": "Octave tuners", "circuits": [
+    {"label": "path-A5", "paths": ["bat@0,0 A4*5@1.41,0 out@2.12,0", ".@1.26,0.78 A5*1.73@1.35,0.78 A5*0.73@1.56,0.78 .@2.74,0.78"]},
+    {"label": "path-A3", "paths": ["bat@0,0 A4*5@1.41,0 out@2.12,0", ".@1.26,0.78 A3*1.73@1.35,0.78 A3*0.73@1.56,0.78 .@2.74,0.78"]},
+    {"label": "path-A7", "paths": ["bat@0,0 A4*5@1.41,0 out@2.12,0", ".@1.26,0.78 A7*1.73@1.35,0.78 A7*0.73@1.56,0.78 .@2.74,0.78"]}
   ]}
 ]

@@ -283,5 +283,35 @@
     "file": "compare-chord-tuned-cegc.json",
     "label": "Well tuned: C, E, G, C",
     "group": "Chords"
+  },
+  {
+    "file": "compare-tuner-or-not.json",
+    "label": "Tuner or not",
+    "group": "Octave tuners"
+  },
+  {
+    "file": "compare-tuner-octave.json",
+    "label": "Which octave to tune to",
+    "group": "Octave tuners"
+  },
+  {
+    "file": "compare-tuner-layout.json",
+    "label": "A tuner can't fix the layout",
+    "group": "Octave tuners"
+  },
+  {
+    "file": "compare-tuner-one-glyph.json",
+    "label": "One glyph tuned or both",
+    "group": "Octave tuners"
+  },
+  {
+    "file": "compare-tuner-chord.json",
+    "label": "Chord with and without tuners",
+    "group": "Octave tuners"
+  },
+  {
+    "file": "compare-tuner-out-of-reach.json",
+    "label": "Path tuned out of reach",
+    "group": "Octave tuners"
   }
 ]
