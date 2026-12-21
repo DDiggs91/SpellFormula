@@ -597,9 +597,12 @@ public final class Simulator {
             List<String> notes = new ArrayList<>();
             List<Shape> shapes = new ArrayList<>();
             if (size > 0 && firstPoint >= 0) {
-                for (double[] mode : modes()) {
-                    double k = mode[0];
-                    double[][] basis = shapes(k, (int) mode[1]);
+                List<double[]> modes = modes();
+                // Each mode's shape is independent too; the list keeps their order.
+                List<double[][]> bases = modes.parallelStream().map(m -> shapes(m[0], (int) m[1])).toList();
+                for (int m = 0; m < modes.size(); m++) {
+                    double k = modes.get(m)[0];
+                    double[][] basis = bases.get(m);
                     if (basis.length > 1) {
                         basis = favourDrive(k, basis);
                     }
@@ -847,22 +850,21 @@ public final class Simulator {
     static int negativePivots(double[][] a) {
         int n = a.length;
         int negatives = 0;
-        int[] rows = new int[n];
+        // The column is copied out first, so the inner loop runs along two plain arrays (much faster on big boards).
+        double[] column = new double[n];
         for (int j = 0; j < n; j++) {
             double d = a[j][j];
             if (d == 0) d = 1e-300;
             if (d < 0) negatives++;
-            int count = 0;
             for (int i = j + 1; i < n; i++) {
-                if (a[i][j] != 0) rows[count++] = i;
+                column[i] = a[i][j];
             }
-            for (int x = 0; x < count; x++) {
-                int i = rows[x];
-                double factor = a[i][j] / d;
+            for (int i = j + 1; i < n; i++) {
+                if (column[i] == 0) continue;
+                double factor = column[i] / d;
                 double[] ai = a[i];
-                for (int y = 0; y <= x; y++) {
-                    int m = rows[y];
-                    ai[m] -= factor * a[m][j];
+                for (int m = j + 1; m <= i; m++) {
+                    ai[m] -= factor * column[m];
                 }
             }
         }
@@ -914,11 +916,13 @@ public final class Simulator {
                 double[] t = lu[c]; lu[c] = lu[p]; lu[p] = t;
                 int ti = perm[c]; perm[c] = perm[p]; perm[p] = ti;
                 if (Math.abs(lu[c][c]) < 1e-300 + scale * 1e-18) lu[c][c] = scale * 1e-18 + 1e-300;
+                double[] pivot = lu[c];
                 for (int r = c + 1; r < n; r++) {
-                    double factor = lu[r][c] / lu[c][c];
+                    double[] row = lu[r];
+                    double factor = row[c] / pivot[c];
                     if (factor == 0) continue;
-                    lu[r][c] = factor;
-                    for (int q = c + 1; q < n; q++) lu[r][q] -= factor * lu[c][q];
+                    row[c] = factor;
+                    for (int q = c + 1; q < n; q++) row[q] -= factor * pivot[q];
                 }
             }
         }
