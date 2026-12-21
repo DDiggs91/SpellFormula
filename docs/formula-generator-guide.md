@@ -2,6 +2,8 @@
 
 A plan for turning the formula JSON files into something that looks and works like a magic-system tool. Each step is useful on its own. Step 1 changes only how formulas look; none of these steps change the physics.
 
+**Already there (2026-12-21):** the workbench's 3D view carries the carved look. Lines are inlaid in carved channels on stone objects, glyphs are discs carved with their symbol and coloured by how far off their note they are, each piece has its own colour, and the waves move. What follows is what is still open.
+
 ## Step 1: show a formula as runes carved into a tablet
 
 Goal: read any formula JSON, including the multi-battery comparison boards, and draw it as a stone tablet with carved runes. Show it next to the working sheet, not instead of it.
@@ -36,9 +38,7 @@ The 12 runes, one per note (α–χ), need **original designs**. Nothing may com
 
 ## Step 2: let the tablet show the simulation
 
-- Grooves glow faintly along the wave the report already draws (`LineResult.wave`), brighter where it moves more.
-- Each piece gets its own colour of glow, so a chord reads as several colours. Brightness follows loudness. With leak balance most separate paths sit at 0.1–0.9 (median 0.14), but the most weakly coupled are below 0.01, so a log scale may still be needed.
-- A rune is dull when its piece is off its note, and bright when in tune. This uses `GlyphResult.detuneCents`.
+Piece colours, detune colours and moving waves already exist (sheet and 3D view). Still open: grooves that glow brighter where the wave moves more, with brightness following loudness. With leak balance most separate paths sit at 0.1–0.9 (median 0.14), but the most weakly coupled are below 0.01, so a log scale may be needed.
 
 ## Step 3: generate formulas from an intent
 
@@ -50,7 +50,7 @@ Input: a chord, such as "C4 E4 G4 C5". Output: a formula JSON that sounds it, dr
   - add one path at a time, sampling placements and keeping the layouts with the smallest runner-up ratio.
 - Expose it as `POST /api/design` with `{notes: [...], seed?}` returning `{formula, report}`. Show progress, because a four-note chord took about 5 minutes. Speed-ups: fewer candidates per stage, or a cache of designed single paths.
 - Report honestly when no design is found, and show the closest attempt.
-- If the octave rule from the handover changes, this gets much easier and faster.
+- Octave tuners on every glyph (as on the well-tuned boards) make this easier and faster.
 
 ## Step 4: make it a tool
 
@@ -63,5 +63,5 @@ Input: a chord, such as "C4 E4 G4 C5". Output: a formula JSON that sounds it, dr
 
 1. What should the runes look like: angular carved strokes, flowing curves, or something else? Should related notes look related?
 2. What material and mood: grey stone, dark slate, clay, metal plates?
-3. Should the tablet replace the sheet for finished formulas, or always sit beside it?
+3. Is the 3D view now the tablet, or is a flat stone tablet (Step 1) still wanted beside the sheet?
 4. For Step 3, which matters more: the closest tuning, or a margin against a small change flipping a note?
