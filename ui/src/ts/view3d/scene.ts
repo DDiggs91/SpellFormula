@@ -10,7 +10,7 @@ import { checked } from "../dom.js";
 import { emit } from "../events.js";
 import { detuneColour, pieceClass } from "../format.js";
 import { nodeById } from "../formula.js";
-import { axes, facesOf, linePoints, objectById, vec, type Vec } from "../geometry.js";
+import { axes, facesOf, lineLength, linePoints, objectById, vec, type Vec } from "../geometry.js";
 import { glyphInfo, isSelectedLine, isSelectedNode, type Selection, state } from "../state.js";
 import type { FormulaLine, FormulaNode, FormulaObject, GlyphResult } from "../types.js";
 
@@ -83,6 +83,25 @@ function lineNormals(line: FormulaLine, pts: Vec[]): Vec[] {
   const along = up[0] * t[0] + up[1] * t[1] + up[2] * t[2];
   const n = unit([up[0] - along * t[0], up[1] - along * t[1], up[2] - along * t[2]]);
   return pts.map(() => n);
+}
+
+/**
+ * The directions a line's wave swings along: off its own surface, turning near each end to its end
+ * point's own direction. A point on an edge (a cube's edge, a staff's rim) is on two faces, so lines
+ * meeting there would otherwise swing two different ways and come apart at the point.
+ */
+function waveNormals(line: FormulaLine, pts: Vec[]): Vec[] {
+  const f = state.formula, a = nodeById(f, line.from), b = nodeById(f, line.to);
+  const own = lineNormals(line, pts);
+  if (!a || !b || pts.length < 2) return own;
+  const na = nodeNormal(a), nb = nodeNormal(b);
+  const length = lineLength(f, line), blend = Math.min(0.4, length / 2);
+  return own.map((n, k) => {
+    const along = (k / (pts.length - 1)) * length;
+    const sa = blend > 0 ? Math.max(0, 1 - along / blend) : 0, sb = blend > 0 ? Math.max(0, 1 - (length - along) / blend) : 0;
+    const keep = Math.max(0, 1 - sa - sb);
+    return unit([n[0] * keep + na[0] * sa + nb[0] * sb, n[1] * keep + na[1] * sa + nb[1] * sb, n[2] * keep + na[2] * sa + nb[2] * sb]);
+  });
 }
 
 // ---------------------------------------------------------------- materials and labels
@@ -227,7 +246,7 @@ function lineMeshes(group: THREE.Group, waves: Wave[], line: FormulaLine, index:
     group.add(channel);
   }
   if (res && res.wave.length > 1) {
-    const samples = linePoints(f, line, res.wave.length - 1), outs = lineNormals(line, samples);
+    const samples = linePoints(f, line, res.wave.length - 1), outs = waveNormals(line, samples);
     const base = new Float32Array(samples.length * 3), out = new Float32Array(samples.length * 3);
     const height = new Float32Array(samples.length);
     samples.forEach((p, k) => {
