@@ -124,7 +124,8 @@ class AppTest {
         assertEquals(1, list.size());
         assertEquals("my Y", list.get(0).path("name").asString());
         assertEquals("my Y", list.get(0).path("formula").path("name").asString());
-        assertFalse(list.get(0).path("report").isNull());
+        assertTrue(list.get(0).path("error").isNull());
+        assertTrue(list.get(0).path("report").isMissingNode());   // listing never simulates
         assertTrue(Files.readString(DIR.resolve("formulas/my Y.json")).contains("\"kind\" : \"battery\""));
 
         assertEquals(400, send("PUT", "/api/formulas/..%2Fx", formula).statusCode());

@@ -2,7 +2,7 @@
 
 import { api } from "./api.js";
 import { on } from "./events.js";
-import { refreshCompare } from "./panels/compare.js";
+import { initCompare, refreshCompare } from "./panels/compare.js";
 import { initHeader } from "./panels/header.js";
 import { initJsonPanel, loadFirstExample, refreshJson } from "./panels/json-panel.js";
 import { initObjects, refreshSurfaces } from "./panels/objects.js";
@@ -45,6 +45,7 @@ async function start(): Promise<void> {
   initSimulation();
   initInteraction();
   initHeader();
+  initCompare();
   initObjects();
   state.glyphTypes = await api.glyphs();
   initPalette();

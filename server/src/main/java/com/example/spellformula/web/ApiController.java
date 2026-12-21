@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
  *   <li>GET /api/glyphs: the 12 glyphs
  *   <li>POST /api/simulate: formula in, report out (with the grades, when the formula has an intent)
  *   <li>GET, PUT /api/settings: the physics constants
- *   <li>GET /api/formulas: every saved formula with its report; PUT, DELETE /api/formulas/NAME
+ *   <li>GET /api/formulas: every saved formula, not simulated (that can take a while); PUT, DELETE /api/formulas/NAME
  * </ul>
  */
 @RestController
@@ -38,8 +38,8 @@ public class ApiController {
     /** One glyph as the UI lists it. */
     public record Glyph(String id, String symbol, String name, String note) {}
 
-    /** A saved formula and its report, or why there is none. */
-    public record Saved(String name, FormulaDocument formula, Simulation report, String error) {}
+    /** A saved formula, or why its file could not be read. */
+    public record Saved(String name, FormulaDocument formula, String error) {}
 
     /**
      * A simulation: the report's fields, plus the grades when the formula has an intent (otherwise
@@ -84,16 +84,7 @@ public class ApiController {
 
     @GetMapping("/api/formulas")
     public List<Saved> formulas() throws IOException {
-        return store.list().stream().map(entry -> {
-            if (entry.formula() == null) {
-                return new Saved(entry.name(), null, null, entry.error());
-            }
-            try {
-                return new Saved(entry.name(), entry.formula(), simulate(entry.formula()), null);
-            } catch (RuntimeException e) {
-                return new Saved(entry.name(), entry.formula(), null, e.getMessage());
-            }
-        }).toList();
+        return store.list().stream().map(e -> new Saved(e.name(), e.formula(), e.error())).toList();
     }
 
     @PutMapping(path = "/api/formulas/{name}", consumes = MediaType.APPLICATION_JSON_VALUE)

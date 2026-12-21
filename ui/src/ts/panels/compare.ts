@@ -1,4 +1,5 @@
-// The Compare tab: every saved formula side by side, with differences from a chosen baseline.
+// The Compare tab: every saved formula side by side, with differences from a chosen baseline. The list
+// arrives without results; they are simulated one at a time, and only while the tab is open.
 
 import { api } from "../api.js";
 import { byId, h } from "../dom.js";
@@ -34,15 +35,70 @@ const METRICS: Metric[] = [
   { label: "Total line length", get: (r) => r.lines.reduce((sum, l) => sum + l.length, 0), numeric: true },
 ];
 
+/** Reports by formula JSON, so nothing is simulated twice. Dropped when the physics settings change. */
+const reports = new Map<string, Report>();
+let latestList = 0;
+let filling = false;
+let settingsVersion = 0;
+/** Names of the big formulas the user asked to simulate. */
+const asked = new Set<string>();
+/** Formulas with more points than this wait to be asked. */
+const AUTO_NODES = 100;
+
+/** Forgets every report, since they belong to the old settings. */
+export function forgetReports(): void {
+  reports.clear();
+  settingsVersion++;
+}
+
 export async function refreshCompare(): Promise<void> {
+  const seq = ++latestList;
   try {
-    state.saved = await api.formulas();
+    const saved = await api.formulas();
+    if (seq !== latestList) return;
+    state.saved = saved;
   } catch (e) {
+    if (seq !== latestList) return;
     byId("compare").replaceChildren(h("p", { class: "bad" }, e instanceof Error ? e.message : String(e)));
     return;
   }
   if (!state.saved.some((s) => s.name === state.baseline)) state.baseline = state.saved[0]?.name ?? null;
   renderCompare();
+  void fillReports();
+}
+
+/** True for a formula so big that it is simulated only when asked (it can take most of a minute). */
+function waitsForAsk(s: SavedFormula): boolean {
+  return (s.formula?.nodes.length ?? 0) > AUTO_NODES && !asked.has(s.name);
+}
+
+/** Simulates the saved formulas that have no report yet, one at a time, smallest first, until the tab is left. */
+async function fillReports(): Promise<void> {
+  if (filling) return; // the running loop picks up any change to the list
+  filling = true;
+  try {
+    while (!byId("compare").hidden) {
+      for (const s of state.saved) s.report ??= reports.get(JSON.stringify(s.formula));
+      const next = state.saved.filter((s) => s.formula && !s.report && !s.error && !waitsForAsk(s))
+        .sort((a, b) => (a.formula?.nodes.length ?? 0) - (b.formula?.nodes.length ?? 0))[0];
+      renderCompare();
+      if (!next?.formula) return;
+      const rules = settingsVersion;
+      try {
+        const report = await api.simulate(next.formula);
+        if (rules === settingsVersion) reports.set(JSON.stringify(next.formula), report);
+      } catch (e) {
+        next.error = e instanceof Error ? e.message : String(e);
+      }
+    }
+  } finally {
+    filling = false;
+  }
+}
+
+/** Starts filling in results when the tab is opened. Call after the tabs themselves are set up. */
+export function initCompare(): void {
+  document.querySelector('.tab[data-tab="compare"]')?.addEventListener("click", () => void fillReports());
 }
 
 function headerCell(s: SavedFormula): HTMLElement {
@@ -61,11 +117,19 @@ function headerCell(s: SavedFormula): HTMLElement {
     await api.deleteFormula(s.name);
     void refreshCompare();
   });
-  return h("th", {}, h("label", { title: "Use as baseline" }, radio, " ", s.name), h("br"), load, " ", remove);
+  const simulate = h("button", { type: "button", title: "A big formula: this can take a minute" }, "Simulate");
+  simulate.addEventListener("click", () => {
+    asked.add(s.name);
+    renderCompare();
+    void fillReports();
+  });
+  const wait = !s.report && !s.error && waitsForAsk(s);
+  return h("th", {}, h("label", { title: "Use as baseline" }, radio, " ", s.name), h("br"), load, " ", remove, wait ? " " : null, wait ? simulate : null);
 }
 
 function cell(s: SavedFormula, metric: Metric, base: SavedFormula | undefined): HTMLElement {
-  if (!s.report) return h("td", { class: "bad", title: s.error ?? "" }, "error");
+  if (s.error) return h("td", { class: "bad", title: s.error }, "error");
+  if (!s.report) return waitsForAsk(s) ? h("td", { title: "Big formula: press Simulate" }, "–") : h("td", { title: "Simulating" }, "…");
   const v = metric.get(s.report);
   if (v === null || v === undefined) return h("td", {}, "–");
   if (!metric.numeric || typeof v !== "number") return h("td", {}, String(v));

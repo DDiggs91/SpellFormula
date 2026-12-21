@@ -4,6 +4,7 @@ import { api } from "../api.js";
 import { all, byId, h } from "../dom.js";
 import { emit } from "../events.js";
 import { state } from "../state.js";
+import { forgetReports } from "./compare.js";
 
 function renderSettings(): void {
   byId("settings-rows").replaceChildren(...state.settings.map((s) => h("tr", {},
@@ -26,6 +27,7 @@ async function saveSettings(): Promise<void> {
     return;
   }
   renderSettings();
+  forgetReports();
   emit("formula", { keepPanel: true }); // re-run the current formula
   emit("saved");
 }

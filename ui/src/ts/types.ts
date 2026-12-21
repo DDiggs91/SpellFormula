@@ -143,12 +143,13 @@ export interface SettingRow {
   description: string;
 }
 
-/** A saved formula with its report (GET /api/formulas). formula is null if the file is unreadable. */
+/** A saved formula (GET /api/formulas). formula is null if the file is unreadable. */
 export interface SavedFormula {
   name: string;
   formula: Formula | null;
-  report: Report | null;
   error: string | null;
+  /** Filled in by the Compare tab, which simulates each formula itself. */
+  report?: Report;
 }
 
 /** Every error response. */
