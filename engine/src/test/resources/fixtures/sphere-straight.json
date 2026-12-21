@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "name": "sphere-straight",
+  "nodes": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 2.0
+      }
+    },
+    {
+      "id": "a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 1.732051
+      }
+    },
+    {
+      "id": "out",
+      "kind": "output",
+      "position": {
+        "x": 1.969616,
+        "y": 0.0,
+        "z": -0.347296
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "battery",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "out"
+    }
+  ]
+}

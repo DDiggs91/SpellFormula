@@ -1,5 +1,7 @@
 package com.example.spellformula.format;
 
+import com.example.spellformula.engine.Curve;
+import com.example.spellformula.engine.Geometry;
 import com.example.spellformula.engine.Note;
 import com.example.spellformula.engine.Physics;
 import com.example.spellformula.engine.Report;
@@ -150,7 +152,7 @@ public final class Evaluator {
                 + " worst piece; each note earns 1 minus its ratio"));
         measures.add(unwanted(sounding, used));
 
-        double[] box = box(circuit.nodes());
+        double[] box = box(circuit);
         measures.add(size(WIDTH, box[0], intent.maxWidth()));
         measures.add(size(HEIGHT, box[1], intent.maxHeight()));
         if (box[2] > 0 || intent.maxDepth() != null) {   // listed only off the flat sheet
@@ -208,31 +210,39 @@ public final class Evaluator {
         return candidates.get(1).strength() / candidates.get(0).strength();
     }
 
-    private static double[] box(List<Node> nodes) {
-        double minX = Double.POSITIVE_INFINITY, maxX = Double.NEGATIVE_INFINITY;
-        double minY = Double.POSITIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
-        double minZ = Double.POSITIVE_INFINITY, maxZ = Double.NEGATIVE_INFINITY;
-        for (Node n : nodes) {
-            minZ = Math.min(minZ, n.position().z());
-            maxZ = Math.max(maxZ, n.position().z());
-            minX = Math.min(minX, n.position().x());
-            maxX = Math.max(maxX, n.position().x());
-            minY = Math.min(minY, n.position().y());
-            maxY = Math.max(maxY, n.position().y());
+    /** The circuit's bounding box {width, height, depth}, including where its lines curve out. */
+    private static double[] box(FormulaDocument doc) {
+        double[] min = {Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY};
+        double[] max = {Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY};
+        List<double[]> points = new ArrayList<>(doc.nodes().stream().map(n -> Surfaces.xyz(n.position())).toList());
+        forEachLine(doc, (curve, a, b) -> points.addAll(List.of(Curve.polyline(curve, a, b))));
+        for (double[] p : points) {
+            for (int k = 0; k < 3; k++) {
+                min[k] = Math.min(min[k], p[k]);
+                max[k] = Math.max(max[k], p[k]);
+            }
         }
-        return new double[] {maxX - minX, maxY - minY, maxZ - minZ};
+        return points.isEmpty() ? new double[3] : new double[] {max[0] - min[0], max[1] - min[1], max[2] - min[2]};
     }
 
     private static double lineLength(FormulaDocument doc) {
+        double[] total = {0};
+        forEachLine(doc, (curve, a, b) -> total[0] += curve == null ? Geometry.distance(a, b) : curve.length(a, b));
+        return total[0];
+    }
+
+    private interface LineVisitor {
+        void visit(Curve curve, double[] a, double[] b);
+    }
+
+    private static void forEachLine(FormulaDocument doc, LineVisitor visitor) {
         Map<String, Node> byId = new HashMap<>();
         doc.nodes().forEach(n -> byId.put(n.id(), n));
-        double total = 0;
-        for (FormulaDocument.Line l : doc.lines()) {
-            var a = byId.get(l.from()).position();
-            var b = byId.get(l.to()).position();
-            total += Math.sqrt(Math.pow(a.x() - b.x(), 2) + Math.pow(a.y() - b.y(), 2) + Math.pow(a.z() - b.z(), 2));
+        Curve[] curves = Surfaces.curves(doc);
+        for (int i = 0; i < curves.length; i++) {
+            FormulaDocument.Line l = doc.lines().get(i);
+            visitor.visit(curves[i], Surfaces.xyz(byId.get(l.from()).position()), Surfaces.xyz(byId.get(l.to()).position()));
         }
-        return total;
     }
 
     /**

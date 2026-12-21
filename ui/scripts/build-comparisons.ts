@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Formula, FormulaNode, GlyphType, Intent, Position } from "../src/ts/generated/formula.ts";
+import type { Formula, FormulaNode, FormulaObject, GlyphType, Intent, Position } from "../src/ts/generated/formula.ts";
 
 interface Comparison {
   file: string;
@@ -89,6 +89,13 @@ function parsePaths(paths: string[]): Formula {
   return f;
 }
 
+/** The lowest and highest y an object reaches. */
+function yRange(o: FormulaObject): number[] {
+  const half = o.shape === "box" ? o.height / 2
+    : o.shape === "sphere" || o.axis !== "y" ? o.radius : o.length / 2;
+  return [o.position.y - half, o.position.y + half];
+}
+
 function writeJson(path: string, value: unknown): void {
   writeFileSync(path, JSON.stringify(value, null, 2) + "\n");
 }
@@ -113,12 +120,19 @@ for (const { file, label, intent, circuits } of comparisons) {
     const f = load(circuit);
     const battery = f.nodes.find((n) => n.kind === "battery")?.id;
     const rename = (id: string): string => (id === battery ? circuit.label : `${i + 1}.${id}`);
-    const ys = f.nodes.map((n) => n.position.y);
+    const objects = f.objects ?? [];
+    const ys = [...f.nodes.map((n) => n.position.y), ...objects.flatMap(yRange)];
     const dy = top - Math.floor(Math.min(...ys));
+    const renameObject = (id: string): string => `${i + 1}.${id}`;
     for (const n of f.nodes) {
-      board.nodes.push({ ...n, id: rename(n.id), position: { ...n.position, y: n.position.y + dy } } as FormulaNode);
+      const moved = { ...n, id: rename(n.id), position: { ...n.position, y: n.position.y + dy } } as FormulaNode;
+      if (n.on !== undefined) moved.on = renameObject(n.on);
+      board.nodes.push(moved);
     }
     for (const l of f.lines) board.lines.push({ from: rename(l.from), to: rename(l.to) });
+    for (const o of objects) {
+      (board.objects ??= []).push({ ...o, id: renameObject(o.id), position: { ...o.position, y: o.position.y + dy } });
+    }
     top = Math.ceil(Math.max(...ys)) + dy + GAP;
   });
   writeJson(join(examples, file), board);

@@ -270,5 +270,21 @@
   {"file": "compare-loop-bare-or-pinned.json", "label": "Bare ring or pinned by a glyph", "group": "Loops", "circuits": [
     {"label": "bare", "paths": ["bat@0,0 .@2,0 .@4,0 .@4,2 .@2,2 @2,0"]},
     {"label": "pinned", "paths": ["bat@0,0 .@2,0 .@4,0 A@4,2 .@2,2 @2,0"]}
+  ]},
+  {"file": "compare-object-plate.json", "label": "Plate: a formula on each side", "group": "Objects", "circuits": [
+    {"label": "thin-1", "fixture": "plate-thin"},
+    {"label": "thick-6", "fixture": "plate-thick"}
+  ]},
+  {"file": "compare-object-staff.json", "label": "Ring round a staff, or straight", "group": "Objects", "circuits": [
+    {"label": "round-staff", "fixture": "staff-ring"},
+    {"label": "straight", "fixture": "staff-ring-straight"}
+  ]},
+  {"file": "compare-object-sphere.json", "label": "Down a sphere, or straight", "group": "Objects", "circuits": [
+    {"label": "on-sphere", "fixture": "sphere-arc"},
+    {"label": "straight", "fixture": "sphere-straight"}
+  ]},
+  {"file": "compare-object-cube.json", "label": "Over a cube's edge, or flat", "group": "Objects", "circuits": [
+    {"label": "over-edge", "fixture": "cube-edge"},
+    {"label": "flat", "fixture": "cube-flat"}
   ]}
 ]

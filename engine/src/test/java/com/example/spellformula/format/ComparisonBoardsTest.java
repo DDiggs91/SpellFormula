@@ -69,9 +69,12 @@ class ComparisonBoardsTest {
         FormulaDocument circuit = BoardSimulator.circuits(board, PHYSICS).stream()
                 .filter(c -> c.nodes().stream().anyMatch(n -> n.id().equals(battery))).findFirst().orElseThrow();
         var origin = circuit.nodes().stream().filter(n -> n.id().equals(battery)).findFirst().orElseThrow().position();
+        java.util.function.UnaryOperator<FormulaDocument.Position> move = p -> new FormulaDocument.Position(
+                p.x() - origin.x(), p.y() - origin.y(), p.z() - origin.z());
         return new FormulaDocument(1, battery, circuit.nodes().stream().map(n -> new FormulaDocument.Node(n.id(), n.kind(),
-                n.glyph(), n.size(), n.tuner(), new FormulaDocument.Position(
-                        n.position().x() - origin.x(), n.position().y() - origin.y(), 0))).toList(), circuit.lines());
+                n.glyph(), n.size(), n.tuner(), move.apply(n.position()), n.on())).toList(), circuit.lines(),
+                circuit.objectList().stream().map(b -> new FormulaDocument.Body(b.id(), b.shape(), move.apply(b.position()),
+                        b.width(), b.height(), b.depth(), b.radius(), b.length(), b.axis())).toList(), null);
     }
 
     /** The same up to rounding: where a formula sits on the board must not matter. */

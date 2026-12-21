@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "name": "staff-ring-straight",
+  "nodes": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    },
+    {
+      "id": "a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 1.0
+      }
+    },
+    {
+      "id": "j",
+      "kind": "joint",
+      "position": {
+        "x": 2.5,
+        "y": 0.0,
+        "z": 1.0
+      }
+    },
+    {
+      "id": "e",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 2.5,
+        "y": -0.866025,
+        "z": -0.5
+      }
+    },
+    {
+      "id": "q",
+      "kind": "joint",
+      "position": {
+        "x": 2.5,
+        "y": 0.866025,
+        "z": -0.5
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "battery",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "j"
+    },
+    {
+      "from": "j",
+      "to": "e"
+    },
+    {
+      "from": "e",
+      "to": "q"
+    },
+    {
+      "from": "q",
+      "to": "j"
+    }
+  ]
+}

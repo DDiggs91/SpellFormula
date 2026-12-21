@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "name": "Plate: a formula on each side",
+  "nodes": [
+    {
+      "id": "thin-1",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 0.5
+      },
+      "on": "1.plate"
+    },
+    {
+      "id": "1.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 1,
+        "z": 0.5
+      },
+      "on": "1.plate"
+    },
+    {
+      "id": "1.out",
+      "kind": "output",
+      "position": {
+        "x": 4,
+        "y": 1,
+        "z": 0.5
+      },
+      "on": "1.plate"
+    },
+    {
+      "id": "1.p",
+      "kind": "joint",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": -0.5
+      },
+      "on": "1.plate"
+    },
+    {
+      "id": "1.e",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 1,
+        "z": -0.5
+      },
+      "on": "1.plate"
+    },
+    {
+      "id": "1.q",
+      "kind": "joint",
+      "position": {
+        "x": 4,
+        "y": 1,
+        "z": -0.5
+      },
+      "on": "1.plate"
+    },
+    {
+      "id": "thick-6",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 9,
+        "z": 3
+      },
+      "on": "2.plate"
+    },
+    {
+      "id": "2.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 9,
+        "z": 3
+      },
+      "on": "2.plate"
+    },
+    {
+      "id": "2.out",
+      "kind": "output",
+      "position": {
+        "x": 4,
+        "y": 9,
+        "z": 3
+      },
+      "on": "2.plate"
+    },
+    {
+      "id": "2.p",
+      "kind": "joint",
+      "position": {
+        "x": 0,
+        "y": 9,
+        "z": -3
+      },
+      "on": "2.plate"
+    },
+    {
+      "id": "2.e",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 9,
+        "z": -3
+      },
+      "on": "2.plate"
+    },
+    {
+      "id": "2.q",
+      "kind": "joint",
+      "position": {
+        "x": 4,
+        "y": 9,
+        "z": -3
+      },
+      "on": "2.plate"
+    }
+  ],
+  "lines": [
+    {
+      "from": "thin-1",
+      "to": "1.a"
+    },
+    {
+      "from": "1.a",
+      "to": "1.out"
+    },
+    {
+      "from": "1.p",
+      "to": "1.e"
+    },
+    {
+      "from": "1.e",
+      "to": "1.q"
+    },
+    {
+      "from": "thick-6",
+      "to": "2.a"
+    },
+    {
+      "from": "2.a",
+      "to": "2.out"
+    },
+    {
+      "from": "2.p",
+      "to": "2.e"
+    },
+    {
+      "from": "2.e",
+      "to": "2.q"
+    }
+  ],
+  "objects": [
+    {
+      "id": "1.plate",
+      "shape": "box",
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "width": 6,
+      "height": 2,
+      "depth": 1
+    },
+    {
+      "id": "2.plate",
+      "shape": "box",
+      "position": {
+        "x": 2,
+        "y": 9,
+        "z": 0
+      },
+      "width": 6,
+      "height": 2,
+      "depth": 6
+    }
+  ]
+}

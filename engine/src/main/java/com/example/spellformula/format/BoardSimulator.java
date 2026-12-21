@@ -1,5 +1,6 @@
 package com.example.spellformula.format;
 
+import com.example.spellformula.engine.Curve;
 import com.example.spellformula.engine.Geometry;
 import com.example.spellformula.engine.Physics;
 import com.example.spellformula.engine.Report;
@@ -65,15 +66,18 @@ public final class BoardSimulator {
             join(group, index.get(l.from()), index.get(l.to()));
         }
         double reach = Math.max(physics.get("link.reach"), physics.get("link.touch"));
-        double[][] segments = doc.lines().stream().map(l -> {
-            Position a = nodes.get(index.get(l.from())).position(), b = nodes.get(index.get(l.to())).position();
-            return new double[] {a.x(), a.y(), a.z(), b.x(), b.y(), b.z()};
-        }).toArray(double[][]::new);
+        Curve[] curves = Surfaces.curves(doc);
+        double[][][] segments = new double[doc.lines().size()][][];   // each line as a polyline
+        for (int i = 0; i < segments.length; i++) {
+            Line l = doc.lines().get(i);
+            segments[i] = Curve.polyline(curves[i], Surfaces.xyz(nodes.get(index.get(l.from())).position()),
+                    Surfaces.xyz(nodes.get(index.get(l.to())).position()));
+        }
         int[] lineNode = doc.lines().stream().mapToInt(l -> index.get(l.from())).toArray();
         for (int i = 0; i < segments.length; i++) {
             for (int j = 0; j < i; j++) {
                 if (root(group, lineNode[i]) != root(group, lineNode[j])) {
-                    double gap = distance(segments[i], segments[j]);
+                    double gap = Curve.distance(segments[i], segments[j]);
                     if (gap < reach || gap == 0) {
                         join(group, lineNode[i], lineNode[j]);
                     }
@@ -105,18 +109,18 @@ public final class BoardSimulator {
         }
         return IntStream.range(0, batteries.size()).mapToObj(c -> new FormulaDocument(doc.schemaVersion(), doc.name(),
                 IntStream.range(0, nodes.size()).filter(i -> circuit[i] == c).mapToObj(nodes::get).toList(),
-                doc.lines().stream().filter(l -> circuit[index.get(l.from())] == c).toList(), doc.intent())).toList();
+                doc.lines().stream().filter(l -> circuit[index.get(l.from())] == c).toList(), doc.objects(), doc.intent())).toList();
     }
 
     private static int nearestCircuit(int loose, int[] group, Map<Integer, Integer> circuitOf, List<Node> nodes,
-            List<Integer> batteries, double[][] segments, int[] lineNode) {
-        List<double[]> own = shapes(loose, group, nodes, segments, lineNode);
+            List<Integer> batteries, double[][][] segments, int[] lineNode) {
+        List<double[][]> own = shapes(loose, group, nodes, segments, lineNode);
         int best = 0;
         double bestGap = Double.POSITIVE_INFINITY;
         for (int c = 0; c < batteries.size(); c++) {
-            for (double[] theirs : shapes(root(group, batteries.get(c)), group, nodes, segments, lineNode)) {
-                for (double[] mine : own) {
-                    double gap = distance(mine, theirs);
+            for (double[][] theirs : shapes(root(group, batteries.get(c)), group, nodes, segments, lineNode)) {
+                for (double[][] mine : own) {
+                    double gap = Curve.distance(mine, theirs);
                     if (gap < bestGap) {
                         bestGap = gap;
                         best = c;
@@ -128,14 +132,14 @@ public final class BoardSimulator {
     }
 
     /** A group's lines and points, as segments (a point is a segment with no length). */
-    private static List<double[]> shapes(int g, int[] group, List<Node> nodes, double[][] segments, int[] lineNode) {
-        List<double[]> out = new ArrayList<>();
+    private static List<double[][]> shapes(int g, int[] group, List<Node> nodes, double[][][] segments, int[] lineNode) {
+        List<double[][]> out = new ArrayList<>();
         for (int i = 0; i < segments.length; i++) {
             if (root(group, lineNode[i]) == g) out.add(segments[i]);
         }
         for (int i = 0; i < nodes.size(); i++) {
             Position p = nodes.get(i).position();
-            if (root(group, i) == g) out.add(new double[] {p.x(), p.y(), p.z(), p.x(), p.y(), p.z()});
+            if (root(group, i) == g) out.add(new double[][] {Surfaces.xyz(p), Surfaces.xyz(p)});
         }
         return out;
     }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:spellformula:schema:formula:1",
   "title": "Formula",
-  "description": "A spell formula on a 3D board: points (nodes) joined by straight lines. The schema describes any layout; limits that apply only to the current simulator (such as at least one battery) are checked by the loader, not here.",
+  "description": "A spell formula in 3D: points (nodes) joined by lines, and optional objects (boxes, spheres, cylinders) the points can sit on. A line is straight, unless both its ends are on the same curved surface, where it follows that surface the shortest way. The schema describes any layout; limits that apply only to the current simulator (such as at least one battery) are checked by the loader, not here.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "nodes", "lines"],
@@ -26,9 +26,14 @@
       "items": { "$ref": "#/$defs/node" }
     },
     "lines": {
-      "description": "Straight lines between two nodes, by id. A node with one line is an open end.",
+      "description": "Lines between two nodes, by id. A node with one line is an open end.",
       "type": "array",
       "items": { "$ref": "#/$defs/line" }
+    },
+    "objects": {
+      "description": "Objects the formula is carved on. Ids must be unique among objects. They only help place points and shape lines: the hum passes through them at full strength.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/object" }
     },
     "intent": { "$ref": "#/$defs/intent" }
   },
@@ -130,7 +135,8 @@
       "properties": {
         "id": { "$ref": "#/$defs/nodeId" },
         "kind": { "const": "battery" },
-        "position": { "$ref": "#/$defs/position" }
+        "position": { "$ref": "#/$defs/position" },
+        "on": { "$ref": "#/$defs/onObject" }
       }
     },
     "glyphNode": {
@@ -145,7 +151,8 @@
         "glyph": { "$ref": "#/$defs/glyphType" },
         "size": { "type": "number", "exclusiveMinimum": 0 },
         "tuner": { "$ref": "#/$defs/octaveTuner" },
-        "position": { "$ref": "#/$defs/position" }
+        "position": { "$ref": "#/$defs/position" },
+        "on": { "$ref": "#/$defs/onObject" }
       }
     },
     "octaveTuner": {
@@ -172,7 +179,8 @@
       "properties": {
         "id": { "$ref": "#/$defs/nodeId" },
         "kind": { "const": "joint" },
-        "position": { "$ref": "#/$defs/position" }
+        "position": { "$ref": "#/$defs/position" },
+        "on": { "$ref": "#/$defs/onObject" }
       }
     },
     "outputNode": {
@@ -184,7 +192,64 @@
       "properties": {
         "id": { "$ref": "#/$defs/nodeId" },
         "kind": { "const": "output" },
-        "position": { "$ref": "#/$defs/position" }
+        "position": { "$ref": "#/$defs/position" },
+        "on": { "$ref": "#/$defs/onObject" }
+      }
+    },
+    "onObject": {
+      "description": "The id of the object whose surface this point is on (within 0.01). A line between two points on the same curved surface follows it; a line between two different faces of one object is refused, since it would cut through.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+    },
+    "object": {
+      "title": "FormulaObject",
+      "oneOf": [
+        { "$ref": "#/$defs/boxObject" },
+        { "$ref": "#/$defs/sphereObject" },
+        { "$ref": "#/$defs/cylinderObject" }
+      ]
+    },
+    "boxObject": {
+      "title": "BoxObject",
+      "description": "A box with flat faces, square to the axes and centred on position: a plate (thin in one direction) or a cube. Lines on a face are straight; a line over an edge needs a point on the edge.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "position", "width", "height", "depth"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
+        "shape": { "const": "box" },
+        "position": { "$ref": "#/$defs/position" },
+        "width": { "description": "Size along x.", "type": "number", "exclusiveMinimum": 0 },
+        "height": { "description": "Size along y.", "type": "number", "exclusiveMinimum": 0 },
+        "depth": { "description": "Size along z.", "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "sphereObject": {
+      "title": "SphereObject",
+      "description": "A sphere centred on position. A line between two points on it follows the great circle the short way; exactly opposite points need a point between them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "position", "radius"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
+        "shape": { "const": "sphere" },
+        "position": { "$ref": "#/$defs/position" },
+        "radius": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "cylinderObject": {
+      "title": "CylinderObject",
+      "description": "A cylinder such as a staff, with flat ends, centred on position. A line between two points on its side winds round it the short way (a straight line on the unrolled side); points exactly opposite need a point between them. A line between two points on the rim follows the side.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "shape", "position", "radius", "length", "axis"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,64}$" },
+        "shape": { "const": "cylinder" },
+        "position": { "$ref": "#/$defs/position" },
+        "radius": { "type": "number", "exclusiveMinimum": 0 },
+        "length": { "type": "number", "exclusiveMinimum": 0 },
+        "axis": { "description": "The direction it runs in.", "enum": ["x", "y", "z"] }
       }
     },
     "line": {

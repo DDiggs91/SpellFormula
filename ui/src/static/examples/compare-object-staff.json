@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "name": "Ring round a staff, or straight",
+  "nodes": [
+    {
+      "id": "round-staff",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 1,
+        "z": 1
+      },
+      "on": "1.staff"
+    },
+    {
+      "id": "1.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "on": "1.staff"
+    },
+    {
+      "id": "1.j",
+      "kind": "joint",
+      "position": {
+        "x": 2.5,
+        "y": 1,
+        "z": 1
+      },
+      "on": "1.staff"
+    },
+    {
+      "id": "1.e",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 2.5,
+        "y": 0.13397499999999996,
+        "z": -0.5
+      },
+      "on": "1.staff"
+    },
+    {
+      "id": "1.q",
+      "kind": "joint",
+      "position": {
+        "x": 2.5,
+        "y": 1.866025,
+        "z": -0.5
+      },
+      "on": "1.staff"
+    },
+    {
+      "id": "straight",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 9,
+        "z": 1
+      }
+    },
+    {
+      "id": "2.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 9,
+        "z": 1
+      }
+    },
+    {
+      "id": "2.j",
+      "kind": "joint",
+      "position": {
+        "x": 2.5,
+        "y": 9,
+        "z": 1
+      }
+    },
+    {
+      "id": "2.e",
+      "kind": "glyph",
+      "glyph": "ETA",
+      "size": 1,
+      "position": {
+        "x": 2.5,
+        "y": 8.133975,
+        "z": -0.5
+      }
+    },
+    {
+      "id": "2.q",
+      "kind": "joint",
+      "position": {
+        "x": 2.5,
+        "y": 9.866025,
+        "z": -0.5
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "round-staff",
+      "to": "1.a"
+    },
+    {
+      "from": "1.a",
+      "to": "1.j"
+    },
+    {
+      "from": "1.j",
+      "to": "1.e"
+    },
+    {
+      "from": "1.e",
+      "to": "1.q"
+    },
+    {
+      "from": "1.q",
+      "to": "1.j"
+    },
+    {
+      "from": "straight",
+      "to": "2.a"
+    },
+    {
+      "from": "2.a",
+      "to": "2.j"
+    },
+    {
+      "from": "2.j",
+      "to": "2.e"
+    },
+    {
+      "from": "2.e",
+      "to": "2.q"
+    },
+    {
+      "from": "2.q",
+      "to": "2.j"
+    }
+  ],
+  "objects": [
+    {
+      "id": "1.staff",
+      "shape": "cylinder",
+      "position": {
+        "x": 2,
+        "y": 1,
+        "z": 0
+      },
+      "radius": 1,
+      "length": 8,
+      "axis": "x"
+    }
+  ]
+}

@@ -3,8 +3,8 @@ package com.example.spellformula.engine;
 import java.util.List;
 
 /**
- * A formula in 3D space, as the simulator sees it: one battery, points (nodes) and straight lines
- * between them. Build one from the JSON format with {@code FormulaFormat.toFormula}.
+ * A formula in 3D space, as the simulator sees it: one battery, points (nodes) and lines between
+ * them, straight or following a curved surface. Build one from the JSON format with {@code FormulaFormat.toFormula}.
  *
  * <p>Lines refer to nodes by index; {@link #BATTERY} (-1) is the battery. A node with one line is
  * an open end: a dead end if it is a glyph, an output if it is an output. Points not joined to the
@@ -68,8 +68,17 @@ public record Formula(String name, Battery battery, List<Node> nodes, List<Line>
         }
     }
 
-    /** A straight line between two nodes (or a node and the battery). */
-    public record Line(int from, int to) {}
+    /**
+     * A line between two nodes (or a node and the battery): straight when curve is null, otherwise
+     * following the curved surface it is carved on.
+     */
+    public record Line(int from, int to, Curve curve) {
+
+        /** A straight line. */
+        public Line(int from, int to) {
+            this(from, to, null);
+        }
+    }
 
     /** The formula's mana source. Its end of the line is held still. */
     public record Battery(String id, double x, double y, double z) {

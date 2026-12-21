@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "name": "cube-flat",
+  "nodes": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "id": "a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "id": "edge",
+      "kind": "joint",
+      "position": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": 0.0
+      }
+    },
+    {
+      "id": "out",
+      "kind": "output",
+      "position": {
+        "x": 4.0,
+        "y": 0.0,
+        "z": 0.0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "battery",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "edge"
+    },
+    {
+      "from": "edge",
+      "to": "out"
+    }
+  ]
+}

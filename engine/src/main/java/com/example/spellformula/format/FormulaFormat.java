@@ -1,5 +1,6 @@
 package com.example.spellformula.format;
 
+import com.example.spellformula.engine.Curve;
 import com.example.spellformula.engine.Formula;
 import com.networknt.schema.Error;
 import com.networknt.schema.Schema;
@@ -28,10 +29,10 @@ import tools.jackson.databind.node.ObjectNode;
  *
  * <p>Checks come in three layers:
  * <ol>
- *   <li>{@link #read}: the JSON must match the schema, ids must be unique and every line must name
- *       nodes that exist.
+ *   <li>{@link #read}: the JSON must match the schema, ids must be unique, every line must name
+ *       nodes that exist, and points and lines must fit the objects they are on ({@link Surfaces}).
  *   <li>{@link #checkBoard}: limits of the current simulator, which the schema itself does not
- *       impose: at least one battery, and every z is 0 (the board is flat for now). {@link
+ *       impose: at least one battery. {@link
  *       BoardSimulator} then divides the board into circuits of one battery each, and {@link
  *       #toFormula} converts each circuit.
  *   <li>The simulator's own checks on the layout (crossing lines, splits of more than 3, ...).
@@ -79,6 +80,7 @@ public final class FormulaFormat {
         }
         FormulaDocument doc = MAPPER.treeToValue(tree, FormulaDocument.class);
         checkReferences(doc);
+        Surfaces.check(doc);
         return doc;
     }
 
@@ -127,9 +129,12 @@ public final class FormulaFormat {
                 case BATTERY -> throw new IllegalStateException("Second battery");
             });
         }
-        List<Formula.Line> lines = doc.lines().stream()
-                .map(l -> new Formula.Line(index.get(l.from()), index.get(l.to())))
-                .toList();
+        Curve[] curves = Surfaces.curves(doc);
+        List<Formula.Line> lines = new ArrayList<>();
+        for (int i = 0; i < doc.lines().size(); i++) {
+            FormulaDocument.Line l = doc.lines().get(i);
+            lines.add(new Formula.Line(index.get(l.from()), index.get(l.to()), curves[i]));
+        }
         Formula.Battery bat = new Formula.Battery(battery.id(), battery.position().x(), battery.position().y(),
                 battery.position().z());
         return new Formula(doc.name(), bat, nodes, lines);
@@ -146,17 +151,19 @@ public final class FormulaFormat {
         // problem. Where its kind is known, check it against that kind's schema alone instead.
         Set<String> problems = new LinkedHashSet<>();
         Set<String> explained = new HashSet<>();
-        JsonNode nodes = tree.path("nodes");
-        for (int i = 0; i < nodes.size(); i++) {
-            JsonNode node = nodes.get(i);
-            Schema kindSchema = nodeSchema(node.path("kind").asString(""));
-            if (kindSchema == null) {
-                continue;
-            }
-            String where = "/nodes/" + i;
-            explained.add(where);
-            for (Error e : kindSchema.validate(node)) {
-                problems.add(describe(where, e));
+        for (String[] list : new String[][] {{"nodes", "kind", "Node"}, {"objects", "shape", "Object"}}) {
+            JsonNode items = tree.path(list[0]);
+            for (int i = 0; i < items.size(); i++) {
+                JsonNode item = items.get(i);
+                Schema kindSchema = defSchema(item.path(list[1]).asString("") + list[2]);
+                if (kindSchema == null) {
+                    continue;
+                }
+                String where = "/" + list[0] + "/" + i;
+                explained.add(where);
+                for (Error e : kindSchema.validate(item)) {
+                    problems.add(describe(where, e));
+                }
             }
         }
         for (Error e : errors) {
@@ -174,9 +181,11 @@ public final class FormulaFormat {
         return (at.isEmpty() ? "(top level)" : at) + ": " + e.getMessage();
     }
 
-    /** The schema for one kind of node, or null if there is no such kind. */
-    private static synchronized Schema nodeSchema(String kind) {
-        String def = kind + "Node";
+    /** The schema for one definition, such as glyphNode or sphereObject, or null if there is none. */
+    private static synchronized Schema defSchema(String def) {
+        if (def.startsWith("Node") || def.startsWith("Object")) {
+            return null;
+        }
         if (!SCHEMA_NODE.path("$defs").has(def)) {
             return null;
         }

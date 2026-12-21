@@ -39,13 +39,14 @@ export function makeNode(
     : { id, kind: piece.kind, position };
 }
 
-/** The same node as another kind, keeping its id and place. */
+/** The same node as another kind, keeping its id, place and the object it is on. */
 export function withKind(node: FormulaNode, kind: FormulaNode["kind"], defaultGlyph: GlyphType): FormulaNode {
-  const { id, position } = node;
+  const { id, position, on } = node;
+  const place = on === undefined ? { position } : { position, on };
   if (kind === "glyph") {
-    return node.kind === "glyph" ? node : { id, kind, glyph: defaultGlyph, size: 1, position };
+    return node.kind === "glyph" ? node : { id, kind, glyph: defaultGlyph, size: 1, ...place };
   }
-  return { id, kind, position };
+  return { id, kind, ...place };
 }
 
 export function replaceNode(f: Formula, node: FormulaNode): void {

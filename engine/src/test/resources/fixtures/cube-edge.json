@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "name": "cube-edge",
+  "nodes": [
+    {
+      "id": "battery",
+      "kind": "battery",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 1.5
+      },
+      "on": "cube"
+    },
+    {
+      "id": "a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1.0,
+        "y": 0.0,
+        "z": 1.5
+      },
+      "on": "cube"
+    },
+    {
+      "id": "edge",
+      "kind": "joint",
+      "position": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": 1.5
+      },
+      "on": "cube"
+    },
+    {
+      "id": "out",
+      "kind": "output",
+      "position": {
+        "x": 1.5,
+        "y": 0.0,
+        "z": -1.0
+      },
+      "on": "cube"
+    }
+  ],
+  "lines": [
+    {
+      "from": "battery",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "edge"
+    },
+    {
+      "from": "edge",
+      "to": "out"
+    }
+  ],
+  "objects": [
+    {
+      "id": "cube",
+      "shape": "box",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "width": 3,
+      "height": 3,
+      "depth": 3
+    }
+  ]
+}

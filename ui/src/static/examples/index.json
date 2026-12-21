@@ -323,5 +323,25 @@
     "file": "compare-loop-bare-or-pinned.json",
     "label": "Bare ring or pinned by a glyph",
     "group": "Loops"
+  },
+  {
+    "file": "compare-object-plate.json",
+    "label": "Plate: a formula on each side",
+    "group": "Objects"
+  },
+  {
+    "file": "compare-object-staff.json",
+    "label": "Ring round a staff, or straight",
+    "group": "Objects"
+  },
+  {
+    "file": "compare-object-sphere.json",
+    "label": "Down a sphere, or straight",
+    "group": "Objects"
+  },
+  {
+    "file": "compare-object-cube.json",
+    "label": "Over a cube's edge, or flat",
+    "group": "Objects"
   }
 ]

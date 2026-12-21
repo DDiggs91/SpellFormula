@@ -12,7 +12,8 @@ import java.util.List;
  * <p>Nodes are points on a 3D board, named by id; lines join two nodes by id.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines, Intent intent) {
+public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines, List<Body> objects,
+        Intent intent) {
 
     /** The format version this code reads and writes. */
     public static final int SCHEMA_VERSION = 1;
@@ -20,11 +21,22 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
     public FormulaDocument {
         nodes = nodes == null ? List.of() : List.copyOf(nodes);
         lines = lines == null ? List.of() : List.copyOf(lines);
+        objects = objects == null || objects.isEmpty() ? null : List.copyOf(objects);   // absent on a flat board
     }
 
-    /** A formula with no intent. */
+    /** A formula with no objects. */
+    public FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines, Intent intent) {
+        this(schemaVersion, name, nodes, lines, null, intent);
+    }
+
+    /** A formula with no objects and no intent. */
     public FormulaDocument(int schemaVersion, String name, List<Node> nodes, List<Line> lines) {
-        this(schemaVersion, name, nodes, lines, null);
+        this(schemaVersion, name, nodes, lines, null, null);
+    }
+
+    /** The objects, or an empty list when there are none. */
+    public List<Body> objectList() {
+        return objects == null ? List.of() : objects;
     }
 
     public enum Kind {
@@ -34,12 +46,52 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
         @JsonProperty("output") OUTPUT
     }
 
-    /** A point on the board. glyph, size and tuner are set for glyphs only; tuner is optional. */
+    /**
+     * A point on the board. glyph, size and tuner are set for glyphs only; tuner is optional. on is the id
+     * of the object whose surface the point is on, or null.
+     */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public record Node(String id, Kind kind, GlyphType glyph, Double size, Tuner tuner, Position position) {
+    public record Node(String id, Kind kind, GlyphType glyph, Double size, Tuner tuner, Position position, String on) {
+
+        public Node(String id, Kind kind, GlyphType glyph, Double size, Tuner tuner, Position position) {
+            this(id, kind, glyph, size, tuner, position, null);
+        }
 
         public Node(String id, Kind kind, GlyphType glyph, Double size, Position position) {
-            this(id, kind, glyph, size, null, position);
+            this(id, kind, glyph, size, null, position, null);
+        }
+    }
+
+    public enum Shape {
+        @JsonProperty("box") BOX,
+        @JsonProperty("sphere") SPHERE,
+        @JsonProperty("cylinder") CYLINDER
+    }
+
+    public enum Axis {
+        @JsonProperty("x") X,
+        @JsonProperty("y") Y,
+        @JsonProperty("z") Z
+    }
+
+    /**
+     * An object the formula is carved on, square to the axes, centred on position. A box has width, height
+     * and depth (along x, y, z); a sphere a radius; a cylinder a radius, length and axis.
+     */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Body(String id, Shape shape, Position position, Double width, Double height, Double depth,
+            Double radius, Double length, Axis axis) {
+
+        public static Body box(String id, Position centre, double width, double height, double depth) {
+            return new Body(id, Shape.BOX, centre, width, height, depth, null, null, null);
+        }
+
+        public static Body sphere(String id, Position centre, double radius) {
+            return new Body(id, Shape.SPHERE, centre, null, null, null, radius, null, null);
+        }
+
+        public static Body cylinder(String id, Position centre, double radius, double length, Axis axis) {
+            return new Body(id, Shape.CYLINDER, centre, null, null, null, radius, length, axis);
         }
     }
 
@@ -49,7 +101,7 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
     /** Board coordinates. z is the height above the board's plane. */
     public record Position(double x, double y, double z) {}
 
-    /** A straight line between two nodes, by id. */
+    /** A line between two nodes, by id: straight, or following the curved surface both ends are on. */
     public record Line(String from, String to) {}
 
     /**
@@ -73,6 +125,6 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
     }
 
     public FormulaDocument withName(String newName) {
-        return new FormulaDocument(schemaVersion, newName, nodes, lines, intent);
+        return new FormulaDocument(schemaVersion, newName, nodes, lines, objects, intent);
     }
 }

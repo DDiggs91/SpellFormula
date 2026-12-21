@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "name": "Over a cube's edge, or flat",
+  "nodes": [
+    {
+      "id": "over-edge",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 1.5
+      },
+      "on": "1.cube"
+    },
+    {
+      "id": "1.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 1.5
+      },
+      "on": "1.cube"
+    },
+    {
+      "id": "1.edge",
+      "kind": "joint",
+      "position": {
+        "x": 1.5,
+        "y": 2,
+        "z": 1.5
+      },
+      "on": "1.cube"
+    },
+    {
+      "id": "1.out",
+      "kind": "output",
+      "position": {
+        "x": 1.5,
+        "y": 2,
+        "z": -1
+      },
+      "on": "1.cube"
+    },
+    {
+      "id": "flat",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 10,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 10,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.edge",
+      "kind": "joint",
+      "position": {
+        "x": 1.5,
+        "y": 10,
+        "z": 0
+      }
+    },
+    {
+      "id": "2.out",
+      "kind": "output",
+      "position": {
+        "x": 4,
+        "y": 10,
+        "z": 0
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "over-edge",
+      "to": "1.a"
+    },
+    {
+      "from": "1.a",
+      "to": "1.edge"
+    },
+    {
+      "from": "1.edge",
+      "to": "1.out"
+    },
+    {
+      "from": "flat",
+      "to": "2.a"
+    },
+    {
+      "from": "2.a",
+      "to": "2.edge"
+    },
+    {
+      "from": "2.edge",
+      "to": "2.out"
+    }
+  ],
+  "objects": [
+    {
+      "id": "1.cube",
+      "shape": "box",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "width": 3,
+      "height": 3,
+      "depth": 3
+    }
+  ]
+}

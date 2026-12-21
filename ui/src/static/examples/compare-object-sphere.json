@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "name": "Down a sphere, or straight",
+  "nodes": [
+    {
+      "id": "on-sphere",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 2
+      },
+      "on": "1.ball"
+    },
+    {
+      "id": "1.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 2,
+        "z": 1.732051
+      },
+      "on": "1.ball"
+    },
+    {
+      "id": "1.out",
+      "kind": "output",
+      "position": {
+        "x": 1.969616,
+        "y": 2,
+        "z": -0.347296
+      },
+      "on": "1.ball"
+    },
+    {
+      "id": "straight",
+      "kind": "battery",
+      "position": {
+        "x": 0,
+        "y": 10,
+        "z": 2
+      }
+    },
+    {
+      "id": "2.a",
+      "kind": "glyph",
+      "glyph": "UPSILON",
+      "size": 1,
+      "position": {
+        "x": 1,
+        "y": 10,
+        "z": 1.732051
+      }
+    },
+    {
+      "id": "2.out",
+      "kind": "output",
+      "position": {
+        "x": 1.969616,
+        "y": 10,
+        "z": -0.347296
+      }
+    }
+  ],
+  "lines": [
+    {
+      "from": "on-sphere",
+      "to": "1.a"
+    },
+    {
+      "from": "1.a",
+      "to": "1.out"
+    },
+    {
+      "from": "straight",
+      "to": "2.a"
+    },
+    {
+      "from": "2.a",
+      "to": "2.out"
+    }
+  ],
+  "objects": [
+    {
+      "id": "1.ball",
+      "shape": "sphere",
+      "position": {
+        "x": 0,
+        "y": 2,
+        "z": 0
+      },
+      "radius": 2
+    }
+  ]
+}

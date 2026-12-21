@@ -133,6 +133,24 @@ public final class Simulator {
             return new double[] {n.x(), n.y(), n.z()};
         }
 
+        /** A line's length: straight, or along the surface it follows. */
+        double lineLength(int line) {
+            Line l = f.lines().get(line);
+            double[] a = at(l.from()), b = at(l.to());
+            return l.curve() == null ? Geometry.distance(a, b) : l.curve().length(a, b);
+        }
+
+        /** True when two lines meet somewhere other than a shared node. */
+        boolean crosses(int i, int j) {
+            Line p = f.lines().get(i), q = f.lines().get(j);
+            double[] pa = at(p.from()), pb = at(p.to()), qa = at(q.from()), qb = at(q.to());
+            if (p.curve() == null && q.curve() == null) {
+                return Geometry.segmentDistance(pa, pb, qa, qb) < 1e-9;
+            }
+            double slack = Curve.crossingSlack(p.curve(), pa, pb) + Curve.crossingSlack(q.curve(), qa, qb);
+            return Curve.distance(Curve.polyline(p.curve(), pa, pb), Curve.polyline(q.curve(), qa, qb)) < slack + 1e-9;
+        }
+
         // ---------- checks
 
         void check() {
@@ -154,8 +172,7 @@ public final class Simulator {
                 if (l.from() == l.to()) {
                     throw new IllegalArgumentException("Line " + ends(i) + " starts and ends at the same point");
                 }
-                double[] a = at(l.from()), b = at(l.to());
-                if (Geometry.distance(a, b) < 1e-9) {
+                if (lineLength(i) < 1e-9) {
                     throw new IllegalArgumentException("Line " + ends(i) + " has no length");
                 }
                 for (int j = 0; j < i; j++) {
@@ -195,7 +212,7 @@ public final class Simulator {
                     if (a.from() == b.from() || a.from() == b.to() || a.to() == b.from() || a.to() == b.to()) {
                         continue;
                     }
-                    if (Geometry.segmentDistance(at(a.from()), at(a.to()), at(b.from()), at(b.to())) < 1e-9) {
+                    if (crosses(i, j)) {
                         throw new IllegalArgumentException("Lines " + ends(j) + " and " + ends(i)
                                 + " cross: lines may meet only at a junction");
                     }
@@ -254,7 +271,7 @@ public final class Simulator {
                 int from = l.from() == Formula.BATTERY ? 0 : nodePoint[l.from()];
                 int to = l.to() == Formula.BATTERY ? 0 : nodePoint[l.to()];
                 double[] a = pos.get(from), b = pos.get(to);
-                double length = Geometry.distance(a, b);
+                double length = lineLength(li);
                 int m = Math.max(1, (int) Math.rint(length / spacing));
                 int piece = pointPiece.get(from);
                 int[] pts = new int[m + 1];
@@ -262,7 +279,7 @@ public final class Simulator {
                 pts[m] = to;
                 for (int s = 1; s < m; s++) {
                     double t = (double) s / m;
-                    pts[s] = point(Geometry.lerp(a, b, t), piece);
+                    pts[s] = point(l.curve() == null ? Geometry.lerp(a, b, t) : l.curve().at(a, b, t), piece);
                 }
                 linePoints[li] = pts;
                 lineStep[li] = length / m;
@@ -739,8 +756,7 @@ public final class Simulator {
             List<LineResult> lineResults = new ArrayList<>();
             for (int li = 0; li < f.lines().size(); li++) {
                 Line l = f.lines().get(li);
-                double[] a = at(l.from()), b = at(l.to());
-                lineResults.add(new LineResult(idOf(l.from()), idOf(l.to()), Geometry.distance(a, b),
+                lineResults.add(new LineResult(idOf(l.from()), idOf(l.to()), lineLength(li),
                         firstPiece + pointPiece.get(linePoints[li][0]), linePush[li], waves.get(li)));
             }
             notes.add("Not modelled in this version: mana flow, wear and lifetimes (no rule yet for how mana splits at a"
