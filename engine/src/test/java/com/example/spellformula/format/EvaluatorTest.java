@@ -140,7 +140,7 @@ class EvaluatorTest {
     void targetsAreGradedOrReportedAsNotModelled() throws IOException {
         FormulaDocument one = board("compare-tuner-or-not.json");
         FormulaDocument asked = new FormulaDocument(1, "targets", one.nodes(), one.lines(),
-                new Intent(List.of("A4"), 0.5, 1.0, null, 2.0, 100.0, 3.0));
+                new Intent(List.of("A4"), 0.5, 1.0, null, null, 2.0, 100.0, 3.0));
         CircuitEvaluation c = circuit(Evaluator.evaluate(asked, PHYSICS), "tuned-4");
         assertEquals(0.5, c.measure(Evaluator.LOUDNESS).target());
         assertEquals(Status.GRADED, c.measure(Evaluator.WIDTH).status());
@@ -151,5 +151,17 @@ class EvaluatorTest {
         assertNull(c.measure(Evaluator.LIFETIME).points());
         assertEquals(3.0, c.measure(Evaluator.BATTERY_OUTPUT).target());
         assertEquals(2.0, c.measure(Evaluator.EFFICIENCY).target());
+    }
+
+    @Test
+    void depthIsListedOnlyOffTheFlatSheetOrWhenAsked() throws IOException {
+        FormulaDocument one = board("compare-tuner-or-not.json");
+        CircuitEvaluation flat = circuit(Evaluator.evaluate(new FormulaDocument(1, "flat", one.nodes(), one.lines(),
+                new Intent(List.of("A4"))), PHYSICS), "tuned-4");
+        assertTrue(flat.measures().stream().noneMatch(m -> m.name().equals(Evaluator.DEPTH)));
+        CircuitEvaluation asked = circuit(Evaluator.evaluate(new FormulaDocument(1, "asked", one.nodes(), one.lines(),
+                new Intent(List.of("A4"), null, null, null, 1.0, null, null, null)), PHYSICS), "tuned-4");
+        assertEquals(Status.GRADED, asked.measure(Evaluator.DEPTH).status());
+        assertEquals(1.0, points(asked, Evaluator.DEPTH));
     }
 }

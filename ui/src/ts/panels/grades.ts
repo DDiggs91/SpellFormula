@@ -20,6 +20,7 @@ function intentText(i: Intent): string {
   if (i.minLoudness !== undefined) parts.push(`loudness ≥ ${i.minLoudness}`);
   if (i.maxWidth !== undefined) parts.push(`width ≤ ${i.maxWidth}`);
   if (i.maxHeight !== undefined) parts.push(`height ≤ ${i.maxHeight}`);
+  if (i.maxDepth !== undefined) parts.push(`depth ≤ ${i.maxDepth}`);
   return parts.join(" · ");
 }
 

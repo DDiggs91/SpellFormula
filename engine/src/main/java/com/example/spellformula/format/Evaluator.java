@@ -75,7 +75,7 @@ public final class Evaluator {
 
     /** Measure names, in the order they are listed. */
     public static final String ACCURACY = "accuracy", LOUDNESS = "loudness", BALANCE = "balance", MARGIN = "margin",
-            UNWANTED = "unwanted notes", WIDTH = "width", HEIGHT = "height", LINE_LENGTH = "line length",
+            UNWANTED = "unwanted notes", WIDTH = "width", HEIGHT = "height", DEPTH = "depth", LINE_LENGTH = "line length",
             GLYPHS = "glyphs", GLYPH_WEAR = "glyph wear", EFFICIENCY = "efficiency", LIFETIME = "lifetime",
             BATTERY_OUTPUT = "battery output";
 
@@ -153,6 +153,9 @@ public final class Evaluator {
         double[] box = box(circuit.nodes());
         measures.add(size(WIDTH, box[0], intent.maxWidth()));
         measures.add(size(HEIGHT, box[1], intent.maxHeight()));
+        if (box[2] > 0 || intent.maxDepth() != null) {   // listed only off the flat sheet
+            measures.add(size(DEPTH, box[2], intent.maxDepth()));
+        }
         measures.add(new Measure(LINE_LENGTH, Status.REPORTED, round(lineLength(circuit)), null, null,
                 "total length of the circuit's lines"));
         Set<String> ids = circuit.nodes().stream().map(Node::id).collect(Collectors.toSet());
@@ -208,13 +211,16 @@ public final class Evaluator {
     private static double[] box(List<Node> nodes) {
         double minX = Double.POSITIVE_INFINITY, maxX = Double.NEGATIVE_INFINITY;
         double minY = Double.POSITIVE_INFINITY, maxY = Double.NEGATIVE_INFINITY;
+        double minZ = Double.POSITIVE_INFINITY, maxZ = Double.NEGATIVE_INFINITY;
         for (Node n : nodes) {
+            minZ = Math.min(minZ, n.position().z());
+            maxZ = Math.max(maxZ, n.position().z());
             minX = Math.min(minX, n.position().x());
             maxX = Math.max(maxX, n.position().x());
             minY = Math.min(minY, n.position().y());
             maxY = Math.max(maxY, n.position().y());
         }
-        return new double[] {maxX - minX, maxY - minY};
+        return new double[] {maxX - minX, maxY - minY, maxZ - minZ};
     }
 
     private static double lineLength(FormulaDocument doc) {

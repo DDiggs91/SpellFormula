@@ -35,7 +35,7 @@ The intended notes are matched to the circuit's sounding pieces using the pairin
 | **Balance** | Graded | Faintest intended note ÷ loudest | The same ratio |
 | **Margin** | Graded | Worst runner-up ratio (runner-up strength ÷ chosen) | Mean of 1 − ratio; a missing note earns 0 |
 | **Unwanted notes** | Graded | Pieces that sound but match no intended note | Share of the circuit's loudness that is in intended notes |
-| **Width, height** | Graded if `maxWidth`/`maxHeight` set, else reported | Bounding box | Target ÷ value, up to 1 |
+| **Width, height, depth** | Graded if `maxWidth`/`maxHeight`/`maxDepth` set, else reported; depth is listed only for a circuit off the flat sheet or with `maxDepth` | Bounding box | Target ÷ value, up to 1 |
 | **Line length** | Reported | Total line length | |
 | **Glyphs** | Reported | Total glyph size, with count and tuners | |
 | **Glyph wear** | Reported | Sum of each glyph's wear factor (tuner = `tuner.wear`) | Wear itself isn't modelled |

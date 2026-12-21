@@ -120,10 +120,10 @@ class FormulaFormatTest {
     }
 
     @Test
-    void theSchemaAllowsHeightButTheSimulatorNeedsAFlatBoard() {
+    void heightCarriesThroughToTheSimulator() {
         FormulaDocument raised = FormulaFormat.read(VALID.replace("\"x\": 3, \"y\": 0, \"z\": 0", "\"x\": 3, \"y\": 0, \"z\": 1.5"));
-        FormulaFormatException e = assertThrows(FormulaFormatException.class, () -> FormulaFormat.toFormula(raised));
-        assertTrue(e.getMessage().contains("Node j is at z = 1.5"), e.getMessage());
+        Formula f = FormulaFormat.toFormula(raised);
+        assertEquals(1.5, f.nodes().stream().filter(n -> n.id().equals("j")).findFirst().orElseThrow().z());
     }
 
     @Test

@@ -61,8 +61,26 @@ class BoardSimulatorTest {
 
     @Test
     void distanceBetweenSegments() {
-        assertEquals(0, BoardSimulator.distance(new double[] {0, 0, 4, 0}, new double[] {2, -1, 2, 1}));
-        assertEquals(3, BoardSimulator.distance(new double[] {0, 0, 4, 0}, new double[] {2, 3, 2, 9}), 1e-12);
-        assertEquals(5, BoardSimulator.distance(new double[] {0, 0, 4, 0}, new double[] {7, 4, 9, 4}), 1e-12);
+        assertEquals(0, BoardSimulator.distance(new double[] {0, 0, 0, 4, 0, 0}, new double[] {2, -1, 0, 2, 1, 0}), 1e-12);
+        assertEquals(3, BoardSimulator.distance(new double[] {0, 0, 0, 4, 0, 0}, new double[] {2, 3, 0, 2, 9, 0}), 1e-12);
+        assertEquals(5, BoardSimulator.distance(new double[] {0, 0, 0, 4, 0, 0}, new double[] {7, 4, 0, 9, 4, 0}), 1e-12);
+        // Crossing from above but 2 apart in height; and skew lines whose closest points are inside both.
+        assertEquals(2, BoardSimulator.distance(new double[] {0, 0, 0, 4, 0, 0}, new double[] {2, -1, 2, 2, 1, 2}), 1e-12);
+        assertEquals(Math.sqrt(0.5), BoardSimulator.distance(new double[] {0, 0, 0, 4, 0, 0}, new double[] {1, -1, 0, 3, 1, 2}), 1e-12);
+    }
+
+    /** Two batteries, each with a plain line of length 4, the second this far above the first in z. */
+    private static FormulaDocument stacked(double height) {
+        return new FormulaDocument(1, "stacked", List.of(
+                node("b1", Kind.BATTERY, 0, 0), node("o1", Kind.OUTPUT, 4, 0),
+                new Node("b2", Kind.BATTERY, null, null, new Position(0, 0, height)),
+                new Node("o2", Kind.OUTPUT, null, null, new Position(4, 0, height))),
+                List.of(new Line("b1", "o1"), new Line("b2", "o2")));
+    }
+
+    @Test
+    void theHumReachesAcrossHeightAsAcrossTheSheet() {
+        assertEquals(2, BoardSimulator.circuits(stacked(5), PHYSICS).size());
+        assertThrows(FormulaFormatException.class, () -> BoardSimulator.circuits(stacked(4.9), PHYSICS));
     }
 }

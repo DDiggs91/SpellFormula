@@ -7,9 +7,9 @@
 // the circuit's number in front ("1.n1").
 //
 // A circuit is a sheet case, a fixture, or written out as paths: "bat@0,0 A@1,0 B*2@4,0 out@5,0".
-// Each word is what@x,y, joined by a line to the word before it. What is bat, out, "." (a joint) or a
+// Each word is what@x,y (or what@x,y,z off the flat sheet), joined by a line to the word before it. What is bat, out, "." (a joint) or a
 // glyph's note, with *size if not 1. A note followed by an octave ("A4", "C#5") is a glyph wrapped in an
-// octave tuner for that octave. A bare "@x,y" goes back to a point already placed there, to
+// octave tuner for that octave. A bare "@x,y" (or "@x,y,z") goes back to a point already placed there, to
 // branch from it or close a loop.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -73,13 +73,13 @@ function parsePaths(paths: string[]): Formula {
   for (const path of paths) {
     let previous: string | undefined;
     for (const word of path.split(" ")) {
-      const m = /^([^@*]*)(?:\*([\d.]+))?@(-?[\d.]+),(-?[\d.]+)$/.exec(word);
+      const m = /^([^@*]*)(?:\*([\d.]+))?@(-?[\d.]+),(-?[\d.]+)(?:,(-?[\d.]+))?$/.exec(word);
       if (!m) throw new Error(`Cannot read "${word}" in "${path}"`);
-      const x = Number(m[3]), y = Number(m[4]);
-      let node = f.nodes.find((n) => n.position.x === x && n.position.y === y);
+      const x = Number(m[3]), y = Number(m[4]), z = Number(m[5] ?? 0);
+      let node = f.nodes.find((n) => n.position.x === x && n.position.y === y && n.position.z === z);
       if (!m[1] !== !!node) throw new Error(`"${word}" in "${path}": ${node ? "point already used" : "no point there"}`);
       if (!node) {
-        node = makeNode(`n${f.nodes.length}`, m[1] ?? "", Number(m[2] ?? 1), { x, y, z: 0 });
+        node = makeNode(`n${f.nodes.length}`, m[1] ?? "", Number(m[2] ?? 1), { x, y, z });
         f.nodes.push(node);
       }
       if (previous) f.lines.push({ from: previous, to: node.id });

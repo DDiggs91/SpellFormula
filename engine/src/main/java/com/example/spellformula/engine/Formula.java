@@ -3,7 +3,7 @@ package com.example.spellformula.engine;
 import java.util.List;
 
 /**
- * A formula on a 2D sheet, as the simulator sees it: one battery, points (nodes) and straight lines
+ * A formula in 3D space, as the simulator sees it: one battery, points (nodes) and straight lines
  * between them. Build one from the JSON format with {@code FormulaFormat.toFormula}.
  *
  * <p>Lines refer to nodes by index; {@link #BATTERY} (-1) is the battery. A node with one line is
@@ -16,7 +16,7 @@ public record Formula(String name, Battery battery, List<Node> nodes, List<Line>
     public static final int BATTERY = -1;
 
     public Formula {
-        battery = battery == null ? new Battery("battery", 0, 0) : battery;
+        battery = battery == null ? new Battery("battery", 0, 0, 0) : battery;
         nodes = nodes == null ? List.of() : List.copyOf(nodes);
         lines = lines == null ? List.of() : List.copyOf(lines);
     }
@@ -31,11 +31,16 @@ public record Formula(String name, Battery battery, List<Node> nodes, List<Line>
     }
 
     /**
-     * A point on the sheet. The id is the one in the JSON format, used in messages and results. Type
+     * A point in space (z = 0 is the flat sheet). The id is the one in the JSON format, used in messages and results. Type
      * and size apply to glyphs only; size scales how strongly it draws. tunerOctave is the octave an octave
      * tuner holds the glyph to (4 = C4 to B4), or null for a glyph with no tuner.
      */
-    public record Node(String id, Kind kind, GlyphType type, double size, Integer tunerOctave, double x, double y) {
+    public record Node(String id, Kind kind, GlyphType type, double size, Integer tunerOctave, double x, double y, double z) {
+
+        /** A point on the flat sheet (z = 0). */
+        public Node(String id, Kind kind, GlyphType type, double size, Integer tunerOctave, double x, double y) {
+            this(id, kind, type, size, tunerOctave, x, y, 0);
+        }
 
         public Node(String id, Kind kind, GlyphType type, double size, double x, double y) {
             this(id, kind, type, size, null, x, y);
@@ -67,7 +72,13 @@ public record Formula(String name, Battery battery, List<Node> nodes, List<Line>
     public record Line(int from, int to) {}
 
     /** The formula's mana source. Its end of the line is held still. */
-    public record Battery(String id, double x, double y) {}
+    public record Battery(String id, double x, double y, double z) {
+
+        /** A battery on the flat sheet (z = 0). */
+        public Battery(String id, double x, double y) {
+            this(id, x, y, 0);
+        }
+    }
 
     public Formula withName(String newName) {
         return new Formula(newName, battery, nodes, lines);

@@ -132,6 +132,12 @@ function drawNode(svg: SVGSVGElement, n: FormulaNode, res: GlyphResult | undefin
       break;
     }
   }
+  if (n.position.z !== 0) {
+    // The sheet is seen from above, so a point off it is labelled with its height.
+    const left = n.kind === "glyph" ? glyphRadius(n.size) : n.kind === "battery" ? 18 : n.kind === "output" ? 13 : 6;
+    g.append(s("text", { x: sx - left - 5, y: sy, class: "height" }, s("title", {}, "Height above the sheet"),
+      `z ${n.position.z}`));
+  }
   svg.append(g);
 }
 

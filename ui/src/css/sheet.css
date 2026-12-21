@@ -24,6 +24,7 @@
 .node.selected circle, .node.selected rect { stroke: var(--accent); stroke-width: 3; }
 .node.joint.selected circle { fill: var(--accent); }
 .node.battery .battery-id { font-size: 11px; text-anchor: start; fill: var(--muted); }
+.node .height { font-size: 11px; text-anchor: end; dominant-baseline: central; fill: var(--muted); pointer-events: none; }
 .glyph .sym { font-size: 18px; text-anchor: middle; dominant-baseline: central; fill: #fff; pointer-events: none; font-weight: 600; }
 .glyph .hum, .glyph .order { font-size: 11px; text-anchor: middle; fill: var(--ink); pointer-events: none; }
 .glyph .order { fill: var(--muted); }

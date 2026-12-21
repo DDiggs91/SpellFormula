@@ -97,6 +97,67 @@ class SimulatorTest {
         }
     }
 
+    /** The formula turned about a tilted axis and moved, so every point leaves the flat sheet. */
+    private static Formula turned(Formula f) {
+        double[] axis = {1, 2, 3};
+        double norm = Math.sqrt(14), angle = 0.7, c = Math.cos(angle), s = Math.sin(angle);
+        double x = axis[0] / norm, y = axis[1] / norm, z = axis[2] / norm;
+        double[][] r = {
+            {c + x * x * (1 - c), x * y * (1 - c) - z * s, x * z * (1 - c) + y * s},
+            {y * x * (1 - c) + z * s, c + y * y * (1 - c), y * z * (1 - c) - x * s},
+            {z * x * (1 - c) - y * s, z * y * (1 - c) + x * s, c + z * z * (1 - c)}};
+        double[] shift = {0.3, -1.2, 2.5};
+        java.util.function.Function<double[], double[]> move = p -> new double[] {
+            r[0][0] * p[0] + r[0][1] * p[1] + r[0][2] * p[2] + shift[0],
+            r[1][0] * p[0] + r[1][1] * p[1] + r[1][2] * p[2] + shift[1],
+            r[2][0] * p[0] + r[2][1] * p[1] + r[2][2] * p[2] + shift[2]};
+        double[] b = move.apply(new double[] {f.battery().x(), f.battery().y(), f.battery().z()});
+        List<Node> nodes = f.nodes().stream().map(n -> {
+            double[] p = move.apply(new double[] {n.x(), n.y(), n.z()});
+            return new Node(n.id(), n.kind(), n.type(), n.size(), n.tunerOctave(), p[0], p[1], p[2]);
+        }).toList();
+        return new Formula(f.name(), new Formula.Battery(f.battery().id(), b[0], b[1], b[2]), nodes, f.lines());
+    }
+
+    @ParameterizedTest
+    @MethodSource("cases")
+    void soundsTheSameTurnedAndMovedIn3D(JsonNode c) {
+        Formula flat = FormulaFormat.toFormula(FormulaFormat.read(c.path("formula")));
+        Report want = Simulator.simulate(flat, PHYSICS), got = Simulator.simulate(turned(flat), PHYSICS);
+        assertEquals(want.pieces().size(), got.pieces().size(), "pieces");
+        for (int p = 0; p < want.pieces().size(); p++) {
+            PieceResult a = want.pieces().get(p), b = got.pieces().get(p);
+            assertEquals(a.silent(), b.silent(), "piece " + p + " silent");
+            assertEquals(a.candidates().size(), b.candidates().size(), "candidates of piece " + p);
+            for (int i = 0; i < a.candidates().size(); i++) {
+                Candidate x = a.candidates().get(i), y = b.candidates().get(i);
+                String where = "piece " + p + " candidate " + i;
+                assertEquals(x.cents(), y.cents(), 1e-6, where + " cents");
+                assertEquals(x.strength(), y.strength(), 1e-9 + 1e-6 * x.strength(), where + " strength");
+                assertEquals(x.loudness(), y.loudness(), 1e-9 + 1e-6 * x.loudness(), where + " loudness");
+            }
+        }
+        for (int l = 0; l < want.lines().size(); l++) {
+            assertEquals(want.lines().get(l).length(), got.lines().get(l).length(), 1e-9, "line " + l + " length");
+        }
+    }
+
+    @Test
+    void aLinePassingOverAnotherMustClearTheTouchDistance() {
+        // Seen from above the two lines cross; in 3D the second passes over the first at height h.
+        java.util.function.DoubleFunction<Formula> over = h -> new Formula("over", new Formula.Battery("battery", 0, 0),
+                List.of(Node.output("o", 4, 0), new Node("p", Formula.Kind.JOINT, null, 0, null, 2, -2, h),
+                        new Node("q", Formula.Kind.JOINT, null, 0, null, 2, 2, h)),
+                List.of(new Line(Formula.BATTERY, 0), new Line(1, 2)));
+        assertNotNull(Simulator.simulate(over.apply(1), PHYSICS).resonanceHz());
+        IllegalArgumentException touching = assertThrows(IllegalArgumentException.class,
+                () -> Simulator.simulate(over.apply(0.1), PHYSICS));
+        assertTrue(touching.getMessage().contains("touch"), touching.getMessage());
+        IllegalArgumentException crossing = assertThrows(IllegalArgumentException.class,
+                () -> Simulator.simulate(over.apply(0), PHYSICS));
+        assertTrue(crossing.getMessage().contains("cross"), crossing.getMessage());
+    }
+
     @Test
     void aSeparatePathBeyondReachIsSilentAndChangesNothing() {
         Report alone = Simulator.simulate(sheetCase("---a---a-"), PHYSICS);

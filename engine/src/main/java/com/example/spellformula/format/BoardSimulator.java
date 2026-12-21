@@ -1,5 +1,6 @@
 package com.example.spellformula.format;
 
+import com.example.spellformula.engine.Geometry;
 import com.example.spellformula.engine.Physics;
 import com.example.spellformula.engine.Report;
 import com.example.spellformula.engine.Simulator;
@@ -66,7 +67,7 @@ public final class BoardSimulator {
         double reach = Math.max(physics.get("link.reach"), physics.get("link.touch"));
         double[][] segments = doc.lines().stream().map(l -> {
             Position a = nodes.get(index.get(l.from())).position(), b = nodes.get(index.get(l.to())).position();
-            return new double[] {a.x(), a.y(), b.x(), b.y()};
+            return new double[] {a.x(), a.y(), a.z(), b.x(), b.y(), b.z()};
         }).toArray(double[][]::new);
         int[] lineNode = doc.lines().stream().mapToInt(l -> index.get(l.from())).toArray();
         for (int i = 0; i < segments.length; i++) {
@@ -134,7 +135,7 @@ public final class BoardSimulator {
         }
         for (int i = 0; i < nodes.size(); i++) {
             Position p = nodes.get(i).position();
-            if (root(group, i) == g) out.add(new double[] {p.x(), p.y(), p.x(), p.y()});
+            if (root(group, i) == g) out.add(new double[] {p.x(), p.y(), p.z(), p.x(), p.y(), p.z()});
         }
         return out;
     }
@@ -176,28 +177,9 @@ public final class BoardSimulator {
         return i;
     }
 
-    /** The shortest distance between two segments {x1, y1, x2, y2}. */
+    /** The shortest distance between two segments {x1, y1, z1, x2, y2, z2}, in 3D. */
     static double distance(double[] a, double[] b) {
-        if (cross(a, b)) {
-            return 0;
-        }
-        return Arrays.stream(new double[] {
-            toSegment(a[0], a[1], b), toSegment(a[2], a[3], b), toSegment(b[0], b[1], a), toSegment(b[2], b[3], a)
-        }).min().getAsDouble();
-    }
-
-    /** True when the segments cross at a point inside both; other contact shows up as an end at distance 0. */
-    private static boolean cross(double[] a, double[] b) {
-        return side(a, b[0], b[1]) * side(a, b[2], b[3]) < 0 && side(b, a[0], a[1]) * side(b, a[2], a[3]) < 0;
-    }
-
-    private static double side(double[] s, double x, double y) {
-        return Math.signum((s[2] - s[0]) * (y - s[1]) - (s[3] - s[1]) * (x - s[0]));
-    }
-
-    private static double toSegment(double x, double y, double[] s) {
-        double dx = s[2] - s[0], dy = s[3] - s[1], length2 = dx * dx + dy * dy;
-        double t = length2 == 0 ? 0 : Math.clamp(((x - s[0]) * dx + (y - s[1]) * dy) / length2, 0, 1);
-        return Math.hypot(x - s[0] - t * dx, y - s[1] - t * dy);
+        return Geometry.segmentDistance(Arrays.copyOfRange(a, 0, 3), Arrays.copyOfRange(a, 3, 6),
+                Arrays.copyOfRange(b, 0, 3), Arrays.copyOfRange(b, 3, 6));
     }
 }

@@ -93,11 +93,6 @@ public final class FormulaFormat {
         if (batteries(doc).isEmpty()) {
             problems.add("The simulator needs at least one battery");
         }
-        for (FormulaDocument.Node n : doc.nodes()) {
-            if (n.position().z() != 0) {
-                problems.add("Node " + n.id() + " is at z = " + n.position().z() + ": every z must be 0 for now");
-            }
-        }
         if (!problems.isEmpty()) {
             throw new FormulaFormatException("The simulator cannot run this formula yet", problems);
         }
@@ -123,18 +118,20 @@ public final class FormulaFormat {
                 continue;
             }
             index.put(n.id(), nodes.size());
-            double x = n.position().x(), y = n.position().y();
+            double x = n.position().x(), y = n.position().y(), z = n.position().z();
             nodes.add(switch (n.kind()) {
-                case GLYPH -> Formula.Node.glyph(n.id(), n.glyph(), n.size(), n.tuner() == null ? null : n.tuner().octave(), x, y);
-                case JOINT -> Formula.Node.joint(n.id(), x, y);
-                case OUTPUT -> Formula.Node.output(n.id(), x, y);
+                case GLYPH -> new Formula.Node(n.id(), Formula.Kind.GLYPH, n.glyph(), n.size(),
+                        n.tuner() == null ? null : n.tuner().octave(), x, y, z);
+                case JOINT -> new Formula.Node(n.id(), Formula.Kind.JOINT, null, 0, null, x, y, z);
+                case OUTPUT -> new Formula.Node(n.id(), Formula.Kind.OUTPUT, null, 0, null, x, y, z);
                 case BATTERY -> throw new IllegalStateException("Second battery");
             });
         }
         List<Formula.Line> lines = doc.lines().stream()
                 .map(l -> new Formula.Line(index.get(l.from()), index.get(l.to())))
                 .toList();
-        Formula.Battery bat = new Formula.Battery(battery.id(), battery.position().x(), battery.position().y());
+        Formula.Battery bat = new Formula.Battery(battery.id(), battery.position().x(), battery.position().y(),
+                battery.position().z());
         return new Formula(doc.name(), bat, nodes, lines);
     }
 

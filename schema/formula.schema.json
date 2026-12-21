@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:spellformula:schema:formula:1",
   "title": "Formula",
-  "description": "A spell formula on a 3D board: points (nodes) joined by straight lines. The schema describes any layout; limits that apply only to the current simulator (such as z = 0 and a single battery) are checked by the loader, not here.",
+  "description": "A spell formula on a 3D board: points (nodes) joined by straight lines. The schema describes any layout; limits that apply only to the current simulator (such as at least one battery) are checked by the loader, not here.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schemaVersion", "nodes", "lines"],
@@ -65,6 +65,11 @@
         },
         "maxHeight": {
           "description": "Tallest the circuit may be, in board units.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "maxDepth": {
+          "description": "Deepest the circuit may be (its extent in z), in board units.",
           "type": "number",
           "exclusiveMinimum": 0
         },

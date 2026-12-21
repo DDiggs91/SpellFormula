@@ -130,8 +130,10 @@ class AppTest {
         assertEquals(400, send("PUT", "/api/formulas/..%2Fx", formula).statusCode());
         String raised = formula.replaceFirst("\"z\"\\s*:\\s*0", "\"z\": 2");
         assertTrue(raised.contains("\"z\": 2"));
-        assertEquals(400, send("PUT", "/api/formulas/raised", raised).statusCode());
+        HttpResponse<String> saved = send("PUT", "/api/formulas/raised", raised);
+        assertEquals(200, saved.statusCode(), saved.body());   // a point off the flat sheet is allowed
 
+        assertEquals(200, send("DELETE", "/api/formulas/raised", null).statusCode());
         assertEquals(200, send("DELETE", "/api/formulas/my%20Y", null).statusCode());
         assertEquals(0, JSON.readTree(get("/api/formulas").body()).size());
     }

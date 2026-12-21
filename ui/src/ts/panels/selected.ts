@@ -22,10 +22,6 @@ function numberField(label: string, value: number, step: number, set: (v: number
   return [h("dt", {}, label), h("dd", {}, input)];
 }
 
-function readOnlyField(label: string, value: string, title: string): HTMLElement[] {
-  return [h("dt", {}, label), h("dd", { title }, h("input", { type: "text", value, disabled: true }))];
-}
-
 function deleteButton(): HTMLElement {
   const button = h("button", { type: "button" }, "Delete");
   button.addEventListener("click", deleteSelected);
@@ -77,7 +73,7 @@ function nodePanel(node: FormulaNode): HTMLElement[] {
   fields.push(
     ...numberField("x", p.x, 0.25, (v) => (p.x = v)),
     ...numberField("y", p.y, 0.25, (v) => (p.y = v)),
-    ...readOnlyField("z", String(p.z), "The board is flat for now: every z is 0"),
+    ...numberField("z", p.z, 0.25, (v) => (p.z = v)),
   );
 
   const lines = lineCount(state.formula, node.id);

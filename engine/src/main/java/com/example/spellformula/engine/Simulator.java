@@ -125,10 +125,10 @@ public final class Simulator {
 
         double[] at(int node) {
             if (node == Formula.BATTERY) {
-                return new double[] {f.battery().x(), f.battery().y()};
+                return new double[] {f.battery().x(), f.battery().y(), f.battery().z()};
             }
             Node n = f.nodes().get(node);
-            return new double[] {n.x(), n.y()};
+            return new double[] {n.x(), n.y(), n.z()};
         }
 
         // ---------- checks
@@ -153,7 +153,7 @@ public final class Simulator {
                     throw new IllegalArgumentException("Line " + ends(i) + " starts and ends at the same point");
                 }
                 double[] a = at(l.from()), b = at(l.to());
-                if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 1e-9) {
+                if (Geometry.distance(a, b) < 1e-9) {
                     throw new IllegalArgumentException("Line " + ends(i) + " has no length");
                 }
                 for (int j = 0; j < i; j++) {
@@ -193,23 +193,12 @@ public final class Simulator {
                     if (a.from() == b.from() || a.from() == b.to() || a.to() == b.from() || a.to() == b.to()) {
                         continue;
                     }
-                    if (cross(at(a.from()), at(a.to()), at(b.from()), at(b.to()))) {
+                    if (Geometry.segmentDistance(at(a.from()), at(a.to()), at(b.from()), at(b.to())) < 1e-9) {
                         throw new IllegalArgumentException("Lines " + ends(j) + " and " + ends(i)
                                 + " cross: lines may meet only at a junction");
                     }
                 }
             }
-        }
-
-        static boolean cross(double[] p1, double[] p2, double[] q1, double[] q2) {
-            double d1 = orient(q1, q2, p1), d2 = orient(q1, q2, p2), d3 = orient(p1, p2, q1), d4 = orient(p1, p2, q2);
-            return d1 * d2 <= 0 && d3 * d4 <= 0
-                    && Math.max(Math.min(p1[0], p2[0]), Math.min(q1[0], q2[0])) <= Math.min(Math.max(p1[0], p2[0]), Math.max(q1[0], q2[0]))
-                    && Math.max(Math.min(p1[1], p2[1]), Math.min(q1[1], q2[1])) <= Math.min(Math.max(p1[1], p2[1]), Math.max(q1[1], q2[1]));
-        }
-
-        static double orient(double[] a, double[] b, double[] c) {
-            return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
         }
 
         // ---------- sampling and pieces
@@ -249,7 +238,7 @@ public final class Simulator {
                 int from = l.from() == Formula.BATTERY ? 0 : nodePoint[l.from()];
                 int to = l.to() == Formula.BATTERY ? 0 : nodePoint[l.to()];
                 double[] a = pos.get(from), b = pos.get(to);
-                double length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+                double length = Geometry.distance(a, b);
                 int m = Math.max(1, (int) Math.rint(length / spacing));
                 int piece = pointPiece.get(from);
                 int[] pts = new int[m + 1];
@@ -257,7 +246,7 @@ public final class Simulator {
                 pts[m] = to;
                 for (int s = 1; s < m; s++) {
                     double t = (double) s / m;
-                    pts[s] = point(new double[] {a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t}, piece);
+                    pts[s] = point(Geometry.lerp(a, b, t), piece);
                 }
                 linePoints[li] = pts;
                 lineStep[li] = length / m;
@@ -333,14 +322,14 @@ public final class Simulator {
                     if (j == i || along[j] < reach - ROUNDING) {
                         continue;
                     }
-                    double gap = Math.hypot(pos.get(j)[0] - pi[0], pos.get(j)[1] - pi[1]);
+                    double gap = Geometry.distance(pi, pos.get(j));
                     if (gap >= reach) {
                         continue;
                     }
                     if (gap < touch) {
                         throw new IllegalArgumentException(String.format(
-                                "Lines touch near (%.2f, %.2f) and (%.2f, %.2f): join them with a junction or move them apart",
-                                pi[0], pi[1], pos.get(j)[0], pos.get(j)[1]));
+                                "Lines touch near %s and %s: join them with a junction or move them apart",
+                                Geometry.format(pi), Geometry.format(pos.get(j))));
                     }
                     link[i][j] = linkStrength * (1 / Math.pow(Math.max(gap, touch), fade) - atReach) * weight[i] * weight[j];
                     linkRowSum[i] += link[i][j];
@@ -712,7 +701,7 @@ public final class Simulator {
             for (int li = 0; li < f.lines().size(); li++) {
                 Line l = f.lines().get(li);
                 double[] a = at(l.from()), b = at(l.to());
-                lineResults.add(new LineResult(idOf(l.from()), idOf(l.to()), Math.hypot(b[0] - a[0], b[1] - a[1]),
+                lineResults.add(new LineResult(idOf(l.from()), idOf(l.to()), Geometry.distance(a, b),
                         firstPiece + pointPiece.get(linePoints[li][0]), linePush[li], waves.get(li)));
             }
             notes.add("Not modelled in this version: mana flow, wear and lifetimes (no rule yet for how mana splits at a"

@@ -9,9 +9,10 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - A formula is a battery, points and straight lines between them. A point is a glyph, a joint (a junction, a bend, or the free start of a separate path) or an output.
 - The battery feeds one line. A point may have at most 4 lines: a split has at most 3 branches.
 - A point with one line is an open end: a dead end if it is a glyph, an output if it is an output.
-- Lines may meet only at a shared point. Lines that cross, or come closer than `link.touch` anywhere else, are refused.
+- Lines may meet only at a shared point. Lines that cross, or come closer than `link.touch` anywhere else, are refused. In 3D a line may pass over another, as long as it clears `link.touch`.
 - **Pieces.** A connected set of lines is a piece. Piece 0 is the battery's; the others are separate paths, with no battery of their own. With several batteries, pieces are numbered circuit by circuit.
-- Formulas are JSON documents in the format of `schema/formula.schema.json`. Positions are 3D, but for now every z must be 0, and there must be at least one battery.
+- Formulas are JSON documents in the format of `schema/formula.schema.json`, with at least one battery.
+- **Space.** A formula lives in free 3D space; z = 0 is the flat sheet. Lines are straight segments, and every length, gap and reach is a 3D distance, so the hum reaches straight through whatever an object is made of. A line that follows a curved surface is a chain of straight lines (decided with the user, 2026-12-21: option A in `docs/3d-guide.md`). A turned or moved formula sounds exactly the same.
 - **Several batteries.** A board may hold several batteries only if they cannot affect each other. Each battery, with everything joined to it by lines or by the hum (lines closer than `link.reach`, directly or through other lines), is a circuit, and each circuit is solved as if it were alone. Batteries that share a circuit are refused, because there is no rule for them yet. A path out of reach of every battery is silent.
 
 ## The vibration
@@ -52,4 +53,4 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - Correction patterns
 - Change over time (everything is a steady state)
 - Batteries that affect each other
-- 3D positions
+- Objects and surfaces: whether a material weakens the hum, and what a closed loop does (see `docs/3d-guide.md`)

@@ -1,13 +1,15 @@
 # Guide: moving formulas into 3D
 
-A plan for formulas carved onto 3D objects: staves, cubes, spheres and two-sided plates. The schema already allows any 3D position (`position.z`). Today `FormulaFormat.checkBoard` refuses any z ≠ 0, and the simulator works in 2D. How the hum and lines behave on a curved or folded surface is physics, so each rule below is a question for the user.
+A plan for formulas carved onto 3D objects: staves, cubes, spheres and two-sided plates. How the hum and lines behave on a curved or folded surface is physics, so each rule below is a question for the user.
+
+**Status (2026-12-21).** Decided: **formulas live in free 3D space** (option 2 below, "option A" when it was put to the user). Lines are straight segments, every distance is 3D, and a line that follows a curve is a chain of straight lines. Surfaces only help with layout. Done: step 1, 3D geometry. The simulator, circuit splitting and grading work in 3D, and every sheet case sounds identical when turned and moved off the sheet. The hum passes straight through material, since nothing weakens it yet.
 
 ## Two ways to think about it
 
 1. **Formulas live on a surface.** Lines are carved into the object's skin: around a staff, over a cube's faces, across a sphere, on either side of a plate. Distances along the surface matter for lines. For the hum, it's a choice: through the material, or around the surface.
 2. **Formulas live in free space.** Points can float anywhere, as in a wire sculpture, and the object is only a mounting.
 
-Option 1 fits "carved" and the tablet look, and keeps things manageable. Option 2 is the more general case.
+Option 1 fits "carved" and the tablet look. Option 2 is the more general case. **Chosen: option 2**, with surfaces as a layout aid on top, so a carved formula is a free-space formula whose points sit on a surface.
 
 ## What changes in the simulation
 
@@ -34,18 +36,21 @@ The simulator already handles lines as real lengths and links them by distance, 
 
 ## Steps
 
-1. **3D data, still flat physics.** Add a `surface` field to the schema, for example `{type: "plate" | "staff" | "cube" | "sphere", size...}`, and store points as positions on that surface, such as face plus (u, v), or angle plus height. The flat sheet becomes `plate` with one side. No physics changes in this step.
-2. **3D distances.** Make every length and distance 3D, and relax `checkBoard` to allow z. Re-run the reference cases, which must stay identical at z = 0, then add 3D cases.
-3. **Decide the hum-through-material rule** with the user, and add it with its setting.
-4. **Closed loops:** decide their rule, then support lines that end where they start.
-5. **UI:**
-   - 3D view: a Three.js or plain WebGL view of the object, with the tablet look carried over as carved grooves and runes on its material.
-   - Editing: keep editing in 2D by unfolding the surface (net of a cube, unrolled staff, map projection of a sphere, two sides of a plate side by side), and show the 3D result live. That's far easier than clicking in 3D.
-6. **Comparison boards and tests in 3D:** for example, a plate with formulas on both sides against the same formulas apart, and a ring against an open line of the same length.
+1. **3D geometry, no new rules (done).**
+   - `engine/Geometry` holds 3D point and segment distances.
+   - `Formula` has z, and `checkBoard` allows any z.
+   - The intent has `maxDepth`, and board notation takes `@x,y,z`.
+   - The sheet is a top-down view that labels off-sheet points with their z, and the Selected panel edits z.
+   - Tests: every sheet case turned and moved; a line passing over another; batteries stacked in z.
+2. **Rules, one question at a time** (the questions below): closed loops (testable on the flat sheet, since lines can already form a cycle), whether material weakens the hum, whether shape means anything, several circuits on one object.
+3. **Surfaces as layout:** a `surface` field (`plate`, `staff`, `cube`, `sphere` and its size). Points are stored in 3D but placed on the surface, and curved lines become chains of segments. The flat sheet is a one-sided `plate`.
+4. **Editing on the unfolded surface:** a cube's net, an unrolled staff, a sphere's map, a plate's two sides side by side.
+5. **A 3D view:** Three.js, with the tablet look carried over as carved grooves.
+6. **Comparison boards in 3D:** for example, a plate with a formula on each side against the same formulas apart, and a ring against an open line of the same length.
 
 ## Questions for the user
 
-1. Surface-carved formulas only, or free 3D wire formulas too?
+1. ~~Surface-carved formulas only, or free 3D wire formulas too?~~ Free 3D, with surfaces as a layout aid (2026-12-21).
 2. Does the hum pass through an object's material, and does the material matter (stone, wood, metal)?
 3. What should a closed loop do?
 4. Does an object's shape itself mean something, such as a staff focusing or a sphere radiating, or is it just a surface to carve on?

@@ -61,14 +61,14 @@ public record FormulaDocument(int schemaVersion, String name, List<Node> nodes, 
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Intent(List<String> notes, Double minLoudness, Double maxWidth, Double maxHeight,
-            Double minEfficiency, Double minLifetimeHours, Double maxBatteryOutput) {
+            Double maxDepth, Double minEfficiency, Double minLifetimeHours, Double maxBatteryOutput) {
 
         public Intent {
             notes = notes == null ? List.of() : List.copyOf(notes);
         }
 
         public Intent(List<String> notes) {
-            this(notes, null, null, null, null, null, null);
+            this(notes, null, null, null, null, null, null, null);
         }
     }
 
