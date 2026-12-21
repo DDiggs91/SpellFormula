@@ -37,3 +37,8 @@
 .arrow.push path { fill: var(--accent); }
 .arrow.detune line { stroke: var(--detune); }
 .arrow.detune path { fill: var(--detune); }
+
+/* The 3D view takes the sheet's place. */
+#view3d { position: absolute; inset: 0; background: #fbfaf7; }
+#view3d canvas { display: block; }
+#sheet-wrap.three-d #sheet, #sheet-wrap.three-d #sheet-help { display: none; }

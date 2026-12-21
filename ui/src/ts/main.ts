@@ -12,6 +12,7 @@ import { renderSelected } from "./panels/selected.js";
 import { initSettings } from "./panels/settings.js";
 import { draw } from "./sheet/draw.js";
 import { initInteraction } from "./sheet/interaction.js";
+import { refresh3d } from "./sheet/mode.js";
 import { initSimulation } from "./simulation.js";
 import { state } from "./state.js";
 
@@ -19,16 +20,19 @@ function wire(): void {
   on("formula", ({ keepPanel }) => {
     refreshSurfaces();
     draw();
+    refresh3d();
     if (!keepPanel) renderSelected();
     refreshJson();
   });
   on("selection", () => {
     draw();
+    refresh3d();
     renderSelected();
   });
   on("view", draw);
   on("report", () => {
     draw();
+    refresh3d();
     renderResults();
   });
   on("placing", showPlacing);

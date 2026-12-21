@@ -28,6 +28,8 @@ export const state = {
   view: { scale: 60, ox: 120, oy: 260 } as View,
   /** The object whose unfolded surface the sheet shows, by id, or null for the top-down view. */
   surface: null as string | null,
+  /** True while the 3D view shows instead of the flat sheet. */
+  threeD: false,
   saved: [] as SavedFormula[],
   baseline: null as string | null,
   settings: [] as SettingRow[],

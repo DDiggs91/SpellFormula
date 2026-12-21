@@ -16,7 +16,11 @@
   },
   "devDependencies": {
     "@types/node": "24.19.5",
+    "@types/three": "0.187.0",
     "json-schema-to-typescript": "16.0.0",
     "typescript": "7.1.2"
+  },
+  "dependencies": {
+    "three": "0.187.0"
   }
 }

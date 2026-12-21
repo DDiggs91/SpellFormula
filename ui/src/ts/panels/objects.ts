@@ -3,6 +3,7 @@
 import { all, byId, h } from "../dom.js";
 import { emit } from "../events.js";
 import { projection, viewName } from "../sheet/surface.js";
+import { showMode } from "../sheet/mode.js";
 import { fitView } from "../sheet/view.js";
 import { state } from "../state.js";
 import type { FormulaObject } from "../types.js";
@@ -37,6 +38,8 @@ function addObject(kind: Kind): void {
   const half = kind === "plate" ? 3 : kind === "cube" ? 1.5 : kind === "staff" ? 4 : 2;
   (f.objects ??= []).push(make(kind, id, freeX(half)));
   state.surface = id;
+  state.threeD = false;
+  void showMode();
   emit("formula", {});
   fitView();
 }
@@ -46,14 +49,18 @@ export function refreshSurfaces(): void {
   const select = byId<HTMLSelectElement>("surface");
   const objects = state.formula.objects ?? [];
   if (!objects.some((o) => o.id === state.surface)) state.surface = null;
+  const flat = !state.threeD;
   select.replaceChildren(
-    h("option", { value: "", selected: state.surface === null }, "Top-down"),
-    ...objects.map((o) => h("option", { value: o.id, selected: o.id === state.surface }, viewName(o))),
+    h("option", { value: "top", selected: flat && state.surface === null }, "Top-down"),
+    ...objects.map((o) => h("option", { value: `object:${o.id}`, selected: flat && o.id === state.surface }, viewName(o))),
+    h("option", { value: "3d", selected: state.threeD }, "3D"),
   );
   const object = projection().object;
-  byId("surface-hint").textContent = object
-    ? "Click on the unfolded surface to place a point on it. Dashed edges are seams: each pair is one line on the object." + offSurface(object.id)
-    : "";
+  byId("surface-hint").textContent = state.threeD
+    ? "3D: drag to turn, right-drag to pan, scroll to zoom; click a point or line to select it. Place and move points in Top-down or an object's view."
+    : object
+      ? "Click on the unfolded surface to place a point on it. Dashed edges are seams: each pair is one line on the object." + offSurface(object.id)
+      : "";
 }
 
 /** Names the points this view can't show (they aren't on the object), and which of its points they join. */
@@ -72,9 +79,10 @@ function offSurface(id: string): string {
 export function initObjects(): void {
   const select = byId<HTMLSelectElement>("surface");
   select.addEventListener("change", () => {
-    state.surface = select.value || null;
+    state.threeD = select.value === "3d";
+    if (!state.threeD) state.surface = select.value.startsWith("object:") ? select.value.slice("object:".length) : null;
     refreshSurfaces();
-    fitView();
+    void showMode().then(() => { if (!state.threeD) fitView(); });
   });
   for (const b of all<HTMLButtonElement>(".add-object button")) {
     b.addEventListener("click", () => addObject(b.dataset.kind as Kind));

@@ -5,6 +5,7 @@ import { byId, checked } from "../dom.js";
 import { emit } from "../events.js";
 import { vec } from "../geometry.js";
 import { state } from "../state.js";
+import { fit3d } from "./mode.js";
 import { projection } from "./surface.js";
 
 export const sheet = (): SVGSVGElement => byId<SVGSVGElement>("sheet");
@@ -37,6 +38,10 @@ export function zoomAt(mx: number, my: number, factor: number): void {
 
 /** Centres the view on the formula, or on the unfolded object. */
 export function fitView(): void {
+  if (state.threeD) {
+    fit3d();
+    return;
+  }
   const proj = projection();
   const pts: [number, number][] = [];
   for (const o of proj.outline()) {
