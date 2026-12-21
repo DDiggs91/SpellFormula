@@ -2,7 +2,7 @@
 
 A plan for formulas carved onto 3D objects: staves, cubes, spheres and two-sided plates. How the hum and lines behave on a curved or folded surface is physics, so each rule below is a question for the user.
 
-**Status (2026-12-21).** Decided: **formulas live in free 3D space** (option 2 below, "option A" when it was put to the user). Lines are straight segments, every distance is 3D, and a line that follows a curve is a chain of straight lines. Surfaces only help with layout. Done: step 1, 3D geometry. The simulator, circuit splitting and grading work in 3D, and every sheet case sounds identical when turned and moved off the sheet. The hum passes straight through material, since nothing weakens it yet.
+**Status (2026-12-21).** Decided: **formulas live in free 3D space** (option 2 below, "option A" when it was put to the user). Lines are straight segments, every distance is 3D, and a line that follows a curve is a chain of straight lines. Surfaces only help with layout. Done: step 1, 3D geometry. The simulator, circuit splitting and grading work in 3D, and every sheet case sounds identical when turned and moved off the sheet. The hum passes straight through material at full strength, whatever the material (agreed).
 
 ## Two ways to think about it
 
@@ -42,7 +42,7 @@ The simulator already handles lines as real lengths and links them by distance, 
    - The intent has `maxDepth`, and board notation takes `@x,y,z`.
    - The sheet is a top-down view that labels off-sheet points with their z, and the Selected panel edits z.
    - Tests: every sheet case turned and moved; a line passing over another; batteries stacked in z.
-2. **Rules, one question at a time** (the questions below): closed loops (done: ordinary lines), whether material weakens the hum, whether shape means anything, several circuits on one object.
+2. **Rules, one question at a time** (the questions below): closed loops (done: ordinary lines), material (done: it doesn't weaken the hum), whether shape means anything, several circuits on one object.
 3. **Surfaces as layout:** a `surface` field (`plate`, `staff`, `cube`, `sphere` and its size). Points are stored in 3D but placed on the surface, and curved lines become chains of segments. The flat sheet is a one-sided `plate`.
 4. **Editing on the unfolded surface:** a cube's net, an unrolled staff, a sphere's map, a plate's two sides side by side.
 5. **A 3D view:** Three.js, with the tablet look carried over as carved grooves.
@@ -51,7 +51,7 @@ The simulator already handles lines as real lengths and links them by distance, 
 ## Questions for the user
 
 1. ~~Surface-carved formulas only, or free 3D wire formulas too?~~ Free 3D, with surfaces as a layout aid (2026-12-21).
-2. Does the hum pass through an object's material, and does the material matter (stone, wood, metal)?
+2. ~~Does the hum pass through an object's material, and does the material matter (stone, wood, metal)?~~ It passes straight through at full strength, and the material doesn't matter (2026-12-21).
 3. ~~What should a closed loop do?~~ Nothing special: a loop is an ordinary line (2026-12-21).
 4. Does an object's shape itself mean something, such as a staff focusing or a sphere radiating, or is it just a surface to carve on?
 5. Should one object be one circuit, or can an object hold several batteries out of each other's reach?

@@ -14,7 +14,7 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - **A separate path needs a glyph.** With no battery, only glyphs can give it a pitch, so a separate path with lines but no glyph is refused. A point on no line is left alone: it cannot vibrate. (Agreed with the user, 2026-12-21.)
 - **Loops are ordinary lines** (agreed with the user, 2026-12-21). Lines may close into a ring, anywhere in a formula. The wave simply runs round it, so a ring's pitch comes from its perimeter and its glyphs pin where its still points fall. No special rule: closing a battery line into a ring leaves the formula with no open end, which raises its pitch a lot (about 100 Hz to 900 Hz for the `Ring or open line` board), and a ring inside a battery line acts like two branches side by side. The `Loops` boards compare them.
 - Formulas are JSON documents in the format of `schema/formula.schema.json`, with at least one battery.
-- **Space.** A formula lives in free 3D space; z = 0 is the flat sheet. Lines are straight segments, and every length, gap and reach is a 3D distance, so the hum reaches straight through whatever an object is made of. A line that follows a curved surface is a chain of straight lines (decided with the user, 2026-12-21: option A in `docs/3d-guide.md`). A turned or moved formula sounds exactly the same.
+- **Space.** A formula lives in free 3D space; z = 0 is the flat sheet. Lines are straight segments, and every length, gap and reach is a 3D distance, so the hum reaches straight through whatever an object is made of, at full strength (agreed with the user, 2026-12-21: the material doesn't matter). A line that follows a curved surface is a chain of straight lines (decided with the user, 2026-12-21: option A in `docs/3d-guide.md`). A turned or moved formula sounds exactly the same.
 - **Several batteries.** A board may hold several batteries only if they cannot affect each other. Each battery, with everything joined to it by lines or by the hum (lines closer than `link.reach`, directly or through other lines), is a circuit, and each circuit is solved as if it were alone. Batteries that share a circuit are refused, because there is no rule for them yet. A path out of reach of every battery is silent.
 
 ## The vibration
@@ -55,4 +55,4 @@ The code is in `engine/src/main/java/com/example/spellformula/engine/Simulator.j
 - Correction patterns
 - Change over time (everything is a steady state)
 - Batteries that affect each other
-- Objects and surfaces: whether a material weakens the hum, and what a closed loop does (see `docs/3d-guide.md`)
+- Objects and surfaces (see `docs/3d-guide.md`)
