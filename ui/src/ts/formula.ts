@@ -1,5 +1,6 @@
 // Editing a formula document (schema/formula.schema.json). Pure functions on the document.
 
+import { edgePoint, objectById, pos, vec } from "./geometry.js";
 import type { Formula, FormulaNode, GlyphType, Position } from "./types.js";
 
 export const SCHEMA_VERSION = 1;
@@ -60,12 +61,29 @@ export function deleteNode(f: Formula, id: string): void {
   f.lines = f.lines.filter((l) => l.from !== id && l.to !== id);
 }
 
-/** Adds a line between a and b, or removes it if there is one. */
+/**
+ * Joins a and b. If they are on faces of one object that meet at an edge, a joint is put on the edge
+ * where the way round is shortest and the line goes through it (joints are invisible to the wave).
+ */
+export function joinNodes(f: Formula, a: string, b: string): void {
+  const na = nodeById(f, a), nb = nodeById(f, b);
+  const o = na?.on !== undefined && na.on === nb?.on ? objectById(f, na.on) : undefined;
+  const edge = o && na && nb ? edgePoint(o, vec(na.position), vec(nb.position)) : null;
+  if (o && edge) {
+    const joint = makeNode(f, { kind: "joint" }, pos(edge), o.id);
+    f.nodes.push(joint);
+    f.lines.push({ from: a, to: joint.id }, { from: joint.id, to: b });
+  } else {
+    f.lines.push({ from: a, to: b });
+  }
+}
+
+/** Removes the line between a and b if there is one, else joins them (see joinNodes). */
 export function toggleLine(f: Formula, a: string, b: string): void {
   if (a === b) return;
   const k = f.lines.findIndex((l) => (l.from === a && l.to === b) || (l.from === b && l.to === a));
   if (k >= 0) f.lines.splice(k, 1);
-  else f.lines.push({ from: a, to: b });
+  else joinNodes(f, a, b);
 }
 
 export function lineCount(f: Formula, id: string): number {

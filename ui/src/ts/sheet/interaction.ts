@@ -1,7 +1,7 @@
 // Mouse and keyboard on the sheet: place, select, drag, join, pan, zoom, delete.
 
 import { emit } from "../events.js";
-import { deleteNode, makeNode, nodeById, toggleLine } from "../formula.js";
+import { deleteNode, joinNodes, makeNode, nodeById, toggleLine } from "../formula.js";
 import { setPlacing } from "../panels/palette.js";
 import { type Selection, state } from "../state.js";
 import { projection } from "./surface.js";
@@ -36,6 +36,10 @@ function select(target: Selection): void {
 function placeAt(evt: PointerEvent): void {
   const p = state.placing;
   if (!p) return;
+  if (p.kind === "connect") {   // the Connect tool only joins points that are already there
+    select(null);
+    return;
+  }
   const [u, v] = toWorld(evt);
   const spot = projection().space(snap(u), snap(v));
   if (!spot) return;   // off the object's surface
@@ -44,7 +48,7 @@ function placeAt(evt: PointerEvent): void {
   f.nodes.push(node);
   // A battery starts a circuit of its own, so it never joins on to the selected point.
   const from = p.kind === "battery" ? null : selectedNodeId();
-  if (from !== null && nodeById(f, from)) f.lines.push({ from, to: node.id });
+  if (from !== null && nodeById(f, from)) joinNodes(f, from, node.id);
   state.selected = { t: "node", id: node.id };
   emit("formula", {});
 }
@@ -59,6 +63,17 @@ function onPointerDown(evt: PointerEvent): void {
     }
     svg.setPointerCapture(evt.pointerId);
     drag = { kind: "pan", startX: evt.clientX, startY: evt.clientY, ox: state.view.ox, oy: state.view.oy, moved: false };
+    return;
+  }
+  if (state.placing?.kind === "connect" && target.t === "node") {
+    const from = selectedNodeId();
+    if (from !== null && from !== target.id) {
+      toggleLine(state.formula, from, target.id);
+      state.selected = target;
+      emit("formula", {});
+    } else {
+      select(target);
+    }
     return;
   }
   if (state.placing && !evt.shiftKey && target.t === "node") {

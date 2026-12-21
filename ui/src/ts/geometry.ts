@@ -123,7 +123,11 @@ export function linePoints(f: Formula, line: FormulaLine, n?: number): Vec[] {
   const a = nodeById(f, line.from), b = nodeById(f, line.to);
   if (!a || !b) return [];
   const pa = vec(a.position), pb = vec(b.position), curve = curveOf(f, line);
-  const steps = n ?? (curve ? Math.max(1, Math.ceil((curve.turn(pa, pb) * 180) / Math.PI)) : 1);
+  // About one sample a degree and at least one every 0.1 along it, so neighbouring samples are only
+  // far apart on the sheet where the line crosses a seam.
+  const steps = n ?? (curve
+    ? Math.max(1, Math.ceil((curve.turn(pa, pb) * 180) / Math.PI), Math.ceil(curve.length(pa, pb) / 0.1))
+    : 1);
   const out: Vec[] = [];
   for (let s = 0; s <= steps; s++) {
     const t = s / steps;
@@ -138,4 +142,71 @@ export function lineLength(f: Formula, line: FormulaLine): number {
   if (!a || !b) return NaN;
   const pa = vec(a.position), pb = vec(b.position), curve = curveOf(f, line);
   return curve ? curve.length(pa, pb) : distance(pa, pb);
+}
+
+/** The smallest cost(t) for t in [lo, hi], by sampling then narrowing: [t, cost]. */
+function minimise(cost: (t: number) => number, lo: number, hi: number): [number, number] {
+  let best = lo, bestCost = cost(lo);
+  const n = 360;
+  for (let k = 1; k <= n; k++) {
+    const t = lo + ((hi - lo) * k) / n, c = cost(t);
+    if (c < bestCost) [best, bestCost] = [t, c];
+  }
+  let step = (hi - lo) / n;
+  for (let r = 0; r < 40; r++, step /= 2) {
+    for (const t of [best - step, best + step]) {
+      if (t < lo || t > hi) continue;
+      const c = cost(t);
+      if (c < bestCost) [best, bestCost] = [t, c];
+    }
+  }
+  return [best, bestCost];
+}
+
+/**
+ * Where on an edge of o a line from a to b should bend when they are on faces that meet at an edge but
+ * share none: the point on that edge that makes the way round shortest. Null when they already share
+ * a face, or when their faces don't meet (opposite faces need two bends).
+ */
+export function edgePoint(o: FormulaObject, a: Vec, b: Vec): Vec | null {
+  const fa = facesOf(o, a), fb = facesOf(o, b);
+  if (!fa.length || !fb.length || fa.some((x) => fb.includes(x))) return null;
+  const c = vec(o.position);
+  let best: Vec | null = null, bestCost = Infinity;
+  const consider = (cost: (t: number) => number, at: (t: number) => Vec, lo: number, hi: number): void => {
+    const [t, k] = minimise(cost, lo, hi);
+    if (k < bestCost) [best, bestCost] = [at(t), k];
+  };
+  for (const x of fa) {
+    for (const y of fb) {
+      if (o.shape === "cylinder") {
+        const end = x === "side" ? y : y === "side" ? x : null;
+        if (end === null) continue;   // two ends: no shared rim
+        const [ax, i, j] = axes(o), h = end === "end+" ? o.length / 2 : -o.length / 2;
+        const rim = (t: number): Vec => {
+          const p: Vec = [0, 0, 0];
+          p[ax] = g(c, ax) + h;
+          p[i] = g(c, i) + o.radius * Math.cos(t);
+          p[j] = g(c, j) + o.radius * Math.sin(t);
+          return p;
+        };
+        const round = helix(c, ax);
+        const [disc, side] = x === "side" ? [b, a] : [a, b];
+        consider((t) => distance(disc, rim(t)) + round.length(rim(t), side), rim, -Math.PI, Math.PI);
+      } else if (o.shape === "box") {
+        const kx = "xyz".indexOf(x[1]!), ky = "xyz".indexOf(y[1]!);
+        if (kx === ky) continue;   // opposite faces
+        const half = [o.width / 2, o.height / 2, o.depth / 2], kz = 3 - kx - ky;
+        const along = (t: number): Vec => {
+          const p: Vec = [...c];
+          p[kx] = g(c, kx) + (x[0] === "+" ? 1 : -1) * half[kx]!;
+          p[ky] = g(c, ky) + (y[0] === "+" ? 1 : -1) * half[ky]!;
+          p[kz] = g(c, kz) + t;
+          return p;
+        };
+        consider((t) => distance(a, along(t)) + distance(along(t), b), along, -half[kz]!, half[kz]!);
+      }
+    }
+  }
+  return best;
 }
