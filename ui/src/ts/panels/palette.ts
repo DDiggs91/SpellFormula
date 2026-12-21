@@ -36,6 +36,6 @@ export function initPalette(): void {
   }));
   for (const b of all<HTMLButtonElement>(".tools button")) {
     const kind = b.dataset.kind;
-    if (kind === "joint" || kind === "output" || kind === "battery" || kind === "connect") b.addEventListener("click", () => setPlacing({ kind }));
+    if (kind === "joint" || kind === "output" || kind === "battery" || kind === "connect" || kind === "tuner") b.addEventListener("click", () => setPlacing({ kind }));
   }
 }

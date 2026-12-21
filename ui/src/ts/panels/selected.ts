@@ -7,6 +7,7 @@ import { curveOf, lineLength } from "../geometry.js";
 import { lineCount, lineLabel, nodeById, replaceNode, withKind } from "../formula.js";
 import { deleteSelected } from "../sheet/interaction.js";
 import { state } from "../state.js";
+import { noteHz, OCTAVES, soundingHz, startingOctave } from "../tuner.js";
 import type { FormulaNode, GlyphNode, GlyphType } from "../types.js";
 
 const KINDS: FormulaNode["kind"][] = ["battery", "glyph", "joint", "output"];
@@ -33,21 +34,35 @@ function defaultGlyph(): GlyphType {
   return state.glyphTypes.find((t) => t.note === "A")?.id ?? "UPSILON";
 }
 
-const OCTAVES = [0, 1, 2, 3, 4, 5, 6, 7, 8];
-
-/** The octave tuner wrapped around a glyph: none, or the octave it holds the glyph to. */
+/** The octave tuner wrapped around a glyph: a checkbox to add or remove it, and the octave it holds. */
 function tunerField(node: GlyphNode): HTMLElement[] {
   const note = state.glyphTypes.find((t) => t.id === node.glyph)?.note ?? "";
-  const select = h("select", { "aria-label": "Octave tuner" },
-    h("option", { value: "", selected: !node.tuner }, "none"),
-    ...OCTAVES.map((o) => h("option", { value: String(o), selected: node.tuner?.octave === o }, `${note}${o}`)));
-  select.addEventListener("change", () => {
-    if (select.value === "") delete node.tuner;
-    else node.tuner = { octave: Number(select.value) };
+  const on = h("input", { type: "checkbox", checked: node.tuner !== undefined, "aria-label": "Octave tuner" });
+  on.addEventListener("change", () => {
+    if (on.checked) node.tuner = { octave: startingOctave(node) };
+    else delete node.tuner;
     emit("formula", { keepPanel: true });
   });
-  return [h("dt", { title: "Holds the glyph to one octave of its note, at the cost of extra wear" }, "Tuner"),
-    h("dd", {}, select)];
+  const octave = h("select", { "aria-label": "Tuner octave", disabled: node.tuner === undefined },
+    ...OCTAVES.map((o) => h("option", { value: String(o), selected: (node.tuner?.octave ?? startingOctave(node)) === o },
+      `${note}${o} · ${num(noteHz(node.glyph, o), 1)} Hz`)));
+  octave.addEventListener("change", () => {
+    node.tuner = { octave: Number(octave.value) };
+    emit("formula", { keepPanel: true });
+  });
+  const hz = soundingHz(node);
+  const now = hz === null ? "" : ` Its piece sounds ${num(hz, 1)} Hz now.`;
+  return [
+    h("dt", { title: "Holds the glyph to one octave of its note, at the cost of extra wear" }, "Tuner"),
+    h("dd", {}, h("label", { class: "tuner-field" }, on, " octave "), octave),
+    h("dd", { class: "hint wide" },
+      `A tuned glyph draws and holds only within its octave (a tritone either side of the note). Wear ×${tunerWear()}, reported only.${now}`),
+  ];
+}
+
+/** The tuner's wear from the settings, as the hint quotes it. */
+function tunerWear(): string {
+  return String(state.settings.find((s) => s.key === "tuner.wear")?.value ?? "?");
 }
 
 function nodePanel(node: FormulaNode): HTMLElement[] {

@@ -7,7 +7,7 @@ import { emptyFormula } from "./formula.js";
 export type Selection = { t: "node"; id: string } | { t: "line"; index: number } | null;
 
 /** The piece a click on the sheet places, if any. */
-export type Placing = { kind: "glyph"; glyph: GlyphType } | { kind: "joint" } | { kind: "output" } | { kind: "battery" } | { kind: "connect" } | null;
+export type Placing = { kind: "glyph"; glyph: GlyphType } | { kind: "joint" } | { kind: "output" } | { kind: "battery" } | { kind: "connect" } | { kind: "tuner" } | null;
 
 export interface View {
   /** Pixels per board unit. */

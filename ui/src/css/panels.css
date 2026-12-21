@@ -20,6 +20,8 @@ dl.fields { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align
 dl.fields dt { color: var(--muted); }
 dl.fields dd { margin: 0; }
 dl.fields input { width: 100%; }
+dl.fields input[type="checkbox"] { width: auto; margin: 0 4px 0 0; }
+dl.fields dd.wide { grid-column: 1 / -1; }
 
 /* Results */
 .piece { margin: 10px 0; }

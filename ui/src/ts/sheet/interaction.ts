@@ -1,6 +1,7 @@
 // Mouse and keyboard on the sheet: place, select, drag, join, pan, zoom, delete.
 
 import { emit } from "../events.js";
+import { startingOctave } from "../tuner.js";
 import { deleteNode, joinNodes, makeNode, nodeById, toggleLine } from "../formula.js";
 import { setPlacing } from "../panels/palette.js";
 import { type Selection, state } from "../state.js";
@@ -36,7 +37,7 @@ function select(target: Selection): void {
 function placeAt(evt: PointerEvent): void {
   const p = state.placing;
   if (!p) return;
-  if (p.kind === "connect") {   // the Connect tool only joins points that are already there
+  if (p.kind === "connect" || p.kind === "tuner") {   // these tools only change points already there
     select(null);
     return;
   }
@@ -63,6 +64,18 @@ function onPointerDown(evt: PointerEvent): void {
     }
     svg.setPointerCapture(evt.pointerId);
     drag = { kind: "pan", startX: evt.clientX, startY: evt.clientY, ox: state.view.ox, oy: state.view.oy, moved: false };
+    return;
+  }
+  if (state.placing?.kind === "tuner") {
+    const node = target.t === "node" ? nodeById(state.formula, target.id) : undefined;
+    if (node?.kind === "glyph") {
+      if (node.tuner) delete node.tuner;
+      else node.tuner = { octave: startingOctave(node) };
+      state.selected = target;
+      emit("formula", {});
+    } else {
+      select(target);
+    }
     return;
   }
   if (state.placing?.kind === "connect" && target.t === "node") {

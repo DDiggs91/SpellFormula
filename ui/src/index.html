@@ -32,9 +32,10 @@
     </select>
 
     <h2>Draw</h2>
-    <p class="hint">Pick a piece, then click the sheet. It joins on to the selected point. Esc deselects (to start a separate path), Esc again stops placing. Connect (or shift-click) joins two points that are already there; clicking two joined points takes their line away. A line between two faces of a box, or from the end of a staff to its side, gets a joint on the edge.</p>
+    <p class="hint">Pick a piece, then click the sheet. It joins on to the selected point. Esc deselects (to start a separate path), Esc again stops placing. Tuner wraps a glyph in an octave tuner, or takes it off; set its octave in the Selected panel. Connect (or shift-click) joins two points that are already there; clicking two joined points takes their line away. A line between two faces of a box, or from the end of a staff to its side, gets a joint on the edge.</p>
     <div class="row tools">
       <button type="button" data-kind="connect" title="Click a point, then another, to join them with a line (or take the line away). Keep clicking to go on joining">Connect</button>
+      <button type="button" data-kind="tuner" title="Click a glyph to wrap it in an octave tuner (set to the octave it sounds nearest now), or to take its tuner off. Change the octave in the Selected panel">Tuner</button>
       <button type="button" data-kind="battery" title="A battery: the start of a new circuit. It does not join on to the selected point">Battery</button>
       <button type="button" data-kind="joint" title="A junction, bend, or the start of a separate path">Joint</button>
       <button type="button" data-kind="output" title="Where a path ends on a line">Output</button>
