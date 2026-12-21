@@ -146,7 +146,7 @@ class SimulatorTest {
     void aLinePassingOverAnotherMustClearTheTouchDistance() {
         // Seen from above the two lines cross; in 3D the second passes over the first at height h.
         java.util.function.DoubleFunction<Formula> over = h -> new Formula("over", new Formula.Battery("battery", 0, 0),
-                List.of(Node.output("o", 4, 0), new Node("p", Formula.Kind.JOINT, null, 0, null, 2, -2, h),
+                List.of(Node.output("o", 4, 0), new Node("p", Formula.Kind.GLYPH, GlyphType.UPSILON, 1, null, 2, -2, h),
                         new Node("q", Formula.Kind.JOINT, null, 0, null, 2, 2, h)),
                 List.of(new Line(Formula.BATTERY, 0), new Line(1, 2)));
         assertNotNull(Simulator.simulate(over.apply(1), PHYSICS).resonanceHz());
@@ -156,6 +156,38 @@ class SimulatorTest {
         IllegalArgumentException crossing = assertThrows(IllegalArgumentException.class,
                 () -> Simulator.simulate(over.apply(0), PHYSICS));
         assertTrue(crossing.getMessage().contains("cross"), crossing.getMessage());
+    }
+
+    /** A plain battery line with an A glyph, and a loose square of side 2 at (x, y) with glyphs at the given corners. */
+    private static Formula beside(double x, double y, boolean closed, GlyphType... corners) {
+        List<Node> nodes = new ArrayList<>(List.of(Node.glyph("a", GlyphType.UPSILON, 1, 1.5, 0), Node.output("o", 4, 0)));
+        List<Line> lines = new ArrayList<>(List.of(new Line(Formula.BATTERY, 0), new Line(0, 1)));
+        double[][] at = {{x, y}, {x + 2, y}, {x + 2, y + 2}, {x, y + 2}};
+        for (int i = 0; i < 4; i++) {
+            GlyphType t = i < corners.length ? corners[i] : null;
+            nodes.add(t == null ? Node.joint("c" + i, at[i][0], at[i][1]) : Node.glyph("c" + i, t, 1, at[i][0], at[i][1]));
+            if (i > 0) lines.add(new Line(1 + i, 2 + i));
+        }
+        if (closed) lines.add(new Line(5, 2));
+        return new Formula("beside", new Formula.Battery("battery", 0, 0), nodes, lines);
+    }
+
+    @Test
+    void aSeparatePathNeedsAGlyph() {
+        for (boolean closed : new boolean[] {false, true}) {
+            IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                    () -> Simulator.simulate(beside(0, 1, closed), PHYSICS));
+            assertTrue(e.getMessage().contains("no glyph"), e.getMessage());
+            assertFalse(Simulator.simulate(beside(0, 1, closed, GlyphType.UPSILON), PHYSICS).pieces().get(1).silent());
+        }
+    }
+
+    @Test
+    void aRingOutOfReachIsSilentLikeAnOpenPath() {
+        for (boolean closed : new boolean[] {false, true}) {
+            Report report = Simulator.simulate(beside(0, 10, closed, GlyphType.UPSILON), PHYSICS);
+            assertTrue(report.pieces().get(1).silent(), (closed ? "ring" : "open path") + ": " + report.pieces().get(1));
+        }
     }
 
     @Test

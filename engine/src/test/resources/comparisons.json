@@ -262,5 +262,13 @@
     {"label": "path-A5", "paths": ["bat@0,0 A4*5@1.41,0 out@2.12,0", ".@1.26,0.78 A5*1.73@1.35,0.78 A5*0.73@1.56,0.78 .@2.74,0.78"]},
     {"label": "path-A3", "paths": ["bat@0,0 A4*5@1.41,0 out@2.12,0", ".@1.26,0.78 A3*1.73@1.35,0.78 A3*0.73@1.56,0.78 .@2.74,0.78"]},
     {"label": "path-A7", "paths": ["bat@0,0 A4*5@1.41,0 out@2.12,0", ".@1.26,0.78 A7*1.73@1.35,0.78 A7*0.73@1.56,0.78 .@2.74,0.78"]}
+  ]},
+  {"file": "compare-loop-closed-or-open.json", "label": "Ring or open line", "group": "Loops", "circuits": [
+    {"label": "open", "paths": ["bat@0,0 .@2,0 .@4,0 A@4,2 out@2,2"]},
+    {"label": "closed", "paths": ["bat@0,0 .@2,0 .@4,0 A@4,2 .@2,2 @2,0"]}
+  ]},
+  {"file": "compare-loop-bare-or-pinned.json", "label": "Bare ring or pinned by a glyph", "group": "Loops", "circuits": [
+    {"label": "bare", "paths": ["bat@0,0 .@2,0 .@4,0 .@4,2 .@2,2 @2,0"]},
+    {"label": "pinned", "paths": ["bat@0,0 .@2,0 .@4,0 A@4,2 .@2,2 @2,0"]}
   ]}
 ]

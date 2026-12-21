@@ -313,5 +313,15 @@
     "file": "compare-tuner-out-of-reach.json",
     "label": "Path tuned out of reach",
     "group": "Octave tuners"
+  },
+  {
+    "file": "compare-loop-closed-or-open.json",
+    "label": "Ring or open line",
+    "group": "Loops"
+  },
+  {
+    "file": "compare-loop-bare-or-pinned.json",
+    "label": "Bare ring or pinned by a glyph",
+    "group": "Loops"
   }
 ]

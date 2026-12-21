@@ -32,7 +32,7 @@ The simulator already handles lines as real lengths and links them by distance, 
 | **Sphere** | Great circles, bands, a formula covering the whole surface | Closed loops again; is there a "pole"? |
 | **Plate** (two-sided) | A formula on each side, linked through the plate | How much does thickness weaken the hum? Can a line pass through a hole to the other side? |
 
-**The big new idea is closed loops.** A ring has no still or open end, so it sounds n × speed / L and has no fundamental "end". Does a loop need a glyph or a joint to anchor it, or is it a special pattern in the world, such as a ward ring?
+**Closed loops** (decided 2026-12-21): a loop is an ordinary line. The wave runs round it, its glyphs pin where its still points fall, and a loose ring, like any separate path, needs at least one glyph. A special "ward ring" rule (for example, slower leak) was put aside; it could come later, with mana flow.
 
 ## Steps
 
@@ -42,7 +42,7 @@ The simulator already handles lines as real lengths and links them by distance, 
    - The intent has `maxDepth`, and board notation takes `@x,y,z`.
    - The sheet is a top-down view that labels off-sheet points with their z, and the Selected panel edits z.
    - Tests: every sheet case turned and moved; a line passing over another; batteries stacked in z.
-2. **Rules, one question at a time** (the questions below): closed loops (testable on the flat sheet, since lines can already form a cycle), whether material weakens the hum, whether shape means anything, several circuits on one object.
+2. **Rules, one question at a time** (the questions below): closed loops (done: ordinary lines), whether material weakens the hum, whether shape means anything, several circuits on one object.
 3. **Surfaces as layout:** a `surface` field (`plate`, `staff`, `cube`, `sphere` and its size). Points are stored in 3D but placed on the surface, and curved lines become chains of segments. The flat sheet is a one-sided `plate`.
 4. **Editing on the unfolded surface:** a cube's net, an unrolled staff, a sphere's map, a plate's two sides side by side.
 5. **A 3D view:** Three.js, with the tablet look carried over as carved grooves.
@@ -52,6 +52,6 @@ The simulator already handles lines as real lengths and links them by distance, 
 
 1. ~~Surface-carved formulas only, or free 3D wire formulas too?~~ Free 3D, with surfaces as a layout aid (2026-12-21).
 2. Does the hum pass through an object's material, and does the material matter (stone, wood, metal)?
-3. What should a closed loop do?
+3. ~~What should a closed loop do?~~ Nothing special: a loop is an ordinary line (2026-12-21).
 4. Does an object's shape itself mean something, such as a staff focusing or a sphere radiating, or is it just a surface to carve on?
 5. Should one object be one circuit, or can an object hold several batteries out of each other's reach?

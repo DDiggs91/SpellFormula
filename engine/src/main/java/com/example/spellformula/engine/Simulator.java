@@ -62,6 +62,7 @@ public final class Simulator {
         final int[][] linePoints;          // line index -> its sample points, start to end
         final double[] lineStep;           // line index -> spacing of its samples
         int pieces;
+        boolean[] reached;                 // piece -> the hum reaches it from the battery's piece, directly or through others
         double[][] link;                   // between fine points (dense, mostly zero)
         double[] linkRowSum;
 
@@ -106,6 +107,7 @@ public final class Simulator {
             check();
             sample();
             findLinks();
+            findReached();
             reduce();
         }
 
@@ -228,6 +230,20 @@ public final class Simulator {
                 }
                 nodePiece[i] = pieceOfRoot[r];
             }
+            // A separate path has no battery, so only its glyphs can give it a pitch.
+            for (int c = 1; c < pieces; c++) {
+                boolean hasGlyph = false;
+                String someNode = null;
+                for (int i = 0; i < n; i++) {
+                    if (nodePiece[i] != c || !onLine[i]) continue;
+                    hasGlyph |= f.nodes().get(i).isGlyph();
+                    if (someNode == null) someNode = f.nodes().get(i).id();
+                }
+                if (someNode != null && !hasGlyph) {
+                    throw new IllegalArgumentException("The separate path through " + someNode
+                            + " has no glyph: a path with no battery needs at least one glyph");
+                }
+            }
 
             point(at(Formula.BATTERY), 0);
             for (int i = 0; i < n; i++) {
@@ -333,6 +349,28 @@ public final class Simulator {
                     }
                     link[i][j] = linkStrength * (1 / Math.pow(Math.max(gap, touch), fade) - atReach) * weight[i] * weight[j];
                     linkRowSum[i] += link[i][j];
+                }
+            }
+        }
+
+        /** Which pieces the hum reaches from the battery's piece, through links between pieces. */
+        void findReached() {
+            boolean[][] touches = new boolean[pieces][pieces];
+            for (int i = 0; i < link.length; i++) {
+                for (int j = 0; j < link.length; j++) {
+                    if (link[i][j] != 0) touches[pointPiece.get(i)][pointPiece.get(j)] = true;
+                }
+            }
+            reached = new boolean[pieces];
+            reached[0] = true;
+            java.util.ArrayDeque<Integer> queue = new java.util.ArrayDeque<>(List.of(0));
+            while (!queue.isEmpty()) {
+                int c = queue.poll();
+                for (int d = 0; d < pieces; d++) {
+                    if (touches[c][d] && !reached[d]) {
+                        reached[d] = true;
+                        queue.add(d);
+                    }
                 }
             }
         }
@@ -579,6 +617,7 @@ public final class Simulator {
             for (Shape sh : shapes) {
                 if (sh.drive <= undriven * topDrive) continue;
                 for (int c = 0; c < pieces; c++) {
+                    if (!reached[c]) continue;   // the battery cannot drive it, whatever rounding says
                     double peak = peak(sh.u, c);
                     if (peak == 0) continue;
                     double hold = 0;
@@ -590,7 +629,7 @@ public final class Simulator {
                         double influence = sq(sh.u[nodePoint[node]] / peak);
                         hold += g[2] * influence * glyphCloseness(g, sh.k);
                     }
-                    if (!anyGlyph) hold = 1.0;
+                    if (!anyGlyph) hold = 1.0;   // only the battery's piece may have no glyph
                     double share = sh.energy[c] / sh.total;
                     if (share < NOISE) continue;
                     double score = share * hold;
