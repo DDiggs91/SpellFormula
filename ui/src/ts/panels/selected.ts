@@ -3,6 +3,7 @@
 import { byId, h } from "../dom.js";
 import { emit } from "../events.js";
 import { num, plural } from "../format.js";
+import { curveOf, lineLength } from "../geometry.js";
 import { lineCount, lineLabel, nodeById, replaceNode, withKind } from "../formula.js";
 import { deleteSelected } from "../sheet/interaction.js";
 import { state } from "../state.js";
@@ -75,6 +76,9 @@ function nodePanel(node: FormulaNode): HTMLElement[] {
     ...numberField("y", p.y, 0.25, (v) => (p.y = v)),
     ...numberField("z", p.z, 0.25, (v) => (p.z = v)),
   );
+  if (node.on !== undefined) {
+    fields.push(h("dt", {}, "On"), h("dd", { title: "Move it in the object's own view to keep it on the surface" }, node.on));
+  }
 
   const lines = lineCount(state.formula, node.id);
   const end = lines === 1 && node.kind !== "battery" ? (node.kind === "glyph" ? " · dead end" : " · open end") : "";
@@ -85,9 +89,9 @@ function nodePanel(node: FormulaNode): HTMLElement[] {
 function linePanel(index: number): HTMLElement[] | null {
   const line = state.formula.lines[index];
   if (!line) return null;
-  const a = nodeById(state.formula, line.from), b = nodeById(state.formula, line.to);
-  const length = a && b ? Math.hypot(b.position.x - a.position.x, b.position.y - a.position.y, b.position.z - a.position.z) : NaN;
-  return [h("p", {}, h("strong", {}, `Line ${lineLabel(line.from, line.to)}`)), h("p", {}, `Length ${num(length)}`), deleteButton()];
+  const curved = curveOf(state.formula, line) !== null;
+  return [h("p", {}, h("strong", {}, `Line ${lineLabel(line.from, line.to)}`)),
+    h("p", {}, `Length ${num(lineLength(state.formula, line))}${curved ? " (along the surface)" : ""}`), deleteButton()];
 }
 
 export function renderSelected(): void {

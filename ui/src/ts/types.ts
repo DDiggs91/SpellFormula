@@ -2,6 +2,10 @@
 
 export type {
   BatteryNode,
+  BoxObject,
+  CylinderObject,
+  FormulaObject,
+  SphereObject,
   Formula,
   FormulaLine,
   FormulaNode,

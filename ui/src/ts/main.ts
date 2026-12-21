@@ -5,6 +5,7 @@ import { on } from "./events.js";
 import { refreshCompare } from "./panels/compare.js";
 import { initHeader } from "./panels/header.js";
 import { initJsonPanel, loadFirstExample, refreshJson } from "./panels/json-panel.js";
+import { initObjects, refreshSurfaces } from "./panels/objects.js";
 import { initPalette, showPlacing } from "./panels/palette.js";
 import { renderResults } from "./panels/results.js";
 import { renderSelected } from "./panels/selected.js";
@@ -16,6 +17,7 @@ import { state } from "./state.js";
 
 function wire(): void {
   on("formula", ({ keepPanel }) => {
+    refreshSurfaces();
     draw();
     if (!keepPanel) renderSelected();
     refreshJson();
@@ -39,6 +41,7 @@ async function start(): Promise<void> {
   initSimulation();
   initInteraction();
   initHeader();
+  initObjects();
   state.glyphTypes = await api.glyphs();
   initPalette();
   await Promise.all([initJsonPanel(), initSettings(), refreshCompare()]);

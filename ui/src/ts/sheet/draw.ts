@@ -5,7 +5,9 @@ import { checked, s } from "../dom.js";
 import { cents, detuneColour, pieceClass } from "../format.js";
 import { lineLabel, nodeById } from "../formula.js";
 import { glyphInfo, isSelectedLine, isSelectedNode, state } from "../state.js";
-import type { FormulaNode, GlyphResult, LineResult } from "../types.js";
+import { facesOf, linePoints, vec } from "../geometry.js";
+import type { FormulaLine, FormulaNode, GlyphResult, LineResult } from "../types.js";
+import { type Flat, type Projection, projection } from "./surface.js";
 import { sheet, toScreen } from "./view.js";
 
 /** Height in pixels of a wave's highest point. */
@@ -52,40 +54,97 @@ function drawGrid(svg: SVGSVGElement, width: number, height: number): void {
   }
 }
 
-function drawLines(svg: SVGSVGElement, lineResults: LineResult[], maxPush: number): void {
+/** The faces a line lies on, so a box's net draws it on the right face. */
+function lineFaces(proj: Projection, line: FormulaLine): string[] {
+  const o = proj.object, f = state.formula;
+  const a = nodeById(f, line.from), b = nodeById(f, line.to);
+  if (!o || !a || !b) return [];
+  const fb = facesOf(o, vec(b.position));
+  return facesOf(o, vec(a.position)).filter((x) => fb.includes(x));
+}
+
+/** A screen point and the index of the line sample it came from. */
+type Sample = [number, number, number];
+
+/** Screen points along a line, split where it crosses a seam; null if it is not in this view. */
+function screenRuns(proj: Projection, line: FormulaLine, n?: number): Sample[][] | null {
+  const f = state.formula;
+  if (proj.object) {
+    const a = nodeById(f, line.from), b = nodeById(f, line.to);
+    if (a?.on !== proj.object.id || b?.on !== proj.object.id) return null;
+  }
+  const prefer = lineFaces(proj, line);
+  const flats = linePoints(f, line, n).map((p) => proj.flat(p, prefer));
+  if (!flats.length || flats.some((p) => p === null)) return null;
+  const runs: Sample[][] = [[]];
+  flats.forEach((p, q) => {
+    const prev = flats[q - 1];
+    if (prev && Math.hypot(p![0] - prev[0], p![1] - prev[1]) > proj.seamJump) runs.push([]);
+    runs[runs.length - 1]!.push([...toScreen(p![0], p![1]), q]);
+  });
+  return runs;
+}
+
+const pointsAttr = (run: Sample[] | Flat[]): string => run.map(([x, y]) => `${x},${y}`).join(" ");
+
+/** The wave over one run of a line: each sample moved across the line by its height. */
+function waveRun(run: Sample[], wave: number[]): Flat[] {
+  return run.map(([x, y, q], k) => {
+    const [px, py] = run[Math.max(0, k - 1)]!, [nx, ny] = run[Math.min(run.length - 1, k + 1)]!;
+    const len = Math.hypot(nx - px, ny - py) || 1;
+    const h = wave[q] ?? 0;
+    return [x + ((ny - py) / len) * h * WAVE_PX, y - ((nx - px) / len) * h * WAVE_PX];
+  });
+}
+
+function drawLines(svg: SVGSVGElement, proj: Projection, lineResults: LineResult[], maxPush: number): void {
   const f = state.formula;
   f.lines.forEach((line, li) => {
-    const a = nodeById(f, line.from), b = nodeById(f, line.to);
-    if (!a || !b) return;
-    const [ax, ay] = toScreen(a.position.x, a.position.y);
-    const [bx, by] = toScreen(b.position.x, b.position.y);
+    const runs = screenRuns(proj, line);
+    if (!runs) return;
     const res = lineResults[li];
     const label = `Line ${lineLabel(line.from, line.to)}`;
     const g = s("g", {
       class: ["line", res ? pieceClass(res.piece) : "", isSelectedLine(li) ? "selected" : ""].join(" "),
       "data-line": li,
     });
-    g.append(s("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "chain" }));
+    for (const run of runs) g.append(s("polyline", { points: pointsAttr(run), class: "chain" }));
     if (res && res.wave.length > 1 && checked("waves")) {
-      const len = Math.hypot(bx - ax, by - ay) || 1;
-      const nx = -(by - ay) / len, ny = (bx - ax) / len;
-      const points = res.wave.map((height, q) => {
-        const t = q / (res.wave.length - 1);
-        return `${ax + (bx - ax) * t - nx * height * WAVE_PX},${ay + (by - ay) * t - ny * height * WAVE_PX}`;
-      });
-      g.append(s("polyline", { points: points.join(" "), class: "wave" }));
+      for (const run of screenRuns(proj, line, res.wave.length - 1) ?? []) {
+        g.append(s("polyline", { points: pointsAttr(waveRun(run, res.wave)), class: "wave" }));
+      }
     }
-    g.append(s("line", { x1: ax, y1: ay, x2: bx, y2: by, class: "hit" }, s("title", {}, label)));
+    for (const run of runs) g.append(s("polyline", { points: pointsAttr(run), class: "hit" }, s("title", {}, label)));
     svg.append(g);
     if (res && res.pushCents !== null && checked("arrows")) {
-      svg.append(arrow((ax + bx) / 2, (ay + by) / 2 + 22, res.pushCents, Math.abs(res.pushCents) / maxPush, "push",
+      const all = runs.flat(), [mx, my] = all[Math.floor(all.length / 2)]!;
+      svg.append(arrow(mx, my + 22, res.pushCents, Math.abs(res.pushCents) / maxPush, "push",
         pushTip(label, res.pushCents, "length")));
     }
   });
 }
 
-function drawNode(svg: SVGSVGElement, n: FormulaNode, res: GlyphResult | undefined, maxPush: number): void {
-  const [sx, sy] = toScreen(n.position.x, n.position.y);
+function drawOutline(svg: SVGSVGElement, proj: Projection): void {
+  const { scale } = state.view;
+  for (const o of proj.outline()) {
+    if (o.kind === "rect") {
+      const [x, y] = toScreen(o.x, o.y);
+      svg.append(s("rect", { x, y, width: o.w * scale, height: o.h * scale, class: "object-outline" }));
+    } else if (o.kind === "circle") {
+      const [cx, cy] = toScreen(o.cx, o.cy);
+      svg.append(s("circle", { cx, cy, r: o.r * scale, class: "object-outline" }));
+    } else {
+      const [x1, y1] = toScreen(o.x1, o.y1), [x2, y2] = toScreen(o.x2, o.y2);
+      svg.append(s("line", { x1, y1, x2, y2, class: "seam" }, s("title", {}, "Seam: the two edges are the same line")));
+    }
+  }
+}
+
+function drawNode(svg: SVGSVGElement, proj: Projection, n: FormulaNode, res: GlyphResult | undefined, maxPush: number): void {
+  if (proj.object && n.on !== proj.object.id) return;
+  const flat = proj.flat(vec(n.position));
+  if (!flat) return;
+  const [sx, sy] = toScreen(flat[0], flat[1]);
   const g = s("g", { class: `node ${n.kind}${isSelectedNode(n.id) ? " selected" : ""}`, "data-node": n.id });
   switch (n.kind) {
     case "battery":
@@ -132,7 +191,7 @@ function drawNode(svg: SVGSVGElement, n: FormulaNode, res: GlyphResult | undefin
       break;
     }
   }
-  if (n.position.z !== 0) {
+  if (!proj.object && n.position.z !== 0) {
     // The sheet is seen from above, so a point off it is labelled with its height.
     const left = n.kind === "glyph" ? glyphRadius(n.size) : n.kind === "battery" ? 18 : n.kind === "output" ? 13 : 6;
     g.append(s("text", { x: sx - left - 5, y: sy, class: "height" }, s("title", {}, "Height above the sheet"),
@@ -152,8 +211,10 @@ export function draw(): void {
   const glyphResults = new Map((r?.glyphs ?? []).map((g) => [g.node, g]));
   const maxPush = Math.max(1e-9, ...[...lineResults, ...glyphResults.values()].map((x) => Math.abs(x.pushCents ?? 0)));
 
-  drawLines(svg, lineResults, maxPush);
+  const proj = projection();
+  drawOutline(svg, proj);
+  drawLines(svg, proj, lineResults, maxPush);
   for (const n of state.formula.nodes) {
-    drawNode(svg, n, glyphResults.get(n.id), maxPush);
+    drawNode(svg, proj, n, glyphResults.get(n.id), maxPush);
   }
 }

@@ -4,6 +4,7 @@ import { emit } from "../events.js";
 import { deleteNode, makeNode, nodeById, toggleLine } from "../formula.js";
 import { setPlacing } from "../panels/palette.js";
 import { type Selection, state } from "../state.js";
+import { projection } from "./surface.js";
 import { sheet, snap, toWorld, zoomAt } from "./view.js";
 
 /** A press that has not been released yet. */
@@ -35,9 +36,11 @@ function select(target: Selection): void {
 function placeAt(evt: PointerEvent): void {
   const p = state.placing;
   if (!p) return;
-  const [x, y] = toWorld(evt);
+  const [u, v] = toWorld(evt);
+  const spot = projection().space(snap(u), snap(v));
+  if (!spot) return;   // off the object's surface
   const f = state.formula;
-  const node = makeNode(f, p, snap(x), snap(y));
+  const node = makeNode(f, p, spot.position, spot.on);
   f.nodes.push(node);
   const from = selectedNodeId();
   if (from !== null && nodeById(f, from)) f.lines.push({ from, to: node.id });
@@ -78,9 +81,10 @@ function onPointerMove(evt: PointerEvent): void {
   } else if (drag.target.t === "node") {
     const node = nodeById(state.formula, drag.target.id);
     if (!node) return;
-    const [x, y] = toWorld(evt);
-    node.position.x = snap(x);
-    node.position.y = snap(y);
+    const [u, v] = toWorld(evt);
+    const spot = projection().space(snap(u), snap(v), node.position.z);
+    if (!spot) return;   // keep it on the surface
+    node.position = spot.position;
     state.selected = drag.target;
     emit("formula", {});
   }

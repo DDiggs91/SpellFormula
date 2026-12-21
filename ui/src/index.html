@@ -16,6 +16,7 @@
   <label class="toggle"><input type="checkbox" id="snap" checked> Snap to 0.25</label>
   <label class="toggle" title="Each line's height in the vibration its piece sounds"><input type="checkbox" id="waves" checked> Wave</label>
   <label class="toggle" title="Blue: how each glyph and line pushes its piece's pitch. Orange: how far the pitch is from each glyph's own note."><input type="checkbox" id="arrows" checked> Arrows</label>
+  <label class="toggle">View <select id="surface" aria-label="View"></select></label>
   <button id="fit" type="button" title="Centre the view on the formula">Fit view</button>
   <span class="spacer"></span>
   <input id="name" placeholder="Formula name" aria-label="Formula name">
@@ -38,8 +39,18 @@
     </div>
     <div id="glyph-buttons"></div>
 
+    <h2>Objects</h2>
+    <p class="hint">Add an object to carve on, then pick its view at the top. Lines between points on one curved surface follow it. Sizes are edited in the Formula JSON box.</p>
+    <div class="row add-object">
+      <button type="button" data-kind="plate">Plate</button>
+      <button type="button" data-kind="cube">Cube</button>
+      <button type="button" data-kind="staff">Staff</button>
+      <button type="button" data-kind="sphere">Sphere</button>
+    </div>
+    <p id="surface-hint" class="hint"></p>
+
     <h2>Formula JSON</h2>
-    <p class="hint">The formula in the <a href="schema/formula.schema.json" target="_blank" rel="noopener">schema</a>'s format. Edit and apply, or paste one in. Every z is 0 for now.</p>
+    <p class="hint">The formula in the <a href="schema/formula.schema.json" target="_blank" rel="noopener">schema</a>'s format. Edit and apply, or paste one in.</p>
     <textarea id="json" rows="12" spellcheck="false" aria-label="Formula JSON"></textarea>
     <div class="row">
       <button id="json-apply" type="button">Apply</button>

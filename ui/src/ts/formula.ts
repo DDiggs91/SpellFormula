@@ -29,14 +29,14 @@ export function freshId(f: Formula, prefix = "n"): string {
 export function makeNode(
   f: Formula,
   piece: { kind: "glyph"; glyph: GlyphType } | { kind: "joint" | "output" | "battery" },
-  x: number,
-  y: number,
+  position: Position,
+  on?: string,
 ): FormulaNode {
   const id = freshId(f, piece.kind === "battery" ? "battery" : "n");
-  const position: Position = { x, y, z: 0 };
+  const place = on === undefined ? { position } : { position, on };
   return piece.kind === "glyph"
-    ? { id, kind: "glyph", glyph: piece.glyph, size: 1, position }
-    : { id, kind: piece.kind, position };
+    ? { id, kind: "glyph", glyph: piece.glyph, size: 1, ...place }
+    : { id, kind: piece.kind, ...place };
 }
 
 /** The same node as another kind, keeping its id, place and the object it is on. */

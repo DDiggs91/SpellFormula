@@ -11,10 +11,12 @@
 .grid-minor { stroke: #f0eee8; }
 .axis { stroke: #cfcbbf; }
 
+.object-outline { fill: #f1ece0; stroke: #b9ad8f; stroke-width: 1.5; }
+.seam { stroke: #b9ad8f; stroke-width: 2; stroke-dasharray: 6 4; }
 .chain { fill: none; stroke: var(--piece, var(--unsolved)); stroke-linecap: round; stroke-width: 2.5; opacity: .55; }
 .line.selected .chain { stroke-width: 6; opacity: .8; }
 .wave { fill: none; stroke: var(--piece, var(--unsolved)); stroke-width: 1.8; stroke-linejoin: round; }
-.hit { stroke: transparent; stroke-width: 14; cursor: pointer; }
+.hit { fill: none; stroke: transparent; stroke-width: 14; cursor: pointer; }
 
 .node circle, .node rect { stroke: var(--ink); stroke-width: 1.5; cursor: grab; }
 .node.joint circle { fill: var(--ink); }
