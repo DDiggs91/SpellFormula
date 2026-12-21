@@ -1,0 +1,376 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Storm hammer",
+  "nodes" : [ {
+    "id" : "battery",
+    "kind" : "battery",
+    "position" : {
+      "x" : 0.34759,
+      "y" : -0.04103,
+      "z" : -6.0
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.2705,
+      "y" : 0.22211,
+      "z" : -5.16667
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.02739,
+      "y" : 0.34893,
+      "z" : -4.33333
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-pi1",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.97,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -0.07965,
+      "y" : 0.34082,
+      "z" : -4.01456
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.23253,
+      "y" : 0.26159,
+      "z" : -3.5
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.34973,
+      "y" : 0.0137,
+      "z" : -2.66667
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.25229,
+      "y" : -0.24259,
+      "z" : -1.83333
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -0.35,
+      "z" : -1.0
+    },
+    "on" : "handle"
+  }, {
+    "id" : "haft-pi2",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 1.62,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 0.0,
+      "y" : -0.72482,
+      "z" : -1.0
+    }
+  }, {
+    "id" : "haft-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -1.2,
+      "z" : -1.0
+    },
+    "on" : "head"
+  }, {
+    "id" : "haft-bend8",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -1.2,
+      "z" : 1.0
+    },
+    "on" : "head"
+  }, {
+    "id" : "output",
+    "kind" : "output",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.88713,
+      "z" : 1.0
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.46993,
+      "y" : -1.2,
+      "z" : 0.8
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.43136,
+      "y" : -1.2,
+      "z" : -0.8
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-alpha1",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -1.57852,
+      "y" : -1.2,
+      "z" : -0.45101
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.03857,
+      "y" : -1.2,
+      "z" : 0.64
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-alpha2",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 1.11,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -2.2864,
+      "y" : -1.2,
+      "z" : 0.44925
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.0,
+      "y" : -1.2,
+      "z" : -0.1
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.0,
+      "y" : -0.55,
+      "z" : -0.8
+    },
+    "on" : "head"
+  }, {
+    "id" : "left-bolt-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.0,
+      "y" : -0.45723,
+      "z" : -0.50315
+    },
+    "on" : "head"
+  }, {
+    "id" : "right-bolt-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.7,
+      "y" : -1.2,
+      "z" : 0.66983
+    },
+    "on" : "head"
+  }, {
+    "id" : "right-bolt-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.574,
+      "y" : -1.2,
+      "z" : -0.66983
+    },
+    "on" : "head"
+  }, {
+    "id" : "right-bolt-eta1",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.45,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 1.82452,
+      "y" : -1.2,
+      "z" : -0.12264
+    },
+    "on" : "head"
+  }, {
+    "id" : "right-bolt-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.126,
+      "y" : -1.2,
+      "z" : 0.53586
+    },
+    "on" : "head"
+  }, {
+    "id" : "right-bolt-eta2",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 2.19,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 3.0,
+      "y" : -1.2,
+      "z" : -0.1
+    },
+    "on" : "head"
+  }, {
+    "id" : "right-bolt-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.0,
+      "y" : -0.55,
+      "z" : -0.66983
+    },
+    "on" : "head"
+  }, {
+    "id" : "right-bolt-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.0,
+      "y" : -0.06354,
+      "z" : 0.63355
+    },
+    "on" : "head"
+  } ],
+  "lines" : [ {
+    "from" : "battery",
+    "to" : "haft-bend1"
+  }, {
+    "from" : "haft-bend1",
+    "to" : "haft-bend2"
+  }, {
+    "from" : "haft-bend2",
+    "to" : "haft-pi1"
+  }, {
+    "from" : "haft-pi1",
+    "to" : "haft-bend3"
+  }, {
+    "from" : "haft-bend3",
+    "to" : "haft-bend4"
+  }, {
+    "from" : "haft-bend4",
+    "to" : "haft-bend5"
+  }, {
+    "from" : "haft-bend5",
+    "to" : "haft-bend6"
+  }, {
+    "from" : "haft-bend6",
+    "to" : "haft-pi2"
+  }, {
+    "from" : "haft-pi2",
+    "to" : "haft-bend7"
+  }, {
+    "from" : "haft-bend7",
+    "to" : "haft-bend8"
+  }, {
+    "from" : "haft-bend8",
+    "to" : "output"
+  }, {
+    "from" : "left-bolt-start",
+    "to" : "left-bolt-bend1"
+  }, {
+    "from" : "left-bolt-bend1",
+    "to" : "left-bolt-alpha1"
+  }, {
+    "from" : "left-bolt-alpha1",
+    "to" : "left-bolt-bend2"
+  }, {
+    "from" : "left-bolt-bend2",
+    "to" : "left-bolt-alpha2"
+  }, {
+    "from" : "left-bolt-alpha2",
+    "to" : "left-bolt-bend3"
+  }, {
+    "from" : "left-bolt-bend3",
+    "to" : "left-bolt-bend4"
+  }, {
+    "from" : "left-bolt-bend4",
+    "to" : "left-bolt-end"
+  }, {
+    "from" : "right-bolt-start",
+    "to" : "right-bolt-bend1"
+  }, {
+    "from" : "right-bolt-bend1",
+    "to" : "right-bolt-eta1"
+  }, {
+    "from" : "right-bolt-eta1",
+    "to" : "right-bolt-bend2"
+  }, {
+    "from" : "right-bolt-bend2",
+    "to" : "right-bolt-eta2"
+  }, {
+    "from" : "right-bolt-eta2",
+    "to" : "right-bolt-bend3"
+  }, {
+    "from" : "right-bolt-bend3",
+    "to" : "right-bolt-end"
+  } ],
+  "objects" : [ {
+    "id" : "handle",
+    "shape" : "cylinder",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : -3.5
+    },
+    "radius" : 0.35,
+    "length" : 5.0,
+    "axis" : "z"
+  }, {
+    "id" : "head",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 0.0
+    },
+    "width" : 6.0,
+    "height" : 2.4,
+    "depth" : 2.0
+  } ],
+  "intent" : {
+    "notes" : [ "G4", "C5", "E5" ]
+  }
+}

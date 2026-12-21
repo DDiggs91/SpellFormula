@@ -1,0 +1,291 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Twin serpent staff",
+  "nodes" : [ {
+    "id" : "battery",
+    "kind" : "battery",
+    "position" : {
+      "x" : 0.5,
+      "y" : 0.0,
+      "z" : -2.75
+    },
+    "on" : "staff"
+  }, {
+    "id" : "serpent-chi1",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 0.15,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -0.00343,
+      "y" : 0.49999,
+      "z" : -1.83333
+    },
+    "on" : "staff"
+  }, {
+    "id" : "serpent-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.49995,
+      "y" : -0.00687,
+      "z" : -0.91667
+    },
+    "on" : "staff"
+  }, {
+    "id" : "serpent-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0103,
+      "y" : -0.49989,
+      "z" : 0.0
+    },
+    "on" : "staff"
+  }, {
+    "id" : "serpent-chi2",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 2.5,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 0.29507,
+      "y" : -0.40365,
+      "z" : 0.35479
+    },
+    "on" : "staff"
+  }, {
+    "id" : "serpent-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.49981,
+      "y" : 0.01373,
+      "z" : 0.91667
+    },
+    "on" : "staff"
+  }, {
+    "id" : "serpent-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.01717,
+      "y" : 0.49971,
+      "z" : 1.83333
+    },
+    "on" : "staff"
+  }, {
+    "id" : "output",
+    "kind" : "output",
+    "position" : {
+      "x" : -0.49935,
+      "y" : 0.02539,
+      "z" : 2.69654
+    },
+    "on" : "staff"
+  }, {
+    "id" : "twin-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.36771,
+      "y" : -0.33881,
+      "z" : -2.31742
+    },
+    "on" : "staff"
+  }, {
+    "id" : "twin-eta1",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 2.13,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 0.00343,
+      "y" : -0.49999,
+      "z" : -1.83333
+    },
+    "on" : "staff"
+  }, {
+    "id" : "twin-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.49995,
+      "y" : 0.00687,
+      "z" : -0.91667
+    },
+    "on" : "staff"
+  }, {
+    "id" : "twin-eta2",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.63,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -0.0103,
+      "y" : 0.49989,
+      "z" : 0.0
+    },
+    "on" : "staff"
+  }, {
+    "id" : "twin-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.49981,
+      "y" : -0.01373,
+      "z" : 0.91667
+    },
+    "on" : "staff"
+  }, {
+    "id" : "twin-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.01717,
+      "y" : -0.49971,
+      "z" : 1.83333
+    },
+    "on" : "staff"
+  }, {
+    "id" : "twin-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.46282,
+      "y" : -0.1892,
+      "z" : 2.50058
+    },
+    "on" : "staff"
+  }, {
+    "id" : "arch-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.25083,
+      "y" : 1.15669,
+      "z" : 4.1479
+    },
+    "on" : "orb"
+  }, {
+    "id" : "arch-pi1",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.51,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -0.1893,
+      "y" : 0.87294,
+      "z" : 4.75134
+    },
+    "on" : "orb"
+  }, {
+    "id" : "arch-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 5.15
+    },
+    "on" : "orb"
+  }, {
+    "id" : "arch-pi2",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 2.12,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 0.18988,
+      "y" : -0.87563,
+      "z" : 4.74826
+    },
+    "on" : "orb"
+  }, {
+    "id" : "arch-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.25083,
+      "y" : -1.15669,
+      "z" : 4.1479
+    },
+    "on" : "orb"
+  } ],
+  "lines" : [ {
+    "from" : "battery",
+    "to" : "serpent-chi1"
+  }, {
+    "from" : "serpent-chi1",
+    "to" : "serpent-bend1"
+  }, {
+    "from" : "serpent-bend1",
+    "to" : "serpent-bend2"
+  }, {
+    "from" : "serpent-bend2",
+    "to" : "serpent-chi2"
+  }, {
+    "from" : "serpent-chi2",
+    "to" : "serpent-bend3"
+  }, {
+    "from" : "serpent-bend3",
+    "to" : "serpent-bend4"
+  }, {
+    "from" : "serpent-bend4",
+    "to" : "output"
+  }, {
+    "from" : "twin-start",
+    "to" : "twin-eta1"
+  }, {
+    "from" : "twin-eta1",
+    "to" : "twin-bend1"
+  }, {
+    "from" : "twin-bend1",
+    "to" : "twin-eta2"
+  }, {
+    "from" : "twin-eta2",
+    "to" : "twin-bend2"
+  }, {
+    "from" : "twin-bend2",
+    "to" : "twin-bend3"
+  }, {
+    "from" : "twin-bend3",
+    "to" : "twin-end"
+  }, {
+    "from" : "arch-start",
+    "to" : "arch-pi1"
+  }, {
+    "from" : "arch-pi1",
+    "to" : "arch-bend1"
+  }, {
+    "from" : "arch-bend1",
+    "to" : "arch-pi2"
+  }, {
+    "from" : "arch-pi2",
+    "to" : "arch-end"
+  } ],
+  "objects" : [ {
+    "id" : "staff",
+    "shape" : "cylinder",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 0.0
+    },
+    "radius" : 0.5,
+    "length" : 5.5,
+    "axis" : "z"
+  }, {
+    "id" : "orb",
+    "shape" : "sphere",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 3.95
+    },
+    "radius" : 1.2
+  } ],
+  "intent" : {
+    "notes" : [ "B4", "E4", "G4" ]
+  }
+}
