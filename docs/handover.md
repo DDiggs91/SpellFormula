@@ -42,7 +42,7 @@ The tool is saved as [tools/ChordDesigner.java](../tools/ChordDesigner.java); it
 2. **Faint separate paths: trial of leak balance (same session).** Loudness is now share × d/(d + `hum.leak`), so most separate paths on the chord boards now land at 0.1–0.9 (median 0.14); the 12 most weakly coupled of 56 stay below 0.01. The user is to judge whether to keep it and what `hum.leak` should be.
 3. **A semitone barely matters.** A glyph's hold drops only about 7% one semitone off its note, so a path can pick a neighbour's vibration near the wrong note.
 4. **Batteries that affect each other.** These are still refused, since there's no rule yet.
-5. **Chord evaluation (built 2026-12-20, see [effectiveness-guide.md](effectiveness-guide.md)).** Formulas carry an optional `intent`, and `Evaluator` grades each circuit against it. Next: show it in the workbench, then let the designer optimise it.
+5. **Chord evaluation (built 2026-12-20, see [effectiveness-guide.md](effectiveness-guide.md)).** Formulas carry an optional `intent`, and `Evaluator` grades each circuit against it. The workbench shows the grades in an Effectiveness section of the Results panel (2026-12-21, not yet checked in a browser). Next: let the designer optimise them.
 6. **Tooling.** Turn the design method into a repo script, or a "tune this piece" button in the workbench.
 7. **Housekeeping.** Push the branch or merge it into `main` (ask first), and check the UI in a browser.
 8. **Bigger items from the known gaps:** mana flow, wear, and which chord makes which effect. Also a Bible test file for Law 2.

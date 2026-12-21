@@ -85,7 +85,19 @@ class AppTest {
             HttpResponse<String> sim = send("POST", "/api/simulate", formula.body());
             assertEquals(200, sim.statusCode(), example + ": " + sim.body());
             JsonNode report = JSON.readTree(sim.body());
-            assertEquals(JSON.readTree(formula.body()).path("lines").size(), report.path("lines").size());
+            JsonNode sent = JSON.readTree(formula.body());
+            assertEquals(sent.path("lines").size(), report.path("lines").size());
+            // The grades come with the report exactly when the formula has an intent: one per circuit.
+            JsonNode evaluation = report.path("evaluation");
+            assertEquals(sent.has("intent"), !evaluation.isNull(), example.toString());
+            if (sent.has("intent")) {
+                long batteries = 0;
+                for (JsonNode n : sent.path("nodes")) {
+                    if (n.path("kind").asString().equals("battery")) batteries++;
+                }
+                assertEquals(batteries, evaluation.path("circuits").size(), example.toString());
+                assertFalse(evaluation.path("circuits").get(0).path("measures").isEmpty(), example.toString());
+            }
         }
     }
 

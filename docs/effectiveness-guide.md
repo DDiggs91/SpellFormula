@@ -50,6 +50,8 @@ Added beyond the first list (total cents off, loudness, efficiency, usage-hours,
 - **Schema:** `intent` and `noteName` in `schema/formula.schema.json`. The UI keeps the intent when editing a formula.
 - **Engine:** `format/Evaluator` returns an `Evaluation` per circuit: each note's match (piece, note sounded, cents off, loudness, points) and every measure (status, value, target, points, detail). The grading settings `eval.halfPointsCents` and `eval.loudnessTarget` are in `config/physics.properties`, marked "grading, not physics".
 - **Boards:** 13 comparison boards carry an intent, set in `engine/src/test/resources/comparisons.json` (`"intent": {...}` on a comparison) and copied to the board by `npm run gen:comparisons`.
+- **Server:** `POST /api/simulate` (and each saved formula's report) adds `evaluation` beside the report's fields; it is null when the formula has no intent.
+- **Workbench:** an Effectiveness section at the top of the Results panel: the intent, each circuit's notes (intended → sounded, cents off; a missing note in red), and a table of measures with a points bar (green from 0.8, orange from 0.4, red below), the value and the target. Hover a row for its detail. Not-modelled measures are listed in one line underneath. The intent is edited in the Formula JSON box; the user doesn't want a form for it.
 - **Table:** `tools/Evaluate.java` prints the grades for any formula files. Run instructions are at the top of the file.
 - **Tests:** `EvaluatorTest` covers note names, the schema, the points curve, the well-tuned chords, tuners trading balance for margin, the wrong octave, an unwanted path, a missing note, and targets.
 
@@ -68,7 +70,7 @@ Added beyond the first list (total cents off, loudness, efficiency, usage-hours,
 
 ## Next steps
 
-1. **Show it in the workbench:** add the evaluation to `POST /api/simulate` when the formula has an intent, an "Effectiveness" card in the results panel with a bar per measure, and a way to edit the intent.
+1. **Check the Effectiveness section in a browser** (built 2026-12-21, not yet looked at).
 2. **Feed it to the designer:** `tools/ChordDesigner.java` optimises the runner-up ratio alone; it could optimise these measures instead.
 3. **Decide whether to combine the measures** into one score (weights in the intent?) once the measures settle.
 4. **Later, as rules arrive:** effect strength (chord effects), lifetime and wear, battery output and efficiency (mana flow). Robustness, tolerance, isolation and consonance can come back on request.

@@ -1,10 +1,12 @@
-// The Results panel: what each piece sounds, its candidates, and per-glyph and per-line numbers.
+// The Results panel: what each piece sounds, the grades against the intent (if any), its candidates,
+// and per-glyph and per-line numbers.
 
 import { byId, h } from "../dom.js";
 import {
   cents, detuneColour, hasCircuits, num, pieceClass, pieceName, pieceShort, pitch, plural, soundingByCircuit,
 } from "../format.js";
 import { lineLabel } from "../formula.js";
+import { gradesSection } from "./grades.js";
 import { state } from "../state.js";
 import type { PieceResult, Report } from "../types.js";
 
@@ -87,6 +89,7 @@ export function renderResults(): void {
   body.replaceChildren(...[
     h("p", { class: "big" }, headline),
     ...chords,
+    gradesSection(r),
     ...r.pieces.map((p) => pieceSection(r, p)),
     glyphTable(r),
     lineTable(r),

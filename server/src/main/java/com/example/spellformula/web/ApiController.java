@@ -1,10 +1,13 @@
 package com.example.spellformula.web;
 
 import com.example.spellformula.engine.GlyphType;
+import com.example.spellformula.engine.Physics;
 import com.example.spellformula.engine.Report;
 import com.example.spellformula.format.BoardSimulator;
+import com.example.spellformula.format.Evaluator;
 import com.example.spellformula.format.FormulaDocument;
 import com.example.spellformula.format.FormulaFormat;
+import com.fasterxml.jackson.annotation.JsonUnwrapped;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
@@ -24,7 +27,7 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <ul>
  *   <li>GET /api/glyphs: the 12 glyphs
- *   <li>POST /api/simulate: formula in, report out
+ *   <li>POST /api/simulate: formula in, report out (with the grades, when the formula has an intent)
  *   <li>GET, PUT /api/settings: the physics constants
  *   <li>GET /api/formulas: every saved formula with its report; PUT, DELETE /api/formulas/NAME
  * </ul>
@@ -36,7 +39,13 @@ public class ApiController {
     public record Glyph(String id, String symbol, String name, String note) {}
 
     /** A saved formula and its report, or why there is none. */
-    public record Saved(String name, FormulaDocument formula, Report report, String error) {}
+    public record Saved(String name, FormulaDocument formula, Simulation report, String error) {}
+
+    /**
+     * A simulation: the report's fields, plus the grades when the formula has an intent (otherwise
+     * evaluation is null).
+     */
+    public record Simulation(@JsonUnwrapped Report report, Evaluator.Evaluation evaluation) {}
 
     private final PhysicsSettings settings;
     private final FormulaStore store;
@@ -59,7 +68,7 @@ public class ApiController {
     }
 
     @PostMapping(path = "/api/simulate", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public Report simulate(@RequestBody String body) {
+    public Simulation simulate(@RequestBody String body) {
         return simulate(FormulaFormat.read(body));
     }
 
@@ -101,7 +110,9 @@ public class ApiController {
         return Map.of("deleted", name);
     }
 
-    private Report simulate(FormulaDocument doc) {
-        return BoardSimulator.simulate(doc, settings.physics());
+    private Simulation simulate(FormulaDocument doc) {
+        Physics physics = settings.physics();
+        Report report = BoardSimulator.simulate(doc, physics);
+        return new Simulation(report, Evaluator.evaluate(doc, report, physics));
     }
 }

@@ -30,6 +30,19 @@ tr.chosen td { font-weight: 600; }
 table.lines { margin-top: 10px; }
 .notes { color: var(--muted); font-size: 12px; padding-left: 16px; }
 
+/* Effectiveness (grades against the formula's intent) */
+.effectiveness { margin: 10px 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+.effectiveness > h3 .hint { margin-left: 6px; }
+.grades h3 { font-size: 12px; margin: 8px 0 2px; }
+.grade-notes { margin: 4px 0; }
+.grade-notes .missing { color: var(--bad); }
+.grade { white-space: nowrap; }
+.grade-bar { display: inline-block; height: 8px; margin-right: 4px; vertical-align: middle; border-radius: 2px; }
+.grade-bar.good { background: var(--good); }
+.grade-bar.mid { background: var(--detune); }
+.grade-bar.poor { background: var(--bad); }
+table.grade-table td:first-child { text-align: left; }
+
 /* Compare */
 .diff { font-size: 11px; margin-left: 4px; }
 

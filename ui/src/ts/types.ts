@@ -7,13 +7,14 @@ export type {
   FormulaNode,
   GlyphNode,
   GlyphType,
+  Intent,
   JointNode,
   NodeId,
   OutputNode,
   Position,
 } from "./generated/formula.js";
 
-import type { Formula, GlyphType } from "./generated/formula.js";
+import type { Formula, GlyphType, Intent } from "./generated/formula.js";
 
 /** One of the 12 glyphs (GET /api/glyphs). */
 export interface GlyphInfo {
@@ -92,6 +93,42 @@ export interface Report {
   glyphs: GlyphResult[];
   lines: LineResult[];
   notes: string[];
+  /** The grades, when the formula has an intent; otherwise null. */
+  evaluation: Evaluation | null;
+}
+
+/** How one intended note came out. piece and the rest are missing when no piece sounds it (points 0). */
+export interface NoteGrade {
+  intended: string;
+  piece?: number;
+  sounded?: string;
+  centsOff?: number;
+  loudness?: number;
+  points: number;
+}
+
+/** graded: earns points 0 to 1; reported: shown with no target; not modelled: can't be measured yet. */
+export type MeasureStatus = "graded" | "reported" | "not modelled";
+
+export interface Measure {
+  name: string;
+  status: MeasureStatus;
+  value?: number;
+  target?: number;
+  points?: number;
+  detail?: string;
+}
+
+/** The grades for one circuit (battery) against the formula's intent. */
+export interface CircuitGrades {
+  battery: string;
+  notes: NoteGrade[];
+  measures: Measure[];
+}
+
+export interface Evaluation {
+  intent: Intent;
+  circuits: CircuitGrades[];
 }
 
 /** One physics constant (GET/PUT /api/settings). */
