@@ -8,6 +8,7 @@ import { glyphInfo, isSelectedLine, isSelectedNode, state } from "../state.js";
 import { facesOf, linePoints, vec } from "../geometry.js";
 import type { FormulaLine, FormulaNode, GlyphResult, LineResult } from "../types.js";
 import { type Flat, type Projection, projection } from "./surface.js";
+import { type Sample, type WaveLine, wavePolylines } from "./waves.js";
 import { sheet, toScreen } from "./view.js";
 
 /** Height in pixels of a wave's highest point. */
@@ -63,8 +64,6 @@ function lineFaces(proj: Projection, line: FormulaLine): string[] {
   return facesOf(o, vec(a.position)).filter((x) => fb.includes(x));
 }
 
-/** A screen point and the index of the line sample it came from. */
-type Sample = [number, number, number];
 
 /** Screen points along a line, split where it crosses a seam; null if it is not in this view. */
 function screenRuns(proj: Projection, line: FormulaLine, n?: number): Sample[][] | null {
@@ -87,18 +86,26 @@ function screenRuns(proj: Projection, line: FormulaLine, n?: number): Sample[][]
 
 const pointsAttr = (run: Sample[] | Flat[]): string => run.map(([x, y]) => `${x},${y}`).join(" ");
 
-/** The wave over one run of a line: each sample moved across the line by its height. */
-function waveRun(run: Sample[], wave: number[]): Flat[] {
-  return run.map(([x, y, q], k) => {
-    const [px, py] = run[Math.max(0, k - 1)]!, [nx, ny] = run[Math.min(run.length - 1, k + 1)]!;
-    const len = Math.hypot(nx - px, ny - py) || 1;
-    const h = wave[q] ?? 0;
-    return [x + ((ny - py) / len) * h * WAVE_PX, y - ((nx - px) / len) * h * WAVE_PX];
-  });
+/** Each line's wave as polylines (one per run), joined up where lines meet; null where none is drawn. */
+function waves(proj: Projection, lineResults: LineResult[]): (Flat[][] | null)[] {
+  const f = state.formula, drawn: WaveLine[] = [], which: number[] = [];
+  if (checked("waves")) {
+    f.lines.forEach((line, li) => {
+      const res = lineResults[li];
+      if (!res || res.wave.length < 2) return;
+      const runs = screenRuns(proj, line, res.wave.length - 1);
+      if (!runs) return;
+      drawn.push({ from: line.from, to: line.to, runs, wave: res.wave });
+      which.push(li);
+    });
+  }
+  const out: (Flat[][] | null)[] = f.lines.map(() => null);
+  wavePolylines(drawn, WAVE_PX, 0.4 * state.view.scale).forEach((polys, k) => { out[which[k]!] = polys; });
+  return out;
 }
 
 function drawLines(svg: SVGSVGElement, proj: Projection, lineResults: LineResult[], maxPush: number): void {
-  const f = state.formula;
+  const f = state.formula, waveLines = waves(proj, lineResults);
   f.lines.forEach((line, li) => {
     const runs = screenRuns(proj, line);
     if (!runs) return;
@@ -109,11 +116,7 @@ function drawLines(svg: SVGSVGElement, proj: Projection, lineResults: LineResult
       "data-line": li,
     });
     for (const run of runs) g.append(s("polyline", { points: pointsAttr(run), class: "chain" }));
-    if (res && res.wave.length > 1 && checked("waves")) {
-      for (const run of screenRuns(proj, line, res.wave.length - 1) ?? []) {
-        g.append(s("polyline", { points: pointsAttr(waveRun(run, res.wave)), class: "wave" }));
-      }
-    }
+    for (const poly of waveLines[li] ?? []) g.append(s("polyline", { points: pointsAttr(poly), class: "wave" }));
     for (const run of runs) g.append(s("polyline", { points: pointsAttr(run), class: "hit" }, s("title", {}, label)));
     svg.append(g);
     if (res && res.pushCents !== null && checked("arrows")) {
