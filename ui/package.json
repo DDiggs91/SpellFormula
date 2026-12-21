@@ -9,7 +9,8 @@
   "scripts": {
     "gen:types": "json2ts --input ../schema/formula.schema.json --output src/ts/generated/formula.ts --additionalProperties false --bannerComment \"/* Generated from schema/formula.schema.json by npm run gen:types. Do not edit. */\"",
     "typecheck": "npm run gen:types && tsc --noEmit && tsc --noEmit -p scripts",
-    "build": "npm run typecheck && tsc && node scripts/copy-static.ts",
+    "build": "npm run typecheck && tsc && node scripts/copy-static.ts && npm run check:geometry",
+    "check:geometry": "node scripts/check-geometry.ts",
     "watch": "npm run build && (node scripts/copy-static.ts --watch & tsc --watch --preserveWatchOutput)",
     "gen:comparisons": "node scripts/build-comparisons.ts",
     "clean": "node scripts/clean.ts"

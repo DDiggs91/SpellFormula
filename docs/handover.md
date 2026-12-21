@@ -4,7 +4,7 @@ Where the work stands, and what to do next. Read [CLAUDE.md](../CLAUDE.md) first
 
 ## State
 
-- Branch `octave-tuner-and-leak-balance` is pushed to GitHub up to `e2dd08e` (the Tuner tool). Five later commits are local only, waiting for the user to check them: the 3D view, keeping objects when a formula loads, and waves that join where lines meet (3D and flat views). Ask before pushing, and before merging into `main`.
+- Branch `octave-tuner-and-leak-balance` is pushed to GitHub up to `e2dd08e` (the Tuner tool). The later commits are local only, waiting for the user to check them: the 3D view, keeping objects when a formula loads, waves that join where lines meet (3D and flat views), and finishing 3D (no lines through objects, two bends at once, placing and dragging in the 3D view, shared geometry cases). Ask before pushing, and before merging into `main`.
 - `mvn verify` passes.
 - `server/formulas/Alpha staff.json` is an untracked formula saved on 2026-12-21 by a server whose working directory was `server/` rather than the repo root. It is the user's: don't commit, move or delete it without asking.
 - The user has looked at the workbench in a browser (flat views, tools, 3D view, waves) and is happy with it. The Effectiveness section of the Results panel has still not been looked at closely.
@@ -17,7 +17,7 @@ Where the work stands, and what to do next. Read [CLAUDE.md](../CLAUDE.md) first
 4. **A semitone barely matters.** A glyph's hold drops only about 7% one semitone off its note, so a path can pick a neighbour's vibration near the wrong note.
 5. **Batteries that affect each other.** Still refused, since there's no rule yet.
 6. **Chord grades → designer.** `tools/ChordDesigner.java` optimises the runner-up ratio alone; it could optimise the `Evaluator` measures instead (see [effectiveness-guide.md](effectiveness-guide.md)).
-7. **3D leftovers:** see [3d-guide.md](3d-guide.md) (holes through plates, turned objects, two bends at once, editing in the 3D view, keeping the UI's geometry in step with the engine's).
+7. **3D, later if needed:** turned objects (the user sees no need now; it would mean a `rotation` in the format and in every surface rule, in both `engine` and `geometry.ts`, with new shared cases), and more 3D comparison boards as questions come up. The 3D view can't place a point in mid-air: set its z in the Selected panel.
 8. **Bigger items from the known gaps:** mana flow, wear, and which chord makes which effect ([chord-effects-guide.md](chord-effects-guide.md)). Also a Bible test file for Law 2.
 
 After any deliberate rule change, re-record `sheet-cases.json` from the Java output, regenerate the boards (`cd ui && npm run gen:comparisons`), re-check the three tuned chord boards (their notes will move), and update CLAUDE.md and `docs/provisional-physics.md`.
@@ -38,4 +38,3 @@ Each is a plan with open questions for the user, not agreed rules:
 - [formula-generator-guide.md](formula-generator-guide.md): original runes and a tablet view, then generating formulas from a chord.
 - [chord-effects-guide.md](chord-effects-guide.md): the decisions needed for a Bible section on what chords and notes do.
 - [effectiveness-guide.md](effectiveness-guide.md): the measures `Evaluator` grades, and what is next for them.
-- [3d-guide.md](3d-guide.md): what is left for 3D.

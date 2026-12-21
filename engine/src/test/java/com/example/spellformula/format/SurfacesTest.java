@@ -88,6 +88,43 @@ class SurfacesTest {
     }
 
     @Test
+    void aLineMayNotPassThroughAnyObject() {
+        Body ball = Body.sphere("ball", new Position(0, 0, 2), 1);
+        Body plate = Body.box("plate", new Position(0, 0, 0), 4, 4, 0.2);
+        // From the sheet beside the ball to the far side of it: straight through the stone.
+        FormulaFormatException e = assertThrows(FormulaFormatException.class, () -> read(new FormulaDocument(1, "through",
+                List.of(node("b", Kind.BATTERY, -3, 0, 2, null), node("o", Kind.OUTPUT, 1, 0, 2, "ball")),
+                List.of(new Line("b", "o")), List.of(ball), null)));
+        assertEquals(List.of("Line b–o passes through ball: lines may run on an object's surface but not through it, so go round it"),
+                e.problems());
+        // To the near side it only touches the surface, which is fine.
+        read(new FormulaDocument(1, "near", List.of(node("b", Kind.BATTERY, -3, 0, 2, null), node("o", Kind.OUTPUT, -1, 0, 2, "ball")),
+                List.of(new Line("b", "o")), List.of(ball), null));
+        // A hole through a plate: from above it to below it.
+        assertThrows(FormulaFormatException.class, () -> read(new FormulaDocument(1, "hole",
+                List.of(node("b", Kind.BATTERY, 0, 0, 1, null), node("o", Kind.OUTPUT, 0, 0, -1, null)),
+                List.of(new Line("b", "o")), List.of(plate), null)));
+        // Along the plate's top face, and from its top face up into the air, are fine.
+        read(new FormulaDocument(1, "on top", List.of(node("b", Kind.BATTERY, -1, 0, 0.1, "plate"),
+                node("g", Kind.GLYPH, 1, 0, 0.1, "plate"), node("o", Kind.OUTPUT, 1, 0, 3, null)),
+                List.of(new Line("b", "g"), new Line("g", "o")), List.of(plate), null));
+        // A line round a staff may not pass through another object standing in its way.
+        Body block = Body.box("block", new Position(0, 1, 0), 0.5, 0.5, 0.5);
+        FormulaFormatException round = assertThrows(FormulaFormatException.class, () -> read(new FormulaDocument(1, "round",
+                List.of(onStaff("b", Kind.BATTERY, 0, 0), onStaff("o", Kind.OUTPUT, Math.PI * 0.9, 0)),
+                List.of(new Line("b", "o")), List.of(STAFF, block), null)));
+        assertTrue(round.problems().getFirst().contains("passes through block"), round.problems().toString());
+    }
+
+    @Test
+    void aPointMayNotBeInsideAnObject() {
+        Body ball = Body.sphere("ball", new Position(0, 0, 0), 2);
+        FormulaFormatException e = assertThrows(FormulaFormatException.class, () -> read(new FormulaDocument(1, "inside",
+                List.of(node("b", Kind.BATTERY, 0.5, 0, 0, null)), List.of(), List.of(ball), null)));
+        assertEquals(List.of("Node b is inside ball"), e.problems());
+    }
+
+    @Test
     void oppositePointsNeedAPointBetweenThem() {
         Body ball = Body.sphere("ball", new Position(0, 0, 0), 2);
         FormulaFormatException e = assertThrows(FormulaFormatException.class, () -> read(new FormulaDocument(1, "opposite",

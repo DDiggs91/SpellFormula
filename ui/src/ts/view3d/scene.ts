@@ -1,4 +1,5 @@
-// The 3D view: the formula carved on its objects, seen in perspective and orbited with the mouse.
+// The 3D view: the formula carved on its objects, seen in perspective and orbited with the mouse,
+// where pieces are placed on surfaces and points dragged along them as on the sheet.
 // Three.js draws it; this module is loaded only when the view is first picked (see sheet/mode.ts).
 //
 // The board is drawn mirrored in y (x, -y, z), so that seen from above it looks exactly like the
@@ -7,10 +8,12 @@
 import * as THREE from "../../vendor/three/three.module.js";
 import { OrbitControls } from "../../vendor/three/OrbitControls.js";
 import { checked } from "../dom.js";
-import { emit } from "../events.js";
 import { detuneColour, pieceClass } from "../format.js";
 import { nodeById } from "../formula.js";
 import { axes, facesOf, lineLength, linePoints, objectById, vec, type Vec } from "../geometry.js";
+import { clickItem, clickSpace, moveNode, pressItem } from "../sheet/interaction.js";
+import { snap } from "../sheet/view.js";
+import { dragSpot, hitObject, spotUnder, type Ray } from "./hits.js";
 import { glyphInfo, isSelectedLine, isSelectedNode, type Selection, state } from "../state.js";
 import type { FormulaLine, FormulaNode, FormulaObject, GlyphResult } from "../types.js";
 
@@ -374,17 +377,67 @@ function dispose(root: THREE.Object3D): void {
   });
 }
 
-/** What the scene object under a click selects, if anything. */
-function pick(v: View, evt: PointerEvent): Selection {
+/** The ray from the eye through the pointer, in the scene's frame and in the board's. */
+function rays(v: View, evt: PointerEvent): { scene: THREE.Raycaster; board: Ray } {
   const r = v.renderer.domElement.getBoundingClientRect();
   const ray = new THREE.Raycaster();
   ray.setFromCamera(new THREE.Vector2(((evt.clientX - r.left) / r.width) * 2 - 1, -((evt.clientY - r.top) / r.height) * 2 + 1),
     v.camera);
-  for (const hit of ray.intersectObjects(v.board ? [v.board] : [], true)) {
+  const o = ray.ray.origin, d = ray.ray.direction;
+  return { scene: ray, board: { origin: [o.x, -o.y, o.z], dir: [d.x, -d.y, d.z] } };
+}
+
+/** What the scene object under the pointer selects, if anything: nothing hidden behind an object counts. */
+function pick(v: View, evt: PointerEvent): Selection {
+  const { scene, board } = rays(v, evt);
+  let wall = Infinity;
+  for (const o of state.formula.objects ?? []) wall = Math.min(wall, hitObject(board, o) ?? Infinity);
+  for (const hit of scene.intersectObjects(v.board ? [v.board] : [], true)) {
+    if (hit.distance > wall + 0.15) break;   // pieces stand a little off their surface
     const sel = hit.object.userData.select as Selection | undefined;
     if (sel) return sel;
   }
   return null;
+}
+
+/**
+ * The mouse in the 3D view works like on the sheet: a click on a surface (or the sheet under the
+ * objects) places the current piece, a click on a point selects it (or uses the Connect or Tuner tool
+ * on it), and dragging a point slides it along its surface, or level, if it is not on an object.
+ * Dragging anywhere else orbits; right-drag pans, the wheel zooms.
+ */
+function listen(v: View, container: HTMLElement): void {
+  type Press = { x: number; y: number; shift: boolean; target: Selection; moved: boolean; done: boolean };
+  let press: Press | null = null;
+  const canvas = v.renderer.domElement;
+  // On the container, capturing, so it runs before the orbit controls see the press.
+  container.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    const target = pick(v, e);
+    press = { x: e.clientX, y: e.clientY, shift: e.shiftKey, target, moved: false, done: false };
+    if (target && pressItem(target, e.shiftKey)) press.done = true;
+    else if (target?.t === "node") v.controls.enabled = false;   // a drag moves the point, not the eye
+  }, { capture: true });
+  canvas.addEventListener("pointermove", (e) => {
+    if (!press || press.done) return;
+    if (Math.hypot(e.clientX - press.x, e.clientY - press.y) > 3) press.moved = true;
+    const target = press.target;
+    if (!press.moved || target?.t !== "node") return;
+    const node = nodeById(state.formula, target.id);
+    if (!node) return;
+    const spot = dragSpot(rays(v, e).board, objectOf(node), node.position.z, snap);
+    if (spot) moveNode(node.id, spot);
+  });
+  const release = (e: PointerEvent): void => {
+    const p = press;
+    press = null;
+    v.controls.enabled = true;
+    if (!p || p.done || p.moved || Math.hypot(e.clientX - p.x, e.clientY - p.y) > 3) return;
+    if (p.target) clickItem(p.target, p.shift);
+    else clickSpace(state.placing ? spotUnder(rays(v, e).board, state.formula.objects ?? [], snap) : null);
+  };
+  canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", () => { press = null; v.controls.enabled = true; });
 }
 
 function create(container: HTMLElement): View {
@@ -405,15 +458,7 @@ function create(container: HTMLElement): View {
   controls.enableDamping = true;
   const v: View = { renderer, scene, camera, controls, board: null, waves: [], running: false };
 
-  let down: { x: number; y: number } | null = null;
-  renderer.domElement.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; });
-  renderer.domElement.addEventListener("pointerup", (e) => {
-    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 4) {
-      state.selected = pick(v, e);
-      emit("selection");
-    }
-    down = null;
-  });
+  listen(v, container);
   new ResizeObserver(() => resize(v, container)).observe(container);
   resize(v, container);
   return v;

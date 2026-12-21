@@ -1,0 +1,487 @@
+{
+ "_comment": [
+  "Geometry both sides must agree on: the engine (engine/Curve, format/Surfaces, checked by GeometryCasesTest)",
+  "and the UI's copy (ui/src/ts/geometry.ts, checked by ui/scripts/check-geometry.ts in npm run build).",
+  "Expected values are worked out by hand. Faces are listed in sorted order. Lengths are along the surface;",
+  "turn is how far a curve turns round its centre or axis (radians); mid is the point half way along.",
+  "refused: lines the server refuses and the editor bends (formula.joinNodes adds joints)."
+ ],
+ "objects": [
+  {
+   "id": "ball",
+   "shape": "sphere",
+   "position": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "radius": 2
+  },
+  {
+   "id": "staff",
+   "shape": "cylinder",
+   "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+   },
+   "radius": 1,
+   "length": 10,
+   "axis": "z"
+  },
+  {
+   "id": "rod",
+   "shape": "cylinder",
+   "position": {
+    "x": 0,
+    "y": 0,
+    "z": 3
+   },
+   "radius": 0.5,
+   "length": 4,
+   "axis": "x"
+  },
+  {
+   "id": "block",
+   "shape": "box",
+   "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0.5
+   },
+   "width": 2,
+   "height": 3,
+   "depth": 1
+  }
+ ],
+ "lines": [
+  {
+   "name": "a quarter of a great circle",
+   "object": "ball",
+   "a": [
+    3,
+    1,
+    1
+   ],
+   "b": [
+    1,
+    3,
+    1
+   ],
+   "facesA": [
+    "sphere"
+   ],
+   "facesB": [
+    "sphere"
+   ],
+   "curve": "arc",
+   "length": 3.1415926536,
+   "turn": 1.5707963268,
+   "mid": [
+    2.4142135624,
+    2.4142135624,
+    1
+   ]
+  },
+  {
+   "name": "over the ball to its top",
+   "object": "ball",
+   "a": [
+    3,
+    1,
+    1
+   ],
+   "b": [
+    1,
+    1,
+    3
+   ],
+   "facesA": [
+    "sphere"
+   ],
+   "facesB": [
+    "sphere"
+   ],
+   "curve": "arc",
+   "length": 3.1415926536,
+   "turn": 1.5707963268,
+   "mid": [
+    2.4142135624,
+    1,
+    2.4142135624
+   ]
+  },
+  {
+   "name": "a quarter turn rising round the staff",
+   "object": "staff",
+   "a": [
+    1,
+    0,
+    0
+   ],
+   "b": [
+    0,
+    1,
+    2
+   ],
+   "facesA": [
+    "side"
+   ],
+   "facesB": [
+    "side"
+   ],
+   "curve": "helix",
+   "length": 2.5431085506,
+   "turn": 1.5707963268,
+   "mid": [
+    0.7071067812,
+    0.7071067812,
+    1
+   ]
+  },
+  {
+   "name": "across the staff's seam the short way",
+   "object": "staff",
+   "a": [
+    -0.9899924966,
+    0.1411200081,
+    0
+   ],
+   "b": [
+    -0.9899924966,
+    -0.1411200081,
+    1
+   ],
+   "facesA": [
+    "side"
+   ],
+   "facesB": [
+    "side"
+   ],
+   "curve": "helix",
+   "length": 1.0393237793,
+   "turn": 0.2831853072,
+   "mid": [
+    -1,
+    0,
+    0.5
+   ]
+  },
+  {
+   "name": "round the staff's top rim",
+   "object": "staff",
+   "a": [
+    1,
+    0,
+    5
+   ],
+   "b": [
+    -0.4161468365,
+    0.9092974268,
+    5
+   ],
+   "facesA": [
+    "end+",
+    "side"
+   ],
+   "facesB": [
+    "end+",
+    "side"
+   ],
+   "curve": "helix",
+   "length": 2,
+   "turn": 2,
+   "mid": [
+    0.5403023059,
+    0.8414709848,
+    5
+   ]
+  },
+  {
+   "name": "straight across the staff's end",
+   "object": "staff",
+   "a": [
+    0.5,
+    0,
+    5
+   ],
+   "b": [
+    0,
+    -0.5,
+    5
+   ],
+   "facesA": [
+    "end+"
+   ],
+   "facesB": [
+    "end+"
+   ],
+   "curve": "straight",
+   "length": 0.7071067812,
+   "mid": [
+    0.25,
+    -0.25,
+    5
+   ]
+  },
+  {
+   "name": "round a rod lying along x",
+   "object": "rod",
+   "a": [
+    -1,
+    0.5,
+    3
+   ],
+   "b": [
+    1,
+    0,
+    3.5
+   ],
+   "facesA": [
+    "side"
+   ],
+   "facesB": [
+    "side"
+   ],
+   "curve": "helix",
+   "length": 2.1486857088,
+   "turn": 1.5707963268,
+   "mid": [
+    0,
+    0.3535533906,
+    3.3535533906
+   ]
+  },
+  {
+   "name": "straight on the block's top",
+   "object": "block",
+   "a": [
+    0,
+    0,
+    1
+   ],
+   "b": [
+    0.5,
+    1,
+    1
+   ],
+   "facesA": [
+    "+z"
+   ],
+   "facesB": [
+    "+z"
+   ],
+   "curve": "straight",
+   "length": 1.1180339887,
+   "mid": [
+    0.25,
+    0.5,
+    1
+   ]
+  },
+  {
+   "name": "from a corner down a side",
+   "object": "block",
+   "a": [
+    1,
+    1.5,
+    1
+   ],
+   "b": [
+    1,
+    0,
+    0.5
+   ],
+   "facesA": [
+    "+x",
+    "+y",
+    "+z"
+   ],
+   "facesB": [
+    "+x"
+   ],
+   "curve": "straight",
+   "length": 1.5811388301,
+   "mid": [
+    1,
+    0.75,
+    0.75
+   ]
+  }
+ ],
+ "refused": [
+  {
+   "name": "opposite points of the ball",
+   "object": "ball",
+   "a": [
+    3,
+    1,
+    1
+   ],
+   "b": [
+    -1,
+    1,
+    1
+   ],
+   "problem": "opposite points"
+  },
+  {
+   "name": "opposite points of the staff's side",
+   "object": "staff",
+   "a": [
+    1,
+    0,
+    0
+   ],
+   "b": [
+    -1,
+    0,
+    1
+   ],
+   "problem": "opposite points"
+  },
+  {
+   "name": "from the staff's end to its side",
+   "object": "staff",
+   "a": [
+    0.5,
+    0,
+    5
+   ],
+   "b": [
+    1,
+    0,
+    3
+   ],
+   "problem": "different faces"
+  },
+  {
+   "name": "from one end of the staff to the other",
+   "object": "staff",
+   "a": [
+    0.5,
+    0,
+    5
+   ],
+   "b": [
+    0.5,
+    0,
+    -5
+   ],
+   "problem": "different faces"
+  },
+  {
+   "name": "from the block's top to a side",
+   "object": "block",
+   "a": [
+    0,
+    0,
+    1
+   ],
+   "b": [
+    0,
+    -1.5,
+    0.5
+   ],
+   "problem": "different faces"
+  },
+  {
+   "name": "from the block's top to its bottom",
+   "object": "block",
+   "a": [
+    0,
+    0,
+    1
+   ],
+   "b": [
+    0,
+    0,
+    0
+   ],
+   "problem": "different faces"
+  }
+ ],
+ "points": [
+  {
+   "name": "just off the ball, within the tolerance",
+   "object": "ball",
+   "point": [
+    3.005,
+    1,
+    1
+   ],
+   "faces": [
+    "sphere"
+   ]
+  },
+  {
+   "name": "too far off the ball",
+   "object": "ball",
+   "point": [
+    3.02,
+    1,
+    1
+   ],
+   "faces": []
+  },
+  {
+   "name": "inside the ball",
+   "object": "ball",
+   "point": [
+    1,
+    1,
+    1
+   ],
+   "faces": []
+  },
+  {
+   "name": "a corner of the block",
+   "object": "block",
+   "point": [
+    -1,
+    -1.5,
+    0
+   ],
+   "faces": [
+    "-x",
+    "-y",
+    "-z"
+   ]
+  },
+  {
+   "name": "beside the block, in line with its top",
+   "object": "block",
+   "point": [
+    1.2,
+    0,
+    1
+   ],
+   "faces": []
+  },
+  {
+   "name": "the staff's bottom rim",
+   "object": "staff",
+   "point": [
+    0,
+    -1,
+    -5
+   ],
+   "faces": [
+    "end-",
+    "side"
+   ]
+  },
+  {
+   "name": "the middle of the staff's top",
+   "object": "staff",
+   "point": [
+    0,
+    0,
+    5
+   ],
+   "faces": [
+    "end+"
+   ]
+  }
+ ]
+}

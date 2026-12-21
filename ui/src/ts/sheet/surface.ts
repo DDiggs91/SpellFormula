@@ -177,7 +177,11 @@ function sphereMap(o: SphereObject): Projection {
 
 /** The projection for the current view (top-down when the chosen object is gone). */
 export function projection(): Projection {
-  const o = objectById(state.formula, state.surface ?? undefined);
+  return projectionFor(objectById(state.formula, state.surface ?? undefined));
+}
+
+/** The view of one object's unfolded surface, or the top-down view. */
+export function projectionFor(o: FormulaObject | undefined): Projection {
   if (!o) return topDown;
   if (o.shape === "box") return boxNet(o);
   if (o.shape === "cylinder") return cylinderUnrolled(o);

@@ -57,7 +57,7 @@ export function refreshSurfaces(): void {
   );
   const object = projection().object;
   byId("surface-hint").textContent = state.threeD
-    ? "3D: drag to turn, right-drag to pan, scroll to zoom; click a point or line to select it. Place and move points in Top-down or an object's view."
+    ? "3D: drag to turn, right-drag to pan, scroll to zoom. With a piece picked, click a surface (or the sheet) to place it; drag a point to slide it along its surface, or level if it is not on an object."
     : object
       ? "Click on the unfolded surface to place a point on it. Dashed edges are seams: each pair is one line on the object." + offSurface(object.id)
       : "";

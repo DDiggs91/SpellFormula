@@ -27,6 +27,7 @@ export function axes(o: FormulaObject): [number, number, number] {
 
 /** A curve from a to b: the point a fraction t along, its length, and how far it turns (radians). */
 export interface Curve {
+  kind: "arc" | "helix";
   at(a: Vec, b: Vec, t: number): Vec;
   length(a: Vec, b: Vec): number;
   turn(a: Vec, b: Vec): number;
@@ -36,6 +37,7 @@ export function arc(c: Vec): Curve {
   const unit = (p: Vec): Vec => { const d = sub(p, c), n = norm(d); return [d[0] / n, d[1] / n, d[2] / n]; };
   const angle = (a: Vec, b: Vec): number => Math.acos(Math.min(1, Math.max(-1, dot(unit(a), unit(b)))));
   return {
+    kind: "arc",
     at(a, b, t) {
       const ua = unit(a), ub = unit(b), w = angle(a, b);
       const ra = distance(a, c), rb = distance(b, c), r = ra + (rb - ra) * t;
@@ -61,6 +63,7 @@ export function helix(c: Vec, axis: number): Curve {
     return d;
   };
   return {
+    kind: "helix",
     at(a, b, t) {
       const ca = cyl(a), cb = cyl(b);
       const r = ca[0] + (cb[0] - ca[0]) * t, th = ca[1] + turnSigned(a, b) * t, h = ca[2] + (cb[2] - ca[2]) * t;
@@ -144,10 +147,9 @@ export function lineLength(f: Formula, line: FormulaLine): number {
   return curve ? curve.length(pa, pb) : distance(pa, pb);
 }
 
-/** The smallest cost(t) for t in [lo, hi], by sampling then narrowing: [t, cost]. */
-function minimise(cost: (t: number) => number, lo: number, hi: number): [number, number] {
+/** The smallest cost(t) for t in [lo, hi], by sampling n + 1 points then narrowing: [t, cost]. */
+function minimise(cost: (t: number) => number, lo: number, hi: number, n = 360): [number, number] {
   let best = lo, bestCost = cost(lo);
-  const n = 360;
   for (let k = 1; k <= n; k++) {
     const t = lo + ((hi - lo) * k) / n, c = cost(t);
     if (c < bestCost) [best, bestCost] = [t, c];
@@ -161,6 +163,90 @@ function minimise(cost: (t: number) => number, lo: number, hi: number): [number,
     }
   }
   return [best, bestCost];
+}
+
+/** The smallest cost(s, t) for s in [lo, hi] and t in [lo2, hi2]: [s, t, cost]. */
+function minimise2(cost: (s: number, t: number) => number, lo: number, hi: number, lo2: number, hi2: number):
+  [number, number, number] {
+  // Each way round is smooth in both bends, so a coarse first look is enough before narrowing.
+  const inner = (s: number): [number, number] => minimise((t) => cost(s, t), lo2, hi2, 48);
+  const [s, k] = minimise((s) => inner(s)[1], lo, hi, 48);
+  return [s, inner(s)[0], k];
+}
+
+/**
+ * The points a line from a to b on object o must bend at, so that every piece stays on one face: none
+ * when they share a face (or aren't both on o), one on the edge between faces that meet, two (across a
+ * third face) between opposite faces of a box or the two ends of a staff, and the midpoint between
+ * exactly opposite points of a sphere or a staff's side, where the short way round is not defined.
+ */
+export function bendPoints(o: FormulaObject, a: Vec, b: Vec): Vec[] {
+  const fa = facesOf(o, a), fb = facesOf(o, b);
+  if (!fa.length || !fb.length) return [];
+  const common = fa.filter((x) => fb.includes(x));
+  if (common.length) {
+    const c = vec(o.position);
+    if (common.includes("sphere") && arc(c).turn(a, b) > Math.PI - 1e-6) {
+      // Any great circle is as short: go over the top (or, from the poles, round by +x).
+      const u = sub(a, c), r = norm(u), n: Vec = [u[0] / r, u[1] / r, u[2] / r];
+      const up: Vec = Math.abs(n[2]) > 0.99 ? [1, 0, 0] : [0, 0, 1], along = dot(up, n);
+      const m = sub(up, [n[0] * along, n[1] * along, n[2] * along]), mn = norm(m);
+      return [[c[0] + (r * m[0]) / mn, c[1] + (r * m[1]) / mn, c[2] + (r * m[2]) / mn]];
+    }
+    if (common.includes("side")) {
+      const round = helix(c, axes(o)[0]);
+      if (round.turn(a, b) > Math.PI - 1e-6) return [round.at(a, b, 0.5)];
+    }
+    return [];
+  }
+  const edge = edgePoint(o, a, b);
+  if (edge) return [edge];
+  const c = vec(o.position);
+  let best: Vec[] = [], bestCost = Infinity;
+  const consider = (cost: (s: number, t: number) => number, at: (s: number, t: number) => Vec[],
+    lo: number, hi: number, lo2: number, hi2: number): void => {
+    const [s, t, k] = minimise2(cost, lo, hi, lo2, hi2);
+    if (k < bestCost) [best, bestCost] = [at(s, t), k];
+  };
+  if (o.shape === "cylinder") {
+    const ends = (x: string[]): string | undefined => x.find((f) => f.startsWith("end"));
+    const ea = ends(fa), eb = ends(fb);
+    if (!ea || !eb || ea === eb) return [];
+    const [ax, i, j] = axes(o), round = helix(c, ax);
+    const rim = (end: string, t: number): Vec => {
+      const p: Vec = [0, 0, 0];
+      p[ax] = g(c, ax) + (end === "end+" ? 1 : -1) * (o.length / 2);
+      p[i] = g(c, i) + o.radius * Math.cos(t);
+      p[j] = g(c, j) + o.radius * Math.sin(t);
+      return p;
+    };
+    consider((s, t) => distance(a, rim(ea, s)) + round.length(rim(ea, s), rim(eb, t)) + distance(rim(eb, t), b),
+      (s, t) => [rim(ea, s), rim(eb, t)], -Math.PI, Math.PI, -Math.PI, Math.PI);
+  } else if (o.shape === "box") {
+    const half = [o.width / 2, o.height / 2, o.depth / 2];
+    for (const x of fa) {
+      const y = `${x[0] === "+" ? "-" : "+"}${x[1]}`;
+      if (!fb.includes(y)) continue;
+      const kx = "xyz".indexOf(x[1]!), sx = x[0] === "+" ? 1 : -1;
+      // Round by any of the four faces between them, bending on its two edges.
+      for (let km = 0; km < 3; km++) {
+        if (km === kx) continue;
+        const kz = 3 - kx - km;
+        for (const sm of [1, -1]) {
+          const edge = (side: number, t: number): Vec => {
+            const p: Vec = [...c];
+            p[kx] = g(c, kx) + side * half[kx]!;
+            p[km] = g(c, km) + sm * half[km]!;
+            p[kz] = g(c, kz) + t;
+            return p;
+          };
+          consider((s, t) => distance(a, edge(sx, s)) + distance(edge(sx, s), edge(-sx, t)) + distance(edge(-sx, t), b),
+            (s, t) => [edge(sx, s), edge(-sx, t)], -half[kz]!, half[kz]!, -half[kz]!, half[kz]!);
+        }
+      }
+    }
+  }
+  return best;
 }
 
 /**
