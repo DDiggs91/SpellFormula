@@ -1,4 +1,4 @@
-// Scratch design search for tuned chords (see docs/handover.md, "How they were found").
+// Scratch design search for tuned chords (see docs/handover.md, "How the well-tuned chord boards were found").
 // Run from the repo root after mvn compile:
 //   mvn -q -pl engine dependency:build-classpath -Dmdep.outputFile=/tmp/cp.txt
 //   java -cp engine/target/classes:$(cat /tmp/cp.txt) tools/ChordDesigner.java CEGC <seed> <tries per stage> <beam>

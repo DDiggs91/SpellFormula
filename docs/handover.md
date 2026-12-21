@@ -4,9 +4,9 @@ Where the work stands, and what to do next. Read [CLAUDE.md](../CLAUDE.md) first
 
 ## State
 
-- Branch `octave-tuner-and-leak-balance` is pushed to GitHub up to `e2dd08e` (the Tuner tool). The later commits are local only, waiting for the user to check them: the 3D view, keeping objects when a formula loads, waves that join where lines meet (3D and flat views), and finishing 3D (no lines through objects, two bends at once, placing and dragging in the 3D view, shared geometry cases). Ask before pushing, and before merging into `main`.
+- Everything is merged into `main` and pushed, including the 3D view and its finishing work (no lines through objects, two bends at once, placing and dragging in 3D, shared geometry cases). The user has not yet tried placing and dragging in the 3D view in a browser. Ask before pushing, and before merging into `main`.
 - `mvn verify` passes.
-- `server/formulas/Alpha staff.json` is an untracked formula saved on 2026-12-21 by a server whose working directory was `server/` rather than the repo root. It is the user's: don't commit, move or delete it without asking.
+- `server/formulas/Alpha staff.json` is an untracked formula saved on 2026-12-21 by a server whose working directory was `server/` rather than the repo root. It is the user's: don't commit, move or delete it without asking. (The same mistake once committed a stale `server/config/physics.properties`; it was removed. Run the server from the repo root.)
 - The user has looked at the workbench in a browser (flat views, tools, 3D view, waves) and is happy with it. The Effectiveness section of the Results panel has still not been looked at closely.
 
 ## Next steps, in suggested order
