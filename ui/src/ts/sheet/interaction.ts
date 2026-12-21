@@ -42,7 +42,8 @@ function placeAt(evt: PointerEvent): void {
   const f = state.formula;
   const node = makeNode(f, p, spot.position, spot.on);
   f.nodes.push(node);
-  const from = selectedNodeId();
+  // A battery starts a circuit of its own, so it never joins on to the selected point.
+  const from = p.kind === "battery" ? null : selectedNodeId();
   if (from !== null && nodeById(f, from)) f.lines.push({ from, to: node.id });
   state.selected = { t: "node", id: node.id };
   emit("formula", {});

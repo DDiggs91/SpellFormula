@@ -50,9 +50,23 @@ export function refreshSurfaces(): void {
     h("option", { value: "", selected: state.surface === null }, "Top-down"),
     ...objects.map((o) => h("option", { value: o.id, selected: o.id === state.surface }, viewName(o))),
   );
-  byId("surface-hint").textContent = projection().object
-    ? "Click on the unfolded surface to place a point on it. Dashed edges are seams: each pair is one line on the object."
+  const object = projection().object;
+  byId("surface-hint").textContent = object
+    ? "Click on the unfolded surface to place a point on it. Dashed edges are seams: each pair is one line on the object." + offSurface(object.id)
     : "";
+}
+
+/** Names the points this view can't show (they aren't on the object), and which of its points they join. */
+function offSurface(id: string): string {
+  const f = state.formula;
+  const off = f.nodes.filter((n) => n.on !== id);
+  if (off.length === 0) return "";
+  const onIds = new Set(f.nodes.filter((n) => n.on === id).map((n) => n.id));
+  const names = off.map((n) => {
+    const joined = f.lines.flatMap((l) => l.from === n.id && onIds.has(l.to) ? [l.to] : l.to === n.id && onIds.has(l.from) ? [l.from] : []);
+    return joined.length ? `${n.id} (joined to ${joined.join(", ")})` : n.id;
+  });
+  return ` Not on this object, so shown only in Top-down: ${names.join(", ")}.`;
 }
 
 export function initObjects(): void {
