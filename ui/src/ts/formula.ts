@@ -98,6 +98,7 @@ export function lineLabel(from: string, to: string): string {
 export function cloneFormula(f: Formula): Formula {
   const copy: Formula = { schemaVersion: SCHEMA_VERSION, nodes: structuredClone(f.nodes), lines: structuredClone(f.lines) };
   if (f.name !== undefined) copy.name = f.name;
+  if (f.objects !== undefined) copy.objects = structuredClone(f.objects);
   if (f.intent !== undefined) copy.intent = structuredClone(f.intent);
   return copy;
 }
