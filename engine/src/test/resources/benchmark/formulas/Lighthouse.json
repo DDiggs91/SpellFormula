@@ -1,0 +1,334 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Lighthouse",
+  "nodes" : [ {
+    "id" : "battery",
+    "kind" : "battery",
+    "position" : {
+      "x" : 0.96626,
+      "y" : 0.25756,
+      "z" : 1.0
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.02827,
+      "y" : 0.9996,
+      "z" : 1.69375
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.97927,
+      "y" : 0.20254,
+      "z" : 2.3875
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-lambda",
+    "kind" : "glyph",
+    "glyph" : "LAMBDA",
+    "size" : 2.2,
+    "tuner" : {
+      "octave" : 3
+    },
+    "position" : {
+      "x" : -0.70525,
+      "y" : -0.70895,
+      "z" : 2.90161
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.42248,
+      "y" : -0.90637,
+      "z" : 3.08125
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.78481,
+      "y" : -0.61973,
+      "z" : 3.775
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.78372,
+      "y" : 0.62112,
+      "z" : 4.46875
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.42408,
+      "y" : 0.90563,
+      "z" : 5.1625
+    },
+    "on" : "tower"
+  }, {
+    "id" : "stair-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.97891,
+      "y" : -0.20427,
+      "z" : 5.85625
+    },
+    "on" : "tower"
+  }, {
+    "id" : "output",
+    "kind" : "output",
+    "position" : {
+      "x" : -0.02651,
+      "y" : -0.99965,
+      "z" : 6.55
+    },
+    "on" : "tower"
+  }, {
+    "id" : "gallery-ring-phi1",
+    "kind" : "glyph",
+    "glyph" : "PHI",
+    "size" : 1.9,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 1.83154,
+      "y" : -0.71018,
+      "z" : 7.2
+    },
+    "on" : "gallery"
+  }, {
+    "id" : "gallery-ring-joint1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.71018,
+      "y" : 1.83154,
+      "z" : 7.2
+    },
+    "on" : "gallery"
+  }, {
+    "id" : "gallery-ring-phi2",
+    "kind" : "glyph",
+    "glyph" : "PHI",
+    "size" : 0.17,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -1.83154,
+      "y" : 0.71018,
+      "z" : 7.2
+    },
+    "on" : "gallery"
+  }, {
+    "id" : "gallery-ring-joint2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.71018,
+      "y" : -1.83154,
+      "z" : 7.2
+    },
+    "on" : "gallery"
+  }, {
+    "id" : "long-beam-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.05046,
+      "y" : -1.00131,
+      "z" : 8.53391
+    }
+  }, {
+    "id" : "long-beam-gamma1",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 0.33,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.07777,
+      "y" : -1.54344,
+      "z" : 8.66055
+    }
+  }, {
+    "id" : "long-beam-gamma2",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 1.69,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.16274,
+      "y" : -3.22969,
+      "z" : 9.05446
+    }
+  }, {
+    "id" : "long-beam-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.27104,
+      "y" : -5.37906,
+      "z" : 9.55656
+    }
+  }, {
+    "id" : "short-beam-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.05822,
+      "y" : 1.15537,
+      "z" : 8.38754
+    }
+  }, {
+    "id" : "short-beam-lambda1",
+    "kind" : "glyph",
+    "glyph" : "LAMBDA",
+    "size" : 2.27,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -0.09008,
+      "y" : 1.78769,
+      "z" : 8.43544
+    }
+  }, {
+    "id" : "short-beam-lambda2",
+    "kind" : "glyph",
+    "glyph" : "LAMBDA",
+    "size" : 1.51,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -0.15421,
+      "y" : 3.06033,
+      "z" : 8.53187
+    }
+  }, {
+    "id" : "short-beam-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.24754,
+      "y" : 4.91264,
+      "z" : 8.67221
+    }
+  } ],
+  "lines" : [ {
+    "from" : "battery",
+    "to" : "stair-bend1"
+  }, {
+    "from" : "stair-bend1",
+    "to" : "stair-bend2"
+  }, {
+    "from" : "stair-bend2",
+    "to" : "stair-lambda"
+  }, {
+    "from" : "stair-lambda",
+    "to" : "stair-bend3"
+  }, {
+    "from" : "stair-bend3",
+    "to" : "stair-bend4"
+  }, {
+    "from" : "stair-bend4",
+    "to" : "stair-bend5"
+  }, {
+    "from" : "stair-bend5",
+    "to" : "stair-bend6"
+  }, {
+    "from" : "stair-bend6",
+    "to" : "stair-bend7"
+  }, {
+    "from" : "stair-bend7",
+    "to" : "output"
+  }, {
+    "from" : "gallery-ring-phi1",
+    "to" : "gallery-ring-joint1"
+  }, {
+    "from" : "gallery-ring-joint1",
+    "to" : "gallery-ring-phi2"
+  }, {
+    "from" : "gallery-ring-phi2",
+    "to" : "gallery-ring-joint2"
+  }, {
+    "from" : "gallery-ring-joint2",
+    "to" : "gallery-ring-phi1"
+  }, {
+    "from" : "long-beam-start",
+    "to" : "long-beam-gamma1"
+  }, {
+    "from" : "long-beam-gamma1",
+    "to" : "long-beam-gamma2"
+  }, {
+    "from" : "long-beam-gamma2",
+    "to" : "long-beam-end"
+  }, {
+    "from" : "short-beam-start",
+    "to" : "short-beam-lambda1"
+  }, {
+    "from" : "short-beam-lambda1",
+    "to" : "short-beam-lambda2"
+  }, {
+    "from" : "short-beam-lambda2",
+    "to" : "short-beam-end"
+  } ],
+  "objects" : [ {
+    "id" : "rock",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 0.5
+    },
+    "width" : 5.0,
+    "height" : 5.0,
+    "depth" : 1.0
+  }, {
+    "id" : "tower",
+    "shape" : "cylinder",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 4.0
+    },
+    "radius" : 1.0,
+    "length" : 6.0,
+    "axis" : "z"
+  }, {
+    "id" : "gallery",
+    "shape" : "cylinder",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 7.2
+    },
+    "radius" : 1.96441,
+    "length" : 0.4,
+    "axis" : "z"
+  }, {
+    "id" : "lamp",
+    "shape" : "sphere",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 8.3
+    },
+    "radius" : 0.9
+  } ],
+  "intent" : {
+    "notes" : [ "F3", "Bb4", "D5", "F5" ]
+  }
+}

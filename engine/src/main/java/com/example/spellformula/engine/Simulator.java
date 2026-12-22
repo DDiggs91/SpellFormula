@@ -43,13 +43,24 @@ public final class Simulator {
 
     /** The same, numbering the pieces from firstPiece, for a formula that is one circuit of a larger board. */
     public static Report simulate(Formula formula, Physics p, int firstPiece) {
-        return new Model(formula, p).solve(firstPiece);
+        return simulate(formula, p, firstPiece, new SolveLog());
+    }
+
+    /** The same, noting in the log what it cost and which vibrations it found. */
+    public static Report simulate(Formula formula, Physics p, int firstPiece, SolveLog log) {
+        log.start(SolveLog.Stage.SETUP);
+        try {
+            return new Model(formula, p, log).solve(firstPiece);
+        } finally {
+            log.stop();
+        }
     }
 
     // ------------------------------------------------------------------ the model
 
     private static final class Model {
         final Formula f;
+        final SolveLog log;
         final double speed, strength, linkStrength, reach, fade, touch, spacing, undriven, leak, tunerWear;
         final int steps, candidates;
         final double kLo, kHi;
@@ -80,8 +91,9 @@ public final class Simulator {
         /** A merged piece of line between two kept points: rows a, b (-1 = battery), its length. */
         record Element(int a, int b, double h, int line, int fineFrom, int fineTo) {}
 
-        Model(Formula formula, Physics p) {
+        Model(Formula formula, Physics p, SolveLog log) {
             this.f = formula;
+            this.log = log;
             speed = p.get("wave.speed");
             strength = p.get("glyph.strength");
             linkStrength = p.get("link.strength");
@@ -109,6 +121,7 @@ public final class Simulator {
             findLinks();
             findReached();
             reduce();
+            log.circuit(size);
         }
 
         /** A node's id, or the battery's for {@link Formula#BATTERY}; "?" for an index that does not exist. */
@@ -509,6 +522,7 @@ public final class Simulator {
 
         /** Negative pivots of the system, adjusted for merged elements (Wittrick-Williams). */
         int count(double k) {
+            log.solved();
             int negatives = negativePivots(matrix(k, -1, 1));
             for (Element e : elements) {
                 negatives -= (int) Math.floor(k * e.h / Math.PI);
@@ -524,14 +538,17 @@ public final class Simulator {
             for (int i = 0; i <= steps; i++) {
                 ks[i] = i == steps ? kHi : kLo * Math.pow(kHi / kLo, (double) i / steps);
             }
+            log.start(SolveLog.Stage.SCAN);
             // Every frequency is independent, so the scan and the bisections run in parallel.
             java.util.stream.IntStream.rangeClosed(0, steps).parallel().forEach(i -> counts[i] = count(ks[i]));
+            log.start(SolveLog.Stage.REFINE);
             List<List<double[]>> perStep = java.util.stream.IntStream.range(0, steps).parallel().mapToObj(i -> {
                 List<double[]> here = new ArrayList<>();
                 split(ks[i], counts[i], ks[i + 1], counts[i + 1], here);
                 return here;
             }).toList();
             perStep.forEach(found::addAll);
+            found.forEach(m -> log.mode(2 * speed * m[0] / Math.PI, (int) m[1]));
             return found;
         }
 
@@ -558,6 +575,7 @@ public final class Simulator {
                     x[v][r] = 1 + 0.5 * Math.sin(1.618 * (r + 1) * (v + 1)) + 0.25 * Math.cos(0.7 * r * (v + 2));
                 }
             }
+            log.solved();
             Lu lu = new Lu(a);
             for (int iteration = 0; iteration < 3; iteration++) {
                 for (int v = 0; v < howMany; v++) {
@@ -598,8 +616,10 @@ public final class Simulator {
             List<Shape> shapes = new ArrayList<>();
             if (size > 0 && firstPoint >= 0) {
                 List<double[]> modes = modes();
+                log.start(SolveLog.Stage.SHAPES);
                 // Each mode's shape is independent too; the list keeps their order.
                 List<double[][]> bases = modes.parallelStream().map(m -> shapes(m[0], (int) m[1])).toList();
+                log.start(SolveLog.Stage.CHOOSE);
                 for (int m = 0; m < modes.size(); m++) {
                     double k = modes.get(m)[0];
                     double[][] basis = bases.get(m);

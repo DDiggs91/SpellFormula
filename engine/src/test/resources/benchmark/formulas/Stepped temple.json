@@ -1,0 +1,363 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Stepped temple",
+  "nodes" : [ {
+    "id" : "battery",
+    "kind" : "battery",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 4.0
+    },
+    "on" : "tier4"
+  }, {
+    "id" : "stair-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -0.6,
+      "z" : 4.0
+    },
+    "on" : "tier4"
+  }, {
+    "id" : "stair-alpha1",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 1.05,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.0,
+      "y" : -0.6,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "stair-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -1.5,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "stair-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -1.5,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "stair-alpha2",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 1.26,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.0,
+      "y" : -2.4,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "stair-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -2.4,
+      "z" : 1.0
+    },
+    "on" : "tier1"
+  }, {
+    "id" : "stair-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -3.3,
+      "z" : 1.0
+    },
+    "on" : "tier1"
+  }, {
+    "id" : "output",
+    "kind" : "output",
+    "position" : {
+      "x" : 0.0,
+      "y" : -3.3,
+      "z" : 0.38067
+    },
+    "on" : "tier1"
+  }, {
+    "id" : "middle-walk-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.01395,
+      "y" : -2.1,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "middle-walk-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.1,
+      "y" : -2.1,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "middle-walk-upsilon1",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 2.29,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 2.1,
+      "y" : 0.07431,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "middle-walk-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.1,
+      "y" : 2.1,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "middle-walk-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.1,
+      "y" : 2.1,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "middle-walk-upsilon2",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 2.31,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -2.1,
+      "y" : 0.48438,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "middle-walk-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.1,
+      "y" : -2.1,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "middle-walk-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.01395,
+      "y" : -2.1,
+      "z" : 2.0
+    },
+    "on" : "tier2"
+  }, {
+    "id" : "high-walk-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.58699,
+      "y" : -1.07761,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "high-walk-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.07761,
+      "y" : -1.07761,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "high-walk-eta1",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.91,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 1.07761,
+      "y" : 0.69671,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "high-walk-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.07761,
+      "y" : 1.07761,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "high-walk-eta2",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 1.99,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -1.07761,
+      "y" : 1.07761,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "high-walk-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.07761,
+      "y" : -1.07761,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  }, {
+    "id" : "high-walk-end",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.58699,
+      "y" : -1.07761,
+      "z" : 3.0
+    },
+    "on" : "tier3"
+  } ],
+  "lines" : [ {
+    "from" : "battery",
+    "to" : "stair-bend1"
+  }, {
+    "from" : "stair-bend1",
+    "to" : "stair-alpha1"
+  }, {
+    "from" : "stair-alpha1",
+    "to" : "stair-bend2"
+  }, {
+    "from" : "stair-bend2",
+    "to" : "stair-bend3"
+  }, {
+    "from" : "stair-bend3",
+    "to" : "stair-alpha2"
+  }, {
+    "from" : "stair-alpha2",
+    "to" : "stair-bend4"
+  }, {
+    "from" : "stair-bend4",
+    "to" : "stair-bend5"
+  }, {
+    "from" : "stair-bend5",
+    "to" : "output"
+  }, {
+    "from" : "middle-walk-start",
+    "to" : "middle-walk-bend1"
+  }, {
+    "from" : "middle-walk-bend1",
+    "to" : "middle-walk-upsilon1"
+  }, {
+    "from" : "middle-walk-upsilon1",
+    "to" : "middle-walk-bend2"
+  }, {
+    "from" : "middle-walk-bend2",
+    "to" : "middle-walk-bend3"
+  }, {
+    "from" : "middle-walk-bend3",
+    "to" : "middle-walk-upsilon2"
+  }, {
+    "from" : "middle-walk-upsilon2",
+    "to" : "middle-walk-bend4"
+  }, {
+    "from" : "middle-walk-bend4",
+    "to" : "middle-walk-end"
+  }, {
+    "from" : "high-walk-start",
+    "to" : "high-walk-bend1"
+  }, {
+    "from" : "high-walk-bend1",
+    "to" : "high-walk-eta1"
+  }, {
+    "from" : "high-walk-eta1",
+    "to" : "high-walk-bend2"
+  }, {
+    "from" : "high-walk-bend2",
+    "to" : "high-walk-eta2"
+  }, {
+    "from" : "high-walk-eta2",
+    "to" : "high-walk-bend3"
+  }, {
+    "from" : "high-walk-bend3",
+    "to" : "high-walk-end"
+  } ],
+  "objects" : [ {
+    "id" : "tier1",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 0.5
+    },
+    "width" : 6.6,
+    "height" : 6.6,
+    "depth" : 1.0
+  }, {
+    "id" : "tier2",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 1.5
+    },
+    "width" : 4.8,
+    "height" : 4.8,
+    "depth" : 1.0
+  }, {
+    "id" : "tier3",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 2.5
+    },
+    "width" : 3.0,
+    "height" : 3.0,
+    "depth" : 1.0
+  }, {
+    "id" : "tier4",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 3.5
+    },
+    "width" : 1.2,
+    "height" : 1.2,
+    "depth" : 1.0
+  } ],
+  "intent" : {
+    "notes" : [ "C5", "A4", "E5" ]
+  }
+}

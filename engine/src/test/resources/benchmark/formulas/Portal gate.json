@@ -1,0 +1,298 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Portal gate",
+  "nodes" : [ {
+    "id" : "battery",
+    "kind" : "battery",
+    "position" : {
+      "x" : -2.9,
+      "y" : -0.6,
+      "z" : 0.0
+    },
+    "on" : "left-pillar"
+  }, {
+    "id" : "arch-upsilon1",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 3
+    },
+    "position" : {
+      "x" : -2.9,
+      "y" : -0.6,
+      "z" : 6.97434
+    },
+    "on" : "left-pillar"
+  }, {
+    "id" : "arch-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.9,
+      "y" : -0.6,
+      "z" : 7.6
+    },
+    "on" : "left-pillar"
+  }, {
+    "id" : "arch-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.9,
+      "y" : -1.1,
+      "z" : 7.6
+    },
+    "on" : "lintel"
+  }, {
+    "id" : "arch-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.9,
+      "y" : -1.1,
+      "z" : 8.5
+    },
+    "on" : "lintel"
+  }, {
+    "id" : "arch-upsilon2",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 0.42,
+    "tuner" : {
+      "octave" : 3
+    },
+    "position" : {
+      "x" : -0.73223,
+      "y" : -1.1,
+      "z" : 8.5
+    },
+    "on" : "lintel"
+  }, {
+    "id" : "arch-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.9,
+      "y" : -1.1,
+      "z" : 8.5
+    },
+    "on" : "lintel"
+  }, {
+    "id" : "output",
+    "kind" : "output",
+    "position" : {
+      "x" : 2.9,
+      "y" : -1.1,
+      "z" : 8.15429
+    },
+    "on" : "lintel"
+  }, {
+    "id" : "outer-gamma1",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 0.89,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 1.6146,
+      "y" : -0.27035,
+      "z" : 5.33537
+    }
+  }, {
+    "id" : "outer-joint1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -0.1465,
+      "z" : 6.25929
+    }
+  }, {
+    "id" : "outer-joint2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.6146,
+      "y" : -0.27035,
+      "z" : 5.33537
+    }
+  }, {
+    "id" : "outer-gamma2",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 1.79,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -1.6146,
+      "y" : -0.51806,
+      "z" : 3.48752
+    }
+  }, {
+    "id" : "outer-joint3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.0,
+      "y" : -0.64191,
+      "z" : 2.56359
+    }
+  }, {
+    "id" : "outer-joint4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.6146,
+      "y" : -0.51806,
+      "z" : 3.48752
+    }
+  }, {
+    "id" : "middle-joint1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.97801,
+      "y" : 0.02107,
+      "z" : 4.79405
+    }
+  }, {
+    "id" : "middle-upsilon1",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 2.11,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.43634,
+      "z" : 5.17665
+    }
+  }, {
+    "id" : "middle-joint2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.97801,
+      "y" : 0.02107,
+      "z" : 4.79405
+    }
+  }, {
+    "id" : "middle-joint3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.97801,
+      "y" : -0.80947,
+      "z" : 4.02884
+    }
+  }, {
+    "id" : "middle-upsilon2",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 0.6,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.0,
+      "y" : -1.22475,
+      "z" : 3.64623
+    }
+  }, {
+    "id" : "middle-joint4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.97801,
+      "y" : -0.80947,
+      "z" : 4.02884
+    }
+  } ],
+  "lines" : [ {
+    "from" : "battery",
+    "to" : "arch-upsilon1"
+  }, {
+    "from" : "arch-upsilon1",
+    "to" : "arch-bend1"
+  }, {
+    "from" : "arch-bend1",
+    "to" : "arch-bend2"
+  }, {
+    "from" : "arch-bend2",
+    "to" : "arch-bend3"
+  }, {
+    "from" : "arch-bend3",
+    "to" : "arch-upsilon2"
+  }, {
+    "from" : "arch-upsilon2",
+    "to" : "arch-bend4"
+  }, {
+    "from" : "arch-bend4",
+    "to" : "output"
+  }, {
+    "from" : "outer-gamma1",
+    "to" : "outer-joint1"
+  }, {
+    "from" : "outer-joint1",
+    "to" : "outer-joint2"
+  }, {
+    "from" : "outer-joint2",
+    "to" : "outer-gamma2"
+  }, {
+    "from" : "outer-gamma2",
+    "to" : "outer-joint3"
+  }, {
+    "from" : "outer-joint3",
+    "to" : "outer-joint4"
+  }, {
+    "from" : "outer-joint4",
+    "to" : "outer-gamma1"
+  }, {
+    "from" : "middle-joint1",
+    "to" : "middle-upsilon1"
+  }, {
+    "from" : "middle-upsilon1",
+    "to" : "middle-joint2"
+  }, {
+    "from" : "middle-joint2",
+    "to" : "middle-joint3"
+  }, {
+    "from" : "middle-joint3",
+    "to" : "middle-upsilon2"
+  }, {
+    "from" : "middle-upsilon2",
+    "to" : "middle-joint4"
+  }, {
+    "from" : "middle-joint4",
+    "to" : "middle-joint1"
+  } ],
+  "objects" : [ {
+    "id" : "left-pillar",
+    "shape" : "box",
+    "position" : {
+      "x" : -2.9,
+      "y" : 0.0,
+      "z" : 3.8
+    },
+    "width" : 1.2,
+    "height" : 1.2,
+    "depth" : 7.6
+  }, {
+    "id" : "right-pillar",
+    "shape" : "box",
+    "position" : {
+      "x" : 2.9,
+      "y" : 0.0,
+      "z" : 3.8
+    },
+    "width" : 1.2,
+    "height" : 1.2,
+    "depth" : 7.6
+  }, {
+    "id" : "lintel",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 8.2
+    },
+    "width" : 8.4,
+    "height" : 2.2,
+    "depth" : 1.2
+  } ],
+  "intent" : {
+    "notes" : [ "A3", "D5", "A5" ]
+  }
+}

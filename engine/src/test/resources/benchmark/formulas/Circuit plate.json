@@ -1,0 +1,2287 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Circuit plate",
+  "nodes" : [ {
+    "id" : "battery",
+    "kind" : "battery",
+    "position" : {
+      "x" : -4.475,
+      "y" : -2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-alpha1",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.27,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -4.475,
+      "y" : -1.22383,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.475,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.175,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.175,
+      "y" : -1.68881,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-alpha2",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.29,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -3.875,
+      "y" : -1.68881,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.875,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.575,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.575,
+      "y" : -1.68881,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-alpha3",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.24,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -3.275,
+      "y" : -1.68881,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.275,
+      "y" : 0.0,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-alpha4",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.42,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -2.21466,
+      "y" : 0.0,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-alpha5",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.25,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 1.73873,
+      "y" : 0.0,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "bus-alpha6",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.33,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 3.66599,
+      "y" : 0.0,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "output",
+    "kind" : "output",
+    "position" : {
+      "x" : 4.5,
+      "y" : 0.0,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.49374,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-pi1",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -3.25626,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.25626,
+      "y" : 0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.49374,
+      "y" : 0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-pi2",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -4.49374,
+      "y" : 0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.25626,
+      "y" : 0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.25626,
+      "y" : 1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-pi3",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.4,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -4.49374,
+      "y" : 1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.49374,
+      "y" : 1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.25626,
+      "y" : 1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.25626,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-pi4",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.37,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -4.18511,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-bend8",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.49374,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "G6-output",
+    "kind" : "output",
+    "position" : {
+      "x" : -4.49374,
+      "y" : 2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.725,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-gamma1",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 0.21,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -1.725,
+      "y" : 0.60775,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.725,
+      "y" : 1.77058,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.025,
+      "y" : 1.77058,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.025,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-gamma2",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 0.19,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -2.325,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.325,
+      "y" : 1.77058,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-gamma3",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 0.23,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -2.625,
+      "y" : 1.77058,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.625,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.925,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-gamma4",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -2.925,
+      "y" : 1.61958,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "D7-output",
+    "kind" : "output",
+    "position" : {
+      "x" : -2.925,
+      "y" : 2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.15583,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-upsilon1",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 0.34,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -1.02758,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.39417,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.39417,
+      "y" : 0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.15583,
+      "y" : 0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-upsilon2",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 0.31,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -0.15583,
+      "y" : 0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.39417,
+      "y" : 0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.39417,
+      "y" : 1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.15583,
+      "y" : 1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-upsilon3",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 0.33,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -0.15583,
+      "y" : 1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.39417,
+      "y" : 1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend8",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.39417,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-upsilon4",
+    "kind" : "glyph",
+    "glyph" : "UPSILON",
+    "size" : 0.24,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -0.45802,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-bend9",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.15583,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "A6-output",
+    "kind" : "output",
+    "position" : {
+      "x" : -0.15583,
+      "y" : 2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.175,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-eta1",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.2,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 0.175,
+      "y" : 0.87528,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.175,
+      "y" : 1.635,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.475,
+      "y" : 1.635,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-eta2",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.27,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 0.475,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.775,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.775,
+      "y" : 1.635,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.075,
+      "y" : 1.635,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-eta3",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.39,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 1.075,
+      "y" : 1.06609,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.075,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.375,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-eta4",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.24,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 1.375,
+      "y" : 1.55886,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "E7-output",
+    "kind" : "output",
+    "position" : {
+      "x" : 1.375,
+      "y" : 2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.72824,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-chi1",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 2.58973,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.92176,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.92176,
+      "y" : 0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.72824,
+      "y" : 0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.72824,
+      "y" : 0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-chi2",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 0.17,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 2.02304,
+      "y" : 0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.92176,
+      "y" : 0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.92176,
+      "y" : 1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-chi3",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 0.33,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 1.72824,
+      "y" : 1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.72824,
+      "y" : 1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend8",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.92176,
+      "y" : 1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend9",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.92176,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-chi4",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 0.22,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 2.15842,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-bend10",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.72824,
+      "y" : 1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "B6-output",
+    "kind" : "output",
+    "position" : {
+      "x" : 1.72824,
+      "y" : 2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.475,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-mu1",
+    "kind" : "glyph",
+    "glyph" : "MU",
+    "size" : 0.2,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 4.475,
+      "y" : 0.67637,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.475,
+      "y" : 1.6213,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.175,
+      "y" : 1.6213,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-mu2",
+    "kind" : "glyph",
+    "glyph" : "MU",
+    "size" : 0.16,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 4.175,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.875,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.875,
+      "y" : 1.6213,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.575,
+      "y" : 1.6213,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-mu3",
+    "kind" : "glyph",
+    "glyph" : "MU",
+    "size" : 0.38,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 3.575,
+      "y" : 0.80411,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.575,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.275,
+      "y" : 0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-mu4",
+    "kind" : "glyph",
+    "glyph" : "MU",
+    "size" : 0.33,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 3.275,
+      "y" : 1.73292,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Fs7-output",
+    "kind" : "output",
+    "position" : {
+      "x" : 3.275,
+      "y" : 2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.75986,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-beta1",
+    "kind" : "glyph",
+    "glyph" : "BETA",
+    "size" : 0.19,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -2.6166,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.89014,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.89014,
+      "y" : -0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.75986,
+      "y" : -0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.75986,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-beta2",
+    "kind" : "glyph",
+    "glyph" : "BETA",
+    "size" : 0.4,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -2.11104,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.89014,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.89014,
+      "y" : -1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.75986,
+      "y" : -1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-beta3",
+    "kind" : "glyph",
+    "glyph" : "BETA",
+    "size" : 0.19,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -1.75986,
+      "y" : -1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend8",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.89014,
+      "y" : -1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend9",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.89014,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-beta4",
+    "kind" : "glyph",
+    "glyph" : "BETA",
+    "size" : 0.3,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : -2.08632,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-bend10",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.75986,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Cs7-output",
+    "kind" : "output",
+    "position" : {
+      "x" : -1.75986,
+      "y" : -2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.375,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-sigma1",
+    "kind" : "glyph",
+    "glyph" : "SIGMA",
+    "size" : 0.3,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -1.375,
+      "y" : -1.77872,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.075,
+      "y" : -1.77872,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-sigma2",
+    "kind" : "glyph",
+    "glyph" : "SIGMA",
+    "size" : 0.26,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -1.075,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.775,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.775,
+      "y" : -1.77872,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.475,
+      "y" : -1.77872,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-sigma3",
+    "kind" : "glyph",
+    "glyph" : "SIGMA",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -0.475,
+      "y" : -1.45143,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.475,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.175,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-sigma4",
+    "kind" : "glyph",
+    "glyph" : "SIGMA",
+    "size" : 0.41,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : -0.175,
+      "y" : -1.44334,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Gs6-output",
+    "kind" : "output",
+    "position" : {
+      "x" : -0.175,
+      "y" : -2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.20577,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-delta1",
+    "kind" : "glyph",
+    "glyph" : "DELTA",
+    "size" : 0.21,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 0.74241,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.34423,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.34423,
+      "y" : -0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.20577,
+      "y" : -0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.20577,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-delta2",
+    "kind" : "glyph",
+    "glyph" : "DELTA",
+    "size" : 0.35,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 0.52312,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.34423,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.34423,
+      "y" : -1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-delta3",
+    "kind" : "glyph",
+    "glyph" : "DELTA",
+    "size" : 0.3,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 0.20577,
+      "y" : -1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.20577,
+      "y" : -1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend8",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.34423,
+      "y" : -1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend9",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.34423,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-delta4",
+    "kind" : "glyph",
+    "glyph" : "DELTA",
+    "size" : 0.23,
+    "tuner" : {
+      "octave" : 7
+    },
+    "position" : {
+      "x" : 0.51296,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-bend10",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.20577,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "Ds7-output",
+    "kind" : "output",
+    "position" : {
+      "x" : 0.20577,
+      "y" : -2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.925,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-phi1",
+    "kind" : "glyph",
+    "glyph" : "PHI",
+    "size" : 0.24,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 2.925,
+      "y" : -1.22941,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.925,
+      "y" : -1.58917,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.625,
+      "y" : -1.58917,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.625,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-phi2",
+    "kind" : "glyph",
+    "glyph" : "PHI",
+    "size" : 0.4,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 2.325,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.325,
+      "y" : -1.58917,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.025,
+      "y" : -1.58917,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-phi3",
+    "kind" : "glyph",
+    "glyph" : "PHI",
+    "size" : 0.39,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 2.025,
+      "y" : -1.11255,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.025,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.725,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-phi4",
+    "kind" : "glyph",
+    "glyph" : "PHI",
+    "size" : 0.31,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 1.725,
+      "y" : -1.34336,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "As6-output",
+    "kind" : "output",
+    "position" : {
+      "x" : 1.725,
+      "y" : -2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-start",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.43202,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-lambda1",
+    "kind" : "glyph",
+    "glyph" : "LAMBDA",
+    "size" : 0.38,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 3.31798,
+      "y" : -0.3,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.31798,
+      "y" : -0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-lambda2",
+    "kind" : "glyph",
+    "glyph" : "LAMBDA",
+    "size" : 0.28,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 4.43202,
+      "y" : -0.6,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.43202,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.31798,
+      "y" : -0.9,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend4",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.31798,
+      "y" : -1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend5",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.43202,
+      "y" : -1.2,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-lambda3",
+    "kind" : "glyph",
+    "glyph" : "LAMBDA",
+    "size" : 0.29,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 4.43202,
+      "y" : -1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend6",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.31798,
+      "y" : -1.5,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend7",
+    "kind" : "joint",
+    "position" : {
+      "x" : 3.31798,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-lambda4",
+    "kind" : "glyph",
+    "glyph" : "LAMBDA",
+    "size" : 0.24,
+    "tuner" : {
+      "octave" : 6
+    },
+    "position" : {
+      "x" : 3.74277,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-bend8",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.43202,
+      "y" : -1.8,
+      "z" : 0.1
+    },
+    "on" : "board"
+  }, {
+    "id" : "F6-output",
+    "kind" : "output",
+    "position" : {
+      "x" : 4.43202,
+      "y" : -2.15,
+      "z" : 0.1
+    },
+    "on" : "board"
+  } ],
+  "lines" : [ {
+    "from" : "battery",
+    "to" : "bus-alpha1"
+  }, {
+    "from" : "bus-alpha1",
+    "to" : "bus-bend1"
+  }, {
+    "from" : "bus-bend1",
+    "to" : "bus-bend2"
+  }, {
+    "from" : "bus-bend2",
+    "to" : "bus-bend3"
+  }, {
+    "from" : "bus-bend3",
+    "to" : "bus-alpha2"
+  }, {
+    "from" : "bus-alpha2",
+    "to" : "bus-bend4"
+  }, {
+    "from" : "bus-bend4",
+    "to" : "bus-bend5"
+  }, {
+    "from" : "bus-bend5",
+    "to" : "bus-bend6"
+  }, {
+    "from" : "bus-bend6",
+    "to" : "bus-alpha3"
+  }, {
+    "from" : "bus-alpha3",
+    "to" : "bus-bend7"
+  }, {
+    "from" : "bus-bend7",
+    "to" : "bus-alpha4"
+  }, {
+    "from" : "bus-alpha4",
+    "to" : "bus-alpha5"
+  }, {
+    "from" : "bus-alpha5",
+    "to" : "bus-alpha6"
+  }, {
+    "from" : "bus-alpha6",
+    "to" : "output"
+  }, {
+    "from" : "G6-start",
+    "to" : "G6-pi1"
+  }, {
+    "from" : "G6-pi1",
+    "to" : "G6-bend1"
+  }, {
+    "from" : "G6-bend1",
+    "to" : "G6-bend2"
+  }, {
+    "from" : "G6-bend2",
+    "to" : "G6-pi2"
+  }, {
+    "from" : "G6-pi2",
+    "to" : "G6-bend3"
+  }, {
+    "from" : "G6-bend3",
+    "to" : "G6-bend4"
+  }, {
+    "from" : "G6-bend4",
+    "to" : "G6-pi3"
+  }, {
+    "from" : "G6-pi3",
+    "to" : "G6-bend5"
+  }, {
+    "from" : "G6-bend5",
+    "to" : "G6-bend6"
+  }, {
+    "from" : "G6-bend6",
+    "to" : "G6-bend7"
+  }, {
+    "from" : "G6-bend7",
+    "to" : "G6-pi4"
+  }, {
+    "from" : "G6-pi4",
+    "to" : "G6-bend8"
+  }, {
+    "from" : "G6-bend8",
+    "to" : "G6-output"
+  }, {
+    "from" : "G6-start",
+    "to" : "G6-bend2"
+  }, {
+    "from" : "D7-start",
+    "to" : "D7-gamma1"
+  }, {
+    "from" : "D7-gamma1",
+    "to" : "D7-bend1"
+  }, {
+    "from" : "D7-bend1",
+    "to" : "D7-bend2"
+  }, {
+    "from" : "D7-bend2",
+    "to" : "D7-bend3"
+  }, {
+    "from" : "D7-bend3",
+    "to" : "D7-gamma2"
+  }, {
+    "from" : "D7-gamma2",
+    "to" : "D7-bend4"
+  }, {
+    "from" : "D7-bend4",
+    "to" : "D7-gamma3"
+  }, {
+    "from" : "D7-gamma3",
+    "to" : "D7-bend5"
+  }, {
+    "from" : "D7-bend5",
+    "to" : "D7-bend6"
+  }, {
+    "from" : "D7-bend6",
+    "to" : "D7-gamma4"
+  }, {
+    "from" : "D7-gamma4",
+    "to" : "D7-output"
+  }, {
+    "from" : "D7-start",
+    "to" : "D7-bend3"
+  }, {
+    "from" : "A6-start",
+    "to" : "A6-upsilon1"
+  }, {
+    "from" : "A6-upsilon1",
+    "to" : "A6-bend1"
+  }, {
+    "from" : "A6-bend1",
+    "to" : "A6-bend2"
+  }, {
+    "from" : "A6-bend2",
+    "to" : "A6-bend3"
+  }, {
+    "from" : "A6-bend3",
+    "to" : "A6-upsilon2"
+  }, {
+    "from" : "A6-upsilon2",
+    "to" : "A6-bend4"
+  }, {
+    "from" : "A6-bend4",
+    "to" : "A6-bend5"
+  }, {
+    "from" : "A6-bend5",
+    "to" : "A6-bend6"
+  }, {
+    "from" : "A6-bend6",
+    "to" : "A6-upsilon3"
+  }, {
+    "from" : "A6-upsilon3",
+    "to" : "A6-bend7"
+  }, {
+    "from" : "A6-bend7",
+    "to" : "A6-bend8"
+  }, {
+    "from" : "A6-bend8",
+    "to" : "A6-upsilon4"
+  }, {
+    "from" : "A6-upsilon4",
+    "to" : "A6-bend9"
+  }, {
+    "from" : "A6-bend9",
+    "to" : "A6-output"
+  }, {
+    "from" : "E7-start",
+    "to" : "E7-eta1"
+  }, {
+    "from" : "E7-eta1",
+    "to" : "E7-bend1"
+  }, {
+    "from" : "E7-bend1",
+    "to" : "E7-bend2"
+  }, {
+    "from" : "E7-bend2",
+    "to" : "E7-eta2"
+  }, {
+    "from" : "E7-eta2",
+    "to" : "E7-bend3"
+  }, {
+    "from" : "E7-bend3",
+    "to" : "E7-bend4"
+  }, {
+    "from" : "E7-bend4",
+    "to" : "E7-bend5"
+  }, {
+    "from" : "E7-bend5",
+    "to" : "E7-eta3"
+  }, {
+    "from" : "E7-eta3",
+    "to" : "E7-bend6"
+  }, {
+    "from" : "E7-bend6",
+    "to" : "E7-bend7"
+  }, {
+    "from" : "E7-bend7",
+    "to" : "E7-eta4"
+  }, {
+    "from" : "E7-eta4",
+    "to" : "E7-output"
+  }, {
+    "from" : "E7-start",
+    "to" : "E7-eta2"
+  }, {
+    "from" : "B6-start",
+    "to" : "B6-chi1"
+  }, {
+    "from" : "B6-chi1",
+    "to" : "B6-bend1"
+  }, {
+    "from" : "B6-bend1",
+    "to" : "B6-bend2"
+  }, {
+    "from" : "B6-bend2",
+    "to" : "B6-bend3"
+  }, {
+    "from" : "B6-bend3",
+    "to" : "B6-bend4"
+  }, {
+    "from" : "B6-bend4",
+    "to" : "B6-chi2"
+  }, {
+    "from" : "B6-chi2",
+    "to" : "B6-bend5"
+  }, {
+    "from" : "B6-bend5",
+    "to" : "B6-bend6"
+  }, {
+    "from" : "B6-bend6",
+    "to" : "B6-chi3"
+  }, {
+    "from" : "B6-chi3",
+    "to" : "B6-bend7"
+  }, {
+    "from" : "B6-bend7",
+    "to" : "B6-bend8"
+  }, {
+    "from" : "B6-bend8",
+    "to" : "B6-bend9"
+  }, {
+    "from" : "B6-bend9",
+    "to" : "B6-chi4"
+  }, {
+    "from" : "B6-chi4",
+    "to" : "B6-bend10"
+  }, {
+    "from" : "B6-bend10",
+    "to" : "B6-output"
+  }, {
+    "from" : "B6-start",
+    "to" : "B6-bend3"
+  }, {
+    "from" : "Fs7-start",
+    "to" : "Fs7-mu1"
+  }, {
+    "from" : "Fs7-mu1",
+    "to" : "Fs7-bend1"
+  }, {
+    "from" : "Fs7-bend1",
+    "to" : "Fs7-bend2"
+  }, {
+    "from" : "Fs7-bend2",
+    "to" : "Fs7-mu2"
+  }, {
+    "from" : "Fs7-mu2",
+    "to" : "Fs7-bend3"
+  }, {
+    "from" : "Fs7-bend3",
+    "to" : "Fs7-bend4"
+  }, {
+    "from" : "Fs7-bend4",
+    "to" : "Fs7-bend5"
+  }, {
+    "from" : "Fs7-bend5",
+    "to" : "Fs7-mu3"
+  }, {
+    "from" : "Fs7-mu3",
+    "to" : "Fs7-bend6"
+  }, {
+    "from" : "Fs7-bend6",
+    "to" : "Fs7-bend7"
+  }, {
+    "from" : "Fs7-bend7",
+    "to" : "Fs7-mu4"
+  }, {
+    "from" : "Fs7-mu4",
+    "to" : "Fs7-output"
+  }, {
+    "from" : "Fs7-start",
+    "to" : "Fs7-mu2"
+  }, {
+    "from" : "Cs7-start",
+    "to" : "Cs7-beta1"
+  }, {
+    "from" : "Cs7-beta1",
+    "to" : "Cs7-bend1"
+  }, {
+    "from" : "Cs7-bend1",
+    "to" : "Cs7-bend2"
+  }, {
+    "from" : "Cs7-bend2",
+    "to" : "Cs7-bend3"
+  }, {
+    "from" : "Cs7-bend3",
+    "to" : "Cs7-bend4"
+  }, {
+    "from" : "Cs7-bend4",
+    "to" : "Cs7-beta2"
+  }, {
+    "from" : "Cs7-beta2",
+    "to" : "Cs7-bend5"
+  }, {
+    "from" : "Cs7-bend5",
+    "to" : "Cs7-bend6"
+  }, {
+    "from" : "Cs7-bend6",
+    "to" : "Cs7-bend7"
+  }, {
+    "from" : "Cs7-bend7",
+    "to" : "Cs7-beta3"
+  }, {
+    "from" : "Cs7-beta3",
+    "to" : "Cs7-bend8"
+  }, {
+    "from" : "Cs7-bend8",
+    "to" : "Cs7-bend9"
+  }, {
+    "from" : "Cs7-bend9",
+    "to" : "Cs7-beta4"
+  }, {
+    "from" : "Cs7-beta4",
+    "to" : "Cs7-bend10"
+  }, {
+    "from" : "Cs7-bend10",
+    "to" : "Cs7-output"
+  }, {
+    "from" : "Gs6-start",
+    "to" : "Gs6-sigma1"
+  }, {
+    "from" : "Gs6-sigma1",
+    "to" : "Gs6-bend1"
+  }, {
+    "from" : "Gs6-bend1",
+    "to" : "Gs6-sigma2"
+  }, {
+    "from" : "Gs6-sigma2",
+    "to" : "Gs6-bend2"
+  }, {
+    "from" : "Gs6-bend2",
+    "to" : "Gs6-bend3"
+  }, {
+    "from" : "Gs6-bend3",
+    "to" : "Gs6-bend4"
+  }, {
+    "from" : "Gs6-bend4",
+    "to" : "Gs6-sigma3"
+  }, {
+    "from" : "Gs6-sigma3",
+    "to" : "Gs6-bend5"
+  }, {
+    "from" : "Gs6-bend5",
+    "to" : "Gs6-bend6"
+  }, {
+    "from" : "Gs6-bend6",
+    "to" : "Gs6-sigma4"
+  }, {
+    "from" : "Gs6-sigma4",
+    "to" : "Gs6-output"
+  }, {
+    "from" : "Gs6-start",
+    "to" : "Gs6-sigma2"
+  }, {
+    "from" : "Ds7-start",
+    "to" : "Ds7-delta1"
+  }, {
+    "from" : "Ds7-delta1",
+    "to" : "Ds7-bend1"
+  }, {
+    "from" : "Ds7-bend1",
+    "to" : "Ds7-bend2"
+  }, {
+    "from" : "Ds7-bend2",
+    "to" : "Ds7-bend3"
+  }, {
+    "from" : "Ds7-bend3",
+    "to" : "Ds7-bend4"
+  }, {
+    "from" : "Ds7-bend4",
+    "to" : "Ds7-delta2"
+  }, {
+    "from" : "Ds7-delta2",
+    "to" : "Ds7-bend5"
+  }, {
+    "from" : "Ds7-bend5",
+    "to" : "Ds7-bend6"
+  }, {
+    "from" : "Ds7-bend6",
+    "to" : "Ds7-delta3"
+  }, {
+    "from" : "Ds7-delta3",
+    "to" : "Ds7-bend7"
+  }, {
+    "from" : "Ds7-bend7",
+    "to" : "Ds7-bend8"
+  }, {
+    "from" : "Ds7-bend8",
+    "to" : "Ds7-bend9"
+  }, {
+    "from" : "Ds7-bend9",
+    "to" : "Ds7-delta4"
+  }, {
+    "from" : "Ds7-delta4",
+    "to" : "Ds7-bend10"
+  }, {
+    "from" : "Ds7-bend10",
+    "to" : "Ds7-output"
+  }, {
+    "from" : "Ds7-start",
+    "to" : "Ds7-bend3"
+  }, {
+    "from" : "As6-start",
+    "to" : "As6-phi1"
+  }, {
+    "from" : "As6-phi1",
+    "to" : "As6-bend1"
+  }, {
+    "from" : "As6-bend1",
+    "to" : "As6-bend2"
+  }, {
+    "from" : "As6-bend2",
+    "to" : "As6-bend3"
+  }, {
+    "from" : "As6-bend3",
+    "to" : "As6-phi2"
+  }, {
+    "from" : "As6-phi2",
+    "to" : "As6-bend4"
+  }, {
+    "from" : "As6-bend4",
+    "to" : "As6-bend5"
+  }, {
+    "from" : "As6-bend5",
+    "to" : "As6-phi3"
+  }, {
+    "from" : "As6-phi3",
+    "to" : "As6-bend6"
+  }, {
+    "from" : "As6-bend6",
+    "to" : "As6-bend7"
+  }, {
+    "from" : "As6-bend7",
+    "to" : "As6-phi4"
+  }, {
+    "from" : "As6-phi4",
+    "to" : "As6-output"
+  }, {
+    "from" : "As6-start",
+    "to" : "As6-bend3"
+  }, {
+    "from" : "F6-start",
+    "to" : "F6-lambda1"
+  }, {
+    "from" : "F6-lambda1",
+    "to" : "F6-bend1"
+  }, {
+    "from" : "F6-bend1",
+    "to" : "F6-lambda2"
+  }, {
+    "from" : "F6-lambda2",
+    "to" : "F6-bend2"
+  }, {
+    "from" : "F6-bend2",
+    "to" : "F6-bend3"
+  }, {
+    "from" : "F6-bend3",
+    "to" : "F6-bend4"
+  }, {
+    "from" : "F6-bend4",
+    "to" : "F6-bend5"
+  }, {
+    "from" : "F6-bend5",
+    "to" : "F6-lambda3"
+  }, {
+    "from" : "F6-lambda3",
+    "to" : "F6-bend6"
+  }, {
+    "from" : "F6-bend6",
+    "to" : "F6-bend7"
+  }, {
+    "from" : "F6-bend7",
+    "to" : "F6-lambda4"
+  }, {
+    "from" : "F6-lambda4",
+    "to" : "F6-bend8"
+  }, {
+    "from" : "F6-bend8",
+    "to" : "F6-output"
+  } ],
+  "objects" : [ {
+    "id" : "board",
+    "shape" : "box",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 0.0
+    },
+    "width" : 9.7,
+    "height" : 4.7,
+    "depth" : 0.2
+  } ],
+  "intent" : {
+    "notes" : [ "C7", "G6", "D7", "A6", "E7", "B6", "F#7", "C#7", "G#6", "D#7", "A#6", "F6" ]
+  }
+}

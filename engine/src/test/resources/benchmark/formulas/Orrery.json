@@ -1,0 +1,378 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Orrery",
+  "nodes" : [ {
+    "id" : "battery",
+    "kind" : "battery",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 1.6
+    },
+    "on" : "sun"
+  }, {
+    "id" : "flare-bend1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -0.1834,
+      "y" : -0.44624,
+      "z" : 1.52553
+    },
+    "on" : "sun"
+  }, {
+    "id" : "flare-alpha1",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 1.54,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.5827,
+      "y" : -0.71195,
+      "z" : 1.30904
+    },
+    "on" : "sun"
+  }, {
+    "id" : "flare-bend2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 1.2488,
+      "y" : 0.24138,
+      "z" : 0.97069
+    },
+    "on" : "sun"
+  }, {
+    "id" : "flare-alpha2",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 0.97,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : 0.45067,
+      "y" : 1.43637,
+      "z" : 0.54198
+    },
+    "on" : "sun"
+  }, {
+    "id" : "flare-bend3",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.11502,
+      "y" : 1.14577,
+      "z" : 0.06282
+    },
+    "on" : "sun"
+  }, {
+    "id" : "output",
+    "kind" : "output",
+    "position" : {
+      "x" : -1.56328,
+      "y" : 0.19711,
+      "z" : -0.27801
+    },
+    "on" : "sun"
+  }, {
+    "id" : "giant-ring-eta1",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 0.85,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 4.42559,
+      "y" : 1.5598,
+      "z" : -0.03883
+    },
+    "on" : "giant"
+  }, {
+    "id" : "giant-ring-joint1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 2.78065,
+      "y" : 0.75893,
+      "z" : -0.13808
+    },
+    "on" : "giant"
+  }, {
+    "id" : "giant-ring-eta2",
+    "kind" : "glyph",
+    "glyph" : "ETA",
+    "size" : 1.52,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 3.56458,
+      "y" : -0.88035,
+      "z" : 0.09704
+    },
+    "on" : "giant"
+  }, {
+    "id" : "giant-ring-joint2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 5.20952,
+      "y" : -0.07948,
+      "z" : 0.19629
+    },
+    "on" : "giant"
+  }, {
+    "id" : "second-ring-pi1",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.97,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -0.24962,
+      "y" : 3.44002,
+      "z" : 0.41323
+    },
+    "on" : "second"
+  }, {
+    "id" : "second-ring-joint1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.89745,
+      "y" : 2.3236,
+      "z" : 0.58503
+    },
+    "on" : "second"
+  }, {
+    "id" : "second-ring-pi2",
+    "kind" : "glyph",
+    "glyph" : "PI",
+    "size" : 0.5,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 1.98685,
+      "y" : 3.48173,
+      "z" : 0.83736
+    },
+    "on" : "second"
+  }, {
+    "id" : "second-ring-joint2",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.83977,
+      "y" : 4.59815,
+      "z" : 0.66556
+    },
+    "on" : "second"
+  }, {
+    "id" : "third-ring-chi1",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 0.12,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -3.90513,
+      "y" : -1.01436,
+      "z" : -0.49434
+    },
+    "on" : "third"
+  }, {
+    "id" : "third-ring-joint1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -2.91196,
+      "y" : -0.94773,
+      "z" : -1.13786
+    },
+    "on" : "third"
+  }, {
+    "id" : "third-ring-chi2",
+    "kind" : "glyph",
+    "glyph" : "CHI",
+    "size" : 1.82,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -2.75098,
+      "y" : 0.16873,
+      "z" : -0.77381
+    },
+    "on" : "third"
+  }, {
+    "id" : "third-ring-joint2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -3.74415,
+      "y" : 0.1021,
+      "z" : -0.13029
+    },
+    "on" : "third"
+  }, {
+    "id" : "dwarf-ring-gamma1",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 1.93,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -0.48228,
+      "y" : -3.76517,
+      "z" : 0.46946
+    },
+    "on" : "dwarf"
+  }, {
+    "id" : "dwarf-ring-joint1",
+    "kind" : "joint",
+    "position" : {
+      "x" : 0.01177,
+      "y" : -3.051,
+      "z" : 0.91356
+    },
+    "on" : "dwarf"
+  }, {
+    "id" : "dwarf-ring-gamma2",
+    "kind" : "glyph",
+    "glyph" : "GAMMA",
+    "size" : 1.86,
+    "tuner" : {
+      "octave" : 5
+    },
+    "position" : {
+      "x" : -0.81866,
+      "y" : -2.55538,
+      "z" : 1.04036
+    },
+    "on" : "dwarf"
+  }, {
+    "id" : "dwarf-ring-joint2",
+    "kind" : "joint",
+    "position" : {
+      "x" : -1.31271,
+      "y" : -3.26955,
+      "z" : 0.59627
+    },
+    "on" : "dwarf"
+  } ],
+  "lines" : [ {
+    "from" : "battery",
+    "to" : "flare-bend1"
+  }, {
+    "from" : "flare-bend1",
+    "to" : "flare-alpha1"
+  }, {
+    "from" : "flare-alpha1",
+    "to" : "flare-bend2"
+  }, {
+    "from" : "flare-bend2",
+    "to" : "flare-alpha2"
+  }, {
+    "from" : "flare-alpha2",
+    "to" : "flare-bend3"
+  }, {
+    "from" : "flare-bend3",
+    "to" : "output"
+  }, {
+    "from" : "giant-ring-eta1",
+    "to" : "giant-ring-joint1"
+  }, {
+    "from" : "giant-ring-joint1",
+    "to" : "giant-ring-eta2"
+  }, {
+    "from" : "giant-ring-eta2",
+    "to" : "giant-ring-joint2"
+  }, {
+    "from" : "giant-ring-joint2",
+    "to" : "giant-ring-eta1"
+  }, {
+    "from" : "second-ring-pi1",
+    "to" : "second-ring-joint1"
+  }, {
+    "from" : "second-ring-joint1",
+    "to" : "second-ring-pi2"
+  }, {
+    "from" : "second-ring-pi2",
+    "to" : "second-ring-joint2"
+  }, {
+    "from" : "second-ring-joint2",
+    "to" : "second-ring-pi1"
+  }, {
+    "from" : "third-ring-chi1",
+    "to" : "third-ring-joint1"
+  }, {
+    "from" : "third-ring-joint1",
+    "to" : "third-ring-chi2"
+  }, {
+    "from" : "third-ring-chi2",
+    "to" : "third-ring-joint2"
+  }, {
+    "from" : "third-ring-joint2",
+    "to" : "third-ring-chi1"
+  }, {
+    "from" : "dwarf-ring-gamma1",
+    "to" : "dwarf-ring-joint1"
+  }, {
+    "from" : "dwarf-ring-joint1",
+    "to" : "dwarf-ring-gamma2"
+  }, {
+    "from" : "dwarf-ring-gamma2",
+    "to" : "dwarf-ring-joint2"
+  }, {
+    "from" : "dwarf-ring-joint2",
+    "to" : "dwarf-ring-gamma1"
+  } ],
+  "objects" : [ {
+    "id" : "sun",
+    "shape" : "sphere",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 0.0
+    },
+    "radius" : 1.6
+  }, {
+    "id" : "giant",
+    "shape" : "sphere",
+    "position" : {
+      "x" : 3.99508,
+      "y" : 0.33972,
+      "z" : 0.02911
+    },
+    "radius" : 1.29558
+  }, {
+    "id" : "second",
+    "shape" : "sphere",
+    "position" : {
+      "x" : 0.86861,
+      "y" : 3.46088,
+      "z" : 0.6253
+    },
+    "radius" : 1.13836
+  }, {
+    "id" : "third",
+    "shape" : "sphere",
+    "position" : {
+      "x" : -3.32806,
+      "y" : -0.42282,
+      "z" : -0.63407
+    },
+    "radius" : 0.83814
+  }, {
+    "id" : "dwarf",
+    "shape" : "sphere",
+    "position" : {
+      "x" : -0.65047,
+      "y" : -3.16027,
+      "z" : 0.75491
+    },
+    "radius" : 0.68969
+  } ],
+  "intent" : {
+    "notes" : [ "C5", "E4", "G4", "B4", "D5" ]
+  }
+}

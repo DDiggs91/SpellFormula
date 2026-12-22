@@ -1,0 +1,97 @@
+{
+  "schemaVersion" : 1,
+  "name" : "Alpha staff",
+  "nodes" : [ {
+    "id" : "battery1",
+    "kind" : "battery",
+    "position" : {
+      "x" : -4.0,
+      "y" : 0.0,
+      "z" : 0.0
+    },
+    "on" : "staff"
+  }, {
+    "id" : "n1",
+    "kind" : "joint",
+    "position" : {
+      "x" : -4.0,
+      "y" : 6.123233995736766E-17,
+      "z" : 1.0
+    },
+    "on" : "staff"
+  }, {
+    "id" : "n3",
+    "kind" : "joint",
+    "position" : {
+      "x" : 4.0,
+      "y" : 6.123233995736766E-17,
+      "z" : 1.0
+    },
+    "on" : "staff"
+  }, {
+    "id" : "n4",
+    "kind" : "output",
+    "position" : {
+      "x" : 4.0,
+      "y" : 0.0,
+      "z" : 0.0
+    },
+    "on" : "staff"
+  }, {
+    "id" : "n2",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 5.0,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : -3.0,
+      "y" : -0.9974949866040544,
+      "z" : 0.07073720166770298
+    },
+    "on" : "staff"
+  }, {
+    "id" : "n5",
+    "kind" : "glyph",
+    "glyph" : "ALPHA",
+    "size" : 5.0,
+    "tuner" : {
+      "octave" : 4
+    },
+    "position" : {
+      "x" : 3.0,
+      "y" : 0.8414709848078965,
+      "z" : 0.5403023058681397
+    },
+    "on" : "staff"
+  } ],
+  "lines" : [ {
+    "from" : "battery1",
+    "to" : "n1"
+  }, {
+    "from" : "n3",
+    "to" : "n4"
+  }, {
+    "from" : "n1",
+    "to" : "n2"
+  }, {
+    "from" : "n2",
+    "to" : "n5"
+  }, {
+    "from" : "n5",
+    "to" : "n3"
+  } ],
+  "objects" : [ {
+    "id" : "staff",
+    "shape" : "cylinder",
+    "position" : {
+      "x" : 0.0,
+      "y" : 0.0,
+      "z" : 0.0
+    },
+    "radius" : 1.0,
+    "length" : 8.0,
+    "axis" : "x"
+  } ]
+}

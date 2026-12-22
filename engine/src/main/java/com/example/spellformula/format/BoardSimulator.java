@@ -5,6 +5,7 @@ import com.example.spellformula.engine.Geometry;
 import com.example.spellformula.engine.Physics;
 import com.example.spellformula.engine.Report;
 import com.example.spellformula.engine.Simulator;
+import com.example.spellformula.engine.SolveLog;
 import com.example.spellformula.format.FormulaDocument.Kind;
 import com.example.spellformula.format.FormulaDocument.Line;
 import com.example.spellformula.format.FormulaDocument.Node;
@@ -34,14 +35,19 @@ public final class BoardSimulator {
     private BoardSimulator() {}
 
     public static Report simulate(FormulaDocument doc, Physics physics) {
+        return simulate(doc, physics, new SolveLog());
+    }
+
+    /** The same, noting in the log what it cost and which vibrations it found. */
+    public static Report simulate(FormulaDocument doc, Physics physics, SolveLog log) {
         List<FormulaDocument> circuits = circuits(doc, physics);
         if (circuits.size() == 1) {
-            return Simulator.simulate(FormulaFormat.toFormula(doc), physics);
+            return Simulator.simulate(FormulaFormat.toFormula(doc), physics, 0, log);
         }
         List<Report> reports = new ArrayList<>();
         int firstPiece = 0;
         for (FormulaDocument circuit : circuits) {
-            Report r = Simulator.simulate(FormulaFormat.toFormula(circuit), physics, firstPiece);
+            Report r = Simulator.simulate(FormulaFormat.toFormula(circuit), physics, firstPiece, log);
             firstPiece += r.pieces().size();
             reports.add(r);
         }
