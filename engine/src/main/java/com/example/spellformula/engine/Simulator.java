@@ -27,8 +27,7 @@ import java.util.PriorityQueue;
 public final class Simulator {
 
     /** Longest piece a run of unlinked samples is merged into, kept short so k × length stays below pi. */
-    private static final double MERGE = 1.0;
-    private static final double BISECT = 1e-11;
+    private static final double MERGE = 0.25;
     /** A share of energy below this is rounding noise (a piece no link reaches), not a vibration. */
     private static final double NOISE = 1e-12;
 
@@ -520,70 +519,44 @@ public final class Simulator {
             return a;
         }
 
-        /** Negative pivots of the system, adjusted for merged elements (Wittrick-Williams). */
-        int count(double k) {
-            log.solved();
-            int negatives = negativePivots(matrix(k, -1, 1));
-            for (Element e : elements) {
-                negatives -= (int) Math.floor(k * e.h / Math.PI);
-            }
-            return negatives;
-        }
-
-        /** Every mode in range, as {k, how many share it}, low to high. */
-        List<double[]> modes() {
-            List<double[]> found = new ArrayList<>();
-            double[] ks = new double[steps + 1];
-            int[] counts = new int[steps + 1];
+        /** Every vibration in range, low to high. */
+        List<Vibrations.Mode> modes() {
+            double[] grid = new double[steps + 1];
             for (int i = 0; i <= steps; i++) {
-                ks[i] = i == steps ? kHi : kLo * Math.pow(kHi / kLo, (double) i / steps);
+                grid[i] = i == steps ? kHi : kLo * Math.pow(kHi / kLo, (double) i / steps);
             }
-            log.start(SolveLog.Stage.SCAN);
-            // Every frequency is independent, so the scan and the bisections run in parallel.
-            java.util.stream.IntStream.rangeClosed(0, steps).parallel().forEach(i -> counts[i] = count(ks[i]));
-            log.start(SolveLog.Stage.REFINE);
-            List<List<double[]>> perStep = java.util.stream.IntStream.range(0, steps).parallel().mapToObj(i -> {
-                List<double[]> here = new ArrayList<>();
-                split(ks[i], counts[i], ks[i + 1], counts[i + 1], here);
-                return here;
-            }).toList();
-            perStep.forEach(found::addAll);
-            found.forEach(m -> log.mode(2 * speed * m[0] / Math.PI, (int) m[1]));
+            double[] fixed = new double[size * size];
+            for (int[] pr : linkPairs) {
+                fixed[pr[0] * size + pr[1]] += link[pr[2]][pr[3]];
+                fixed[pr[1] * size + pr[0]] += link[pr[2]][pr[3]];
+            }
+            for (int i = 0; i < size; i++) {
+                fixed[i * size + i] -= linkDiag[i];
+            }
+            int[] endA = elements.stream().mapToInt(Element::a).toArray();
+            int[] endB = elements.stream().mapToInt(Element::b).toArray();
+            double[] length = elements.stream().mapToDouble(Element::h).toArray();
+            int[] glyphRow = glyphRows.stream().mapToInt(g -> (int) g[0]).toArray();
+            List<Vibrations.Mode> found = new Vibrations(new Vibrations.System() {
+                @Override public int size() { return size; }
+                @Override public double[] fixed() { return fixed; }
+                @Override public int[] endA() { return endA; }
+                @Override public int[] endB() { return endB; }
+                @Override public double[] length() { return length; }
+                @Override public int[] glyphRow() { return glyphRow; }
+                @Override public double glyphPull(int glyph, double k) {
+                    double[] g = glyphRows.get(glyph);
+                    return strength * g[2] * k * k * glyphDraw(g, k);
+                }
+                @Override public double[] glyphCorners(int glyph) {
+                    double[] g = glyphRows.get(glyph);
+                    if (Double.isNaN(g[4])) return new double[0];
+                    double middle = g[1] + 1200 * (g[4] - 4);
+                    return new double[] {Math.PI * Note.hz(middle - 600) / (2 * speed), Math.PI * Note.hz(middle + 600) / (2 * speed)};
+                }
+            }, grid, log).find();
+            found.forEach(m -> log.mode(2 * speed * m.k() / Math.PI, m.shapes().length));
             return found;
-        }
-
-        void split(double a, int ca, double b, int cb, List<double[]> found) {
-            if (ca == cb) {
-                return;
-            }
-            if (b - a < BISECT) {
-                found.add(new double[] {b, Math.abs(cb - ca)});
-                return;
-            }
-            double m = (a + b) / 2;
-            int cm = count(m);
-            split(a, ca, m, cm, found);
-            split(m, cm, b, cb, found);
-        }
-
-        /** The shapes of a mode: the system's near-null vectors at k, by inverse iteration. */
-        double[][] shapes(double k, int howMany) {
-            double[][] a = matrix(k, -1, 1);
-            double[][] x = new double[howMany][size];
-            for (int v = 0; v < howMany; v++) {
-                for (int r = 0; r < size; r++) {
-                    x[v][r] = 1 + 0.5 * Math.sin(1.618 * (r + 1) * (v + 1)) + 0.25 * Math.cos(0.7 * r * (v + 2));
-                }
-            }
-            log.solved();
-            Lu lu = new Lu(a);
-            for (int iteration = 0; iteration < 3; iteration++) {
-                for (int v = 0; v < howMany; v++) {
-                    x[v] = lu.solve(x[v]);
-                }
-                orthonormalise(x);
-            }
-            return x;
         }
 
         /** Heights at every fine point, from the heights at the kept points. */
@@ -615,14 +588,12 @@ public final class Simulator {
             List<String> notes = new ArrayList<>();
             List<Shape> shapes = new ArrayList<>();
             if (size > 0 && firstPoint >= 0) {
-                List<double[]> modes = modes();
-                log.start(SolveLog.Stage.SHAPES);
-                // Each mode's shape is independent too; the list keeps their order.
-                List<double[][]> bases = modes.parallelStream().map(m -> shapes(m[0], (int) m[1])).toList();
+                log.start(SolveLog.Stage.SCAN);
+                List<Vibrations.Mode> modes = modes();
                 log.start(SolveLog.Stage.CHOOSE);
-                for (int m = 0; m < modes.size(); m++) {
-                    double k = modes.get(m)[0];
-                    double[][] basis = bases.get(m);
+                for (Vibrations.Mode mode : modes) {
+                    double k = mode.k();
+                    double[][] basis = mode.shapes();
                     if (basis.length > 1) {
                         basis = favourDrive(k, basis);
                     }
@@ -865,31 +836,6 @@ public final class Simulator {
     }
 
     // ------------------------------------------------------------------ linear algebra
-
-    /** Negative pivots of a symmetric matrix by LDL^T without pivoting (its inertia, by Sylvester). */
-    static int negativePivots(double[][] a) {
-        int n = a.length;
-        int negatives = 0;
-        // The column is copied out first, so the inner loop runs along two plain arrays (much faster on big boards).
-        double[] column = new double[n];
-        for (int j = 0; j < n; j++) {
-            double d = a[j][j];
-            if (d == 0) d = 1e-300;
-            if (d < 0) negatives++;
-            for (int i = j + 1; i < n; i++) {
-                column[i] = a[i][j];
-            }
-            for (int i = j + 1; i < n; i++) {
-                if (column[i] == 0) continue;
-                double factor = column[i] / d;
-                double[] ai = a[i];
-                for (int m = j + 1; m <= i; m++) {
-                    ai[m] -= factor * column[m];
-                }
-            }
-        }
-        return negatives;
-    }
 
     static double quad(double[][] a, double[] u) {
         double total = 0;
