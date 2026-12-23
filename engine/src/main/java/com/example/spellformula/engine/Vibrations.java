@@ -53,9 +53,9 @@ final class Vibrations {
     /** A shape is accepted when the whole system would change it by less than this. */
     private static final double SETTLED = 1e-9;
     /** A shape the whole system would change by more than this is not a vibration at all. */
-    private static final double FIGMENT = Double.parseDouble(java.lang.System.getProperty("fig", "0.3"));
+    private static final double FIGMENT = 0.3;
     /** About how many vibrations one shift should serve. */
-    private static final double PER_SHIFT = Double.parseDouble(java.lang.System.getProperty("per", "5"));
+    private static final double PER_SHIFT = 5;
     /** The widest stretch one shift serves, as a ratio of wavenumbers: the glyphs' pull repeats every octave. */
     private static final double WIDEST_RATIO = 1.35;
 
@@ -105,7 +105,6 @@ final class Vibrations {
                     .map(i -> new Stretch(found.get(i).from, found.get(i).to, round)).toList();
             for (int i = 0; i < again.size(); i++) found.set(again.get(i), redone.get(i));
         }
-        if (java.lang.System.getProperty("dbg") != null) for (Stretch t : found) java.lang.System.out.printf("%d-%d k%.3f neg%d chg %d %d modes %d m %d rounds %d nodes %d settled %b worst %.1e t %.0f/%.0f ms%s%n", t.from, t.to, t.shift, t.negatives, t.changeBeforeShift, t.changeAfterShift, t.modes.size(), t.m, t.rounds, t.nodes.length, t.settled, t.worstSeen, t.t1/1e6, t.t2/1e6, t.hist); //DBG
         boolean[] doubtful = doubtful(found);
         List<Mode> modes = new ArrayList<>();
         for (int i = 0; i < found.size(); i++) {
@@ -140,7 +139,7 @@ final class Vibrations {
         final int negatives;             // of the whole system at the shift
         final List<Mode> modes = new ArrayList<>();
         int changeBeforeShift, changeAfterShift;   // how the found vibrations change the count
-        boolean settled; int rounds; double t0 = java.lang.System.nanoTime(), t1, t2, worstSeen; String hist = ""; //DBG
+        boolean settled;
 
         // The basis: orthonormal shapes, and the fixed part of the system applied to each.
         private final List<double[]> basis = new ArrayList<>();
@@ -157,11 +156,10 @@ final class Vibrations {
             this.to = to;
             double lo = grid[from], hi = grid[to];
             shift = lo + (hi - lo) * (0.5 + 0.013 * attempt);
-            Factored whole = new Factored(matrix(shift), n);
+            Factored whole = new Factored(matrix(shift));
             log.solved();
             negatives = whole.negatives;
 
-            t1 = java.lang.System.nanoTime() - t0; //DBG
             double half = (hi - lo) / 2;
             cornered = IntStream.range(0, glyphRow.length)
                     .filter(g -> Arrays.stream(system.glyphCorners(g)).anyMatch(c -> c > lo && c < hi)).toArray();
@@ -170,14 +168,13 @@ final class Vibrations {
             nodes = chebyshev(lo, half, count);
             nodeWeight = chebyshevWeights(count);
             search(whole, attempt);
-            t2 = java.lang.System.nanoTime() - t0; //DBG
         }
 
         private void search(Factored whole, int attempt) {
             java.util.SplittableRandom random = new java.util.SplittableRandom(41 + 7919L * from + attempt);
             double expected = Arrays.stream(length).sum() * (grid[to] - grid[from]) / Math.PI;
-            int block = Integer.getInteger("blk", 1) << attempt;
-            int target = Math.min(n, (int) Math.ceil((Double.parseDouble(java.lang.System.getProperty("mul", "2.2")) * expected + Integer.getInteger("base", 24)) * (1 + 0.5 * attempt)));
+            int block = 1 << attempt;
+            int target = Math.min(n, (int) Math.ceil((2.2 * expected + 24) * (1 + 0.5 * attempt)));
             // Repeatedly solving with the factored system draws any start toward the vibrations nearest the shift.
             double[] lineDiagonal = new double[n], lineOff = new double[length.length];
             slope(shift, lineDiagonal, lineOff);
@@ -187,15 +184,6 @@ final class Vibrations {
                 for (int i = 0; i < n; i++) v[i] = random.nextDouble() - 0.5;
                 whole.solve(v);
                 fresh.add(v);
-            }
-            if (Boolean.getBoolean("gl")) {
-                for (int row : Arrays.stream(glyphRow).distinct().toArray()) {
-                    double[] v = new double[n];
-                    v[row] = 1;
-                    whole.solve(v);
-                    add(v);
-                }
-                target = Math.min(n, target + basis.size());
             }
             while (true) {
                 List<double[]> added = new ArrayList<>();
@@ -215,7 +203,7 @@ final class Vibrations {
                 shrink();
                 searchSmall();
                 // What the whole system makes of each shape: zero for a true vibration.
-                double worst = 0; rounds = round + 1;
+                double worst = 0;
                 List<double[]> missing = new ArrayList<>();
                 List<Mode> good = new ArrayList<>();
                 for (Mode mode : modes) {
@@ -238,7 +226,6 @@ final class Vibrations {
                     worst = Math.max(worst, modeWorst);
                     missing.addAll(modeRest);
                 }
-                worstSeen = worst; hist += String.format(" %d:%.0e(%d)", m, worst, modes.size()); //DBG
                 if (worst <= SETTLED) {
                     modes.clear();
                     modes.addAll(good);
@@ -413,7 +400,11 @@ final class Vibrations {
 
         private double[][] shapes(double k, int howMany) {
             small(k, work);
-            double[][] y = nullShapes(work, m, howMany);
+            double[][] whole = new double[m][m];
+            for (int i = 0; i < m; i++) {
+                for (int j = 0; j <= i; j++) whole[i][j] = whole[j][i] = work[i * m + j];
+            }
+            double[][] y = nullShapes(whole, howMany);
             double[][] x = new double[howMany][n];
             for (int v = 0; v < howMany; v++) {
                 for (int c = 0; c < m; c++) axpy(y[v][c], basis.get(c), x[v]);
@@ -478,23 +469,24 @@ final class Vibrations {
         }
     }
 
-    private double[] matrix(double k) {
-        double[] a = fixed.clone();
+    private double[][] matrix(double k) {
+        double[][] a = new double[n][];
+        for (int i = 0; i < n; i++) a[i] = Arrays.copyOfRange(fixed, i * n, (i + 1) * n);
         double[] diagonal = new double[n], off = new double[length.length];
         terms(k, diagonal, off);
-        for (int i = 0; i < n; i++) a[i * n + i] += diagonal[i];
+        for (int i = 0; i < n; i++) a[i][i] += diagonal[i];
         for (int e = 0; e < off.length; e++) {
             int p = endA[e], q = endB[e];
             if (p < 0 || q < 0) continue;
-            a[p * n + q] += off[e];
-            a[q * n + p] += off[e];
+            a[p][q] += off[e];
+            a[q][p] += off[e];
         }
         return a;
     }
 
     private int negatives(double k) {
         log.solved();
-        return new Factored(matrix(k), n).negatives;
+        return new Factored(matrix(k)).negatives;
     }
 
     /** The slow, sure way: the same search with the whole system at every step. */
@@ -510,7 +502,7 @@ final class Vibrations {
         if (ca == cb) return;
         if (b - a < SAME) {
             log.solved();
-            found.add(new Mode(b, nullShapes(matrix(b), n, Math.abs(cb - ca)), cb - ca));
+            found.add(new Mode(b, nullShapes(matrix(b), Math.abs(cb - ca)), cb - ca));
             return;
         }
         double middle = (a + b) / 2;
@@ -522,81 +514,87 @@ final class Vibrations {
     // ------------------------------------------------------------------ linear algebra
 
     /**
-     * A symmetric matrix as L D Lᵀ, without pivoting. Worked in blocks so most of the arithmetic is
-     * long runs over memory already at hand. The unit lower half holds L and the upper half Lᵀ, so both
-     * directions of a solve run along rows.
+     * A symmetric matrix as L D Lᵀ, without pivoting. Worked in blocks, so most of the arithmetic is long
+     * runs over memory already at hand. The unit lower half holds L and the upper half Lᵀ, so both
+     * directions of a solve run along rows. Each row is an array of its own: Java uses the processor's wide
+     * instructions for these loops only when the arrays are separate and read at the same index.
      */
     static final class Factored {
         private static final int BLOCK = 48;
+        /** Columns worked on together, so the block's rows stay in the fastest cache. */
+        private static final int STRIP = 256;
         private final int n;
-        private final double[] a;
+        private final double[][] a;
         private final double[] d;
         int negatives;
 
         /** Takes over the array. */
-        Factored(double[] a, int n) {
+        Factored(double[][] a) {
             this.a = a;
-            this.n = n;
+            n = a.length;
             d = new double[n];
+            double[][] f = new double[n][BLOCK];
             for (int p = 0; p < n; p += BLOCK) {
                 int end = Math.min(n, p + BLOCK);
                 // The block's own rows: after this, row q holds D Lᵀ to the right of the diagonal.
                 for (int q = p; q < end; q++) {
-                    int rq = q * n;
-                    double pivot = a[rq + q];
+                    double pivot = a[q][q];
                     if (pivot == 0) pivot = 1e-300;
                     d[q] = pivot;
                     if (pivot < 0) negatives++;
                     for (int i = q + 1; i < end; i++) {
-                        double f = -a[rq + i] / pivot;
-                        if (f == 0) continue;
-                        axpy(f, a, rq + i, a, i * n + i, n - i);
+                        double by = -a[q][i] / pivot;
+                        if (by != 0) addRow(by, a[q], a[i], i, n);
                     }
                 }
                 // The rows below, right of their own diagonal.
                 for (int i = end; i < n; i++) {
-                    int q = p;
-                    for (; q + 7 < end; q += 8) {
-                        eliminate8(a, n, q, i, d);
-                    }
-                    for (; q < end; q++) {
-                        double f = -a[q * n + i] / d[q];
-                        if (f != 0) axpy(f, a, q * n + i, a, i * n + i, n - i);
+                    for (int q = p; q < end; q++) f[i][q - p] = -a[q][i] / d[q];
+                }
+                for (int from = end; from < n; from += STRIP) {
+                    int to = Math.min(n, from + STRIP);
+                    for (int i = end; i < to; i++) {
+                        int start = Math.max(i, from), q = p;
+                        for (; q + 7 < end; q += 8) addRows(f[i], q - p, a, q, a[i], start, to);
+                        for (; q < end; q++) addRow(f[i][q - p], a[q], a[i], start, to);
                     }
                 }
             }
             for (int q = 0; q < n; q++) {
-                double f = 1 / d[q];
-                for (int i = q + 1, r = q * n; i < n; i++) a[r + i] *= f;
+                double by = 1 / d[q];
+                double[] row = a[q];
+                for (int i = q + 1; i < n; i++) row[i] *= by;
             }
             for (int bi = 0; bi < n; bi += 32) {
                 for (int bj = bi; bj < n; bj += 32) {
                     for (int i = bi; i < Math.min(n, bi + 32); i++) {
-                        for (int j = Math.max(i + 1, bj); j < Math.min(n, bj + 32); j++) a[j * n + i] = a[i * n + j];
+                        for (int j = Math.max(i + 1, bj); j < Math.min(n, bj + 32); j++) a[j][i] = a[i][j];
                     }
                 }
             }
         }
 
-        private static void eliminate8(double[] a, int n, int q, int i, double[] d) {
-            int r0 = q * n + i, r = i * n + i, count = n - i;
-            double f0 = a[r0] / d[q], f1 = a[r0 + n] / d[q + 1], f2 = a[r0 + 2 * n] / d[q + 2], f3 = a[r0 + 3 * n] / d[q + 3];
-            double f4 = a[r0 + 4 * n] / d[q + 4], f5 = a[r0 + 5 * n] / d[q + 5], f6 = a[r0 + 6 * n] / d[q + 6], f7 = a[r0 + 7 * n] / d[q + 7];
-            int r1 = r0 + n, r2 = r1 + n, r3 = r2 + n, r4 = r3 + n, r5 = r4 + n, r6 = r5 + n, r7 = r6 + n;
-            for (int j = 0; j < count; j++) {
-                a[r + j] -= f0 * a[r0 + j] + f1 * a[r1 + j] + f2 * a[r2 + j] + f3 * a[r3 + j]
-                        + f4 * a[r4 + j] + f5 * a[r5 + j] + f6 * a[r6 + j] + f7 * a[r7 + j];
+        private static void addRow(double by, double[] x, double[] y, int from, int to) {
+            for (int j = from; j < to; j++) y[j] += by * x[j];
+        }
+
+        /** Adds eight rows, from row q on, each times its factor. */
+        private static void addRows(double[] f, int at, double[][] a, int q, double[] y, int from, int to) {
+            double f0 = f[at], f1 = f[at + 1], f2 = f[at + 2], f3 = f[at + 3];
+            double f4 = f[at + 4], f5 = f[at + 5], f6 = f[at + 6], f7 = f[at + 7];
+            double[] x0 = a[q], x1 = a[q + 1], x2 = a[q + 2], x3 = a[q + 3];
+            double[] x4 = a[q + 4], x5 = a[q + 5], x6 = a[q + 6], x7 = a[q + 7];
+            for (int j = from; j < to; j++) {
+                y[j] += f0 * x0[j] + f1 * x1[j] + f2 * x2[j] + f3 * x3[j] + f4 * x4[j] + f5 * x5[j] + f6 * x6[j] + f7 * x7[j];
             }
         }
 
         void solve(double[] x) {
             for (int q = 0; q < n; q++) {
-                if (x[q] != 0) axpy(-x[q], a, q * n + q + 1, x, q + 1, n - q - 1);
+                if (x[q] != 0) addRow(-x[q], a[q], x, q + 1, n);
             }
             for (int q = 0; q < n; q++) x[q] /= d[q];
-            for (int q = n - 1; q > 0; q--) {
-                axpy(-x[q], a, q * n, x, 0, q);
-            }
+            for (int q = n - 1; q > 0; q--) addRow(-x[q], a[q], x, 0, q);
         }
     }
 
@@ -620,12 +618,9 @@ final class Vibrations {
         return negatives;
     }
 
-    /** The shapes a nearly singular symmetric matrix (its lower half) nearly cancels, by inverse iteration. */
-    private static double[][] nullShapes(double[] lower, int n, int howMany) {
-        double[][] a = new double[n][n];
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j <= i; j++) a[i][j] = a[j][i] = lower[i * n + j];
-        }
+    /** The shapes a nearly singular symmetric matrix nearly cancels, by inverse iteration. */
+    private static double[][] nullShapes(double[][] a, int howMany) {
+        int n = a.length;
         double[][] x = new double[howMany][n];
         for (int v = 0; v < howMany; v++) {
             for (int r = 0; r < n; r++) {
@@ -732,10 +727,6 @@ final class Vibrations {
 
     private static void axpy(double f, double[] x, double[] y) {
         for (int i = 0; i < y.length; i++) y[i] += f * x[i];
-    }
-
-    private static void axpy(double f, double[] x, int xAt, double[] y, int yAt, int count) {
-        for (int i = 0; i < count; i++) y[yAt + i] += f * x[xAt + i];
     }
 
     private static void axpy4(double f0, double f1, double f2, double f3, double[] x, int at, int n, double[] y) {

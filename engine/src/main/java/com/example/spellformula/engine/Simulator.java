@@ -20,13 +20,12 @@ import java.util.PriorityQueue;
  * link across gaps is felt. Runs of samples that no link touches are merged back into longer exact
  * pieces, which gives the same answer with a smaller system.
  *
- * <p>A frequency is a vibration (mode) of the formula when the system has a solution there. The
- * number of negative pivots of the system changes by one at each mode, so one scan over frequency
- * plus bisection finds every mode in range, with no back-and-forth.
+ * <p>A frequency is a vibration (mode) of the formula when the system has a solution there.
+ * {@link Vibrations} finds every one in range.
  */
 public final class Simulator {
 
-    /** Longest piece a run of unlinked samples is merged into, kept short so k × length stays below pi. */
+    /** Longest piece a run of unlinked samples is merged into, short enough that k × length stays below pi. */
     private static final double MERGE = 0.25;
     /** A share of energy below this is rounding noise (a piece no link reaches), not a vibration. */
     private static final double NOISE = 1e-12;
@@ -493,30 +492,29 @@ public final class Simulator {
             return 1200 * Math.log(2 * speed * k / Math.PI / Note.A4_HZ) / Math.log(2);
         }
 
-        /** Sum of outward slopes at every kept point, plus the glyph and link terms, battery removed. */
-        double[][] matrix(double k, int scaledLine, double lineScale) {
-            double[][] a = new double[size][size];
+        /**
+         * What one line's pieces (or every line's, for -1) add to uᵀ A(k) u, with their lengths scaled. The
+         * links are left out: they depend on neither k nor the lengths, so they cancel in any difference.
+         */
+        double lineTerms(double k, int line, double lineScale, double[] u) {
+            double total = 0;
             for (Element e : elements) {
-                double h = e.line == scaledLine ? e.h * lineScale : e.h;
+                if (line >= 0 && e.line != line) continue;
+                double h = e.h * lineScale;
                 double c = Math.cos(k * h), s = Math.sin(k * h);
-                if (e.a >= 0) a[e.a][e.a] -= k * c / s;
-                if (e.b >= 0) a[e.b][e.b] -= k * c / s;
-                if (e.a >= 0 && e.b >= 0) {
-                    a[e.a][e.b] += k / s;
-                    a[e.b][e.a] += k / s;
-                }
+                double ua = e.a >= 0 ? u[e.a] : 0, ub = e.b >= 0 ? u[e.b] : 0;
+                total += k * (2 * ua * ub - c * (ua * ua + ub * ub)) / s;
             }
+            return total;
+        }
+
+        /** What the glyphs add to uᵀ A(k) u. */
+        double glyphTerms(double k, double[] u) {
+            double total = 0;
             for (double[] g : glyphRows) {
-                a[(int) g[0]][(int) g[0]] += strength * g[2] * k * k * glyphDraw(g, k);
+                total += strength * g[2] * k * k * glyphDraw(g, k) * sq(u[(int) g[0]]);
             }
-            for (int[] pr : linkPairs) {
-                a[pr[0]][pr[1]] += link[pr[2]][pr[3]];
-                a[pr[1]][pr[0]] += link[pr[2]][pr[3]];
-            }
-            for (int i = 0; i < size; i++) {
-                a[i][i] -= linkDiag[i];
-            }
-            return a;
+            return total;
         }
 
         /** Every vibration in range, low to high. */
@@ -588,7 +586,7 @@ public final class Simulator {
             List<String> notes = new ArrayList<>();
             List<Shape> shapes = new ArrayList<>();
             if (size > 0 && firstPoint >= 0) {
-                log.start(SolveLog.Stage.SCAN);
+                log.start(SolveLog.Stage.SEARCH);
                 List<Vibrations.Mode> modes = modes();
                 log.start(SolveLog.Stage.CHOOSE);
                 for (Vibrations.Mode mode : modes) {
@@ -704,7 +702,8 @@ public final class Simulator {
                 double k = sh.k;
                 double[] u = sh.kept;
                 double dk = 1e-6 * k;
-                double slopeK = (quad(matrix(k + dk, -1, 1), u) - quad(matrix(k - dk, -1, 1), u)) / (2 * dk);
+                double slopeK = (lineTerms(k + dk, -1, 1, u) + glyphTerms(k + dk, u)
+                        - lineTerms(k - dk, -1, 1, u) - glyphTerms(k - dk, u)) / (2 * dk);
                 double peak = peak(sh.u, c);
                 int sign = 1;
                 double biggest = 0;
@@ -727,7 +726,7 @@ public final class Simulator {
                     int[] pts = linePoints[li];
                     if (pointPiece.get(pts[0]) != c) continue;
                     double eps = 1e-4;
-                    double dA = (quad(matrix(k, li, 1 + eps), u) - quad(matrix(k, li, 1 - eps), u))
+                    double dA = (lineTerms(k, li, 1 + eps, u) - lineTerms(k, li, 1 - eps, u))
                             / (Math.log(1 + eps) - Math.log(1 - eps));
                     linePush[li] = pushCents(-dA / slopeK, k);
                     List<Double> wave = new ArrayList<>();
@@ -836,16 +835,6 @@ public final class Simulator {
     }
 
     // ------------------------------------------------------------------ linear algebra
-
-    static double quad(double[][] a, double[] u) {
-        double total = 0;
-        for (int i = 0; i < u.length; i++) {
-            double row = 0;
-            for (int j = 0; j < u.length; j++) row += a[i][j] * u[j];
-            total += u[i] * row;
-        }
-        return total;
-    }
 
     static void orthonormalise(double[][] x) {
         for (int v = 0; v < x.length; v++) {

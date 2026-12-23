@@ -15,12 +15,8 @@ public final class SolveLog {
     public enum Stage {
         /** Checks, sampling, links across gaps and merging. */
         SETUP,
-        /** Counting vibrations at evenly spaced pitches. */
-        SCAN,
-        /** Homing in on each vibration the scan found. */
-        REFINE,
-        /** Each vibration's shape. */
-        SHAPES,
+        /** Finding every vibration and its shape. */
+        SEARCH,
         /** Choosing what each piece sounds, and the pushes. */
         CHOOSE
     }

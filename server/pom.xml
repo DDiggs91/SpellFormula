@@ -42,6 +42,8 @@
         <artifactId>spring-boot-maven-plugin</artifactId>
         <configuration>
           <skip>false</skip>
+          <!-- The default turns off most of Java's optimizer to start faster, which makes the solver about 4 times slower. -->
+          <optimizedLaunch>false</optimizedLaunch>
           <!-- Run from the repo root, where config/ and formulas/ are. -->
           <workingDirectory>${maven.multiModuleProjectDirectory}</workingDirectory>
         </configuration>
