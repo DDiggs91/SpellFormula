@@ -1,0 +1,15 @@
+/* The artifact viewer: the stone fills the page, and the picker shows only when the mouse is over it. */
+
+html, body { margin: 0; height: 100%; overflow: hidden; background: #08090b; color: #aab3bf; font: 15px Georgia, "Times New Roman", serif; }
+#stage { position: fixed; inset: 0; cursor: grab; }
+#stage:active { cursor: grabbing; }
+#stage canvas { display: block; }
+
+nav { position: fixed; top: 0; left: 0; padding: 20px 60px 40px 20px; opacity: 0; transition: opacity .35s; }
+nav:hover, nav:focus-within { opacity: 1; }
+/* Touch screens have no hover. */
+@media (hover: none) { nav { opacity: .6; } }
+select { font: inherit; color: inherit; background: #14171b; border: 1px solid #2c323a; border-radius: 4px; padding: 6px 10px; }
+
+#message { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); margin: 0; max-width: 80vw; text-align: center; }
+#message[hidden] { display: none; }

@@ -13,6 +13,7 @@ const dist = join(root, "dist");
 /** [source under src/, destination under dist/] */
 const COPIES: [string, string][] = [
   ["index.html", "index.html"],
+  ["viewer.html", "viewer.html"],
   ["css", "css"],
   ["static", "."],
 ];

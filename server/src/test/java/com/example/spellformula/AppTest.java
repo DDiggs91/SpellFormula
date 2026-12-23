@@ -63,6 +63,12 @@ class AppTest {
         assertEquals(200, get("/js/main.js").statusCode());
         assertEquals(200, get("/css/base.css").statusCode());
 
+        HttpResponse<String> viewer = get("/viewer.html");
+        assertEquals(200, viewer.statusCode());
+        assertTrue(viewer.body().contains("<script type=\"module\" src=\"js/viewer/main.js\">"), viewer.body());
+        assertEquals(200, get("/js/viewer/main.js").statusCode());
+        assertEquals(200, get("/css/viewer.css").statusCode());
+
         HttpResponse<String> schema = get("/schema/formula.schema.json");
         assertEquals(200, schema.statusCode());
         assertEquals("Formula", JSON.readTree(schema.body()).path("title").asString());
